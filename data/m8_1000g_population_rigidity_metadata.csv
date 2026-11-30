@@ -1,0 +1,27 @@
+population,superpopulation,n_unrelated_founders,recruitment_site,latitude_deg,longitude_deg,elevation_m,cutoff_rigidity_Rc_GV,sea_level_Rc_eligible,moderate_altitude_flag,hypoxia_confounder_flag,pi_neutral_per_kb,nc_rare_ac2_10_snv_alleles,nc_rare_ac2_10_del5_alleles,nc_rare_ac2_10_id8_alleles,nc_rare_ac2_10_id8_in_repeat,nc_rare_ac2_10_id8_in_unique,nc_rare_snv_per_hap_10Mb,nc_rare_id8_per_hap_10Mb,nc_rare_id8_share_of_del5,nc_lowfreq_af01_id8_share_of_del5,nc_comm_af05_id8_share_of_del5,nc_rare_id8_per_1000_snv
+ASW,AFR,61,SW USA (African ancestry),35.47,-97.52,360,4.45,True,False,Admixed_diaspora,1.06324,12562,327,97,27,70,102.967,0.79508,0.2966,0.2673,0.1454,7.7217
+ACB,AFR,96,Barbados (African Caribbean),13.19,-59.54,40,11.4,True,False,Admixed_diaspora,1.08153,18418,523,175,52,123,95.927,0.91146,0.3346,0.2668,0.143,9.5016
+GWD,AFR,119,"Western Division, Gambia",13.45,-16.58,25,13.1,True,False,None,1.07918,25505,648,212,56,156,107.164,0.89076,0.3272,0.2656,0.1406,8.3121
+MSL,AFR,87,"Mende, Sierra Leone",7.95,-11.74,150,13.7,True,False,None,1.08517,21524,561,186,54,132,123.701,1.06897,0.3316,0.2763,0.1414,8.6415
+YRI,AFR,120,"Ibadan, Nigeria",7.38,3.95,200,14.1,True,False,None,1.08343,20570,577,175,64,111,85.708,0.72917,0.3033,0.2713,0.1481,8.5075
+ESN,AFR,106,"Esan, Nigeria",6.68,6.32,180,14.15,True,False,None,1.08219,18429,454,156,53,103,86.929,0.73585,0.3436,0.2688,0.1434,8.4649
+LWK,AFR,97,"Webuye, Kenya",0.6,34.77,1520,15.1,False,True,Moderate_elevation_1520m_nonhypoxic,1.09365,30108,696,196,51,145,155.196,1.01031,0.2816,0.2362,0.1456,6.5099
+MXL,AMR,65,"Los Angeles, CA (Mexican ancestry)",34.05,-118.24,90,5.7,True,False,Diaspora_highland_Mexican_ancestry,0.79325,4775,144,42,13,29,36.731,0.32308,0.2917,0.3076,0.1476,8.7958
+PUR,AMR,104,Puerto Rico,18.22,-66.59,50,9.85,True,False,None,0.856,12451,293,89,29,60,59.861,0.42788,0.3038,0.2925,0.1455,7.148
+PEL,AMR,87,"Lima, Peru (QUARANTINED_SEA_LEVEL)",-12.05,-77.04,150,12.1,False,False,QUARANTINED: Recruited at Lima sea level (~150 m); ancestral Andean hypoxia alleles without active high-altitude cosmic exposure,0.68843,5121,124,36,6,30,29.431,0.2069,0.2903,0.2822,0.1449,7.0299
+CLM,AMR,97,"Medellin, Colombia",6.24,-75.58,1495,12.6,False,True,Moderate_elevation_1495m_nonhypoxic,0.82123,10518,254,59,31,28,54.216,0.30412,0.2323,0.2781,0.1456,5.6094
+CHB,EAS,103,"Beijing, China",39.9,116.41,45,9.25,True,False,None,0.70177,11736,264,68,23,45,56.971,0.3301,0.2576,0.3004,0.1426,5.7941
+JPT,EAS,104,"Tokyo, Japan",35.68,139.65,40,11.45,True,False,None,0.69558,13761,302,98,27,71,66.159,0.47115,0.3245,0.3514,0.1444,7.1216
+CHS,EAS,112,"Southern Han, China",23.13,113.26,20,15.1,True,False,None,0.70212,14200,286,90,36,54,63.393,0.40179,0.3147,0.3205,0.1446,6.338
+CDX,EAS,92,"Xishuangbanna, Yunnan, China",22.01,100.8,550,15.3,True,False,None,0.69507,12805,235,77,30,47,69.592,0.41848,0.3277,0.3548,0.141,6.0133
+KHV,EAS,101,"Ho Chi Minh City, Vietnam",10.82,106.63,15,16.5,True,False,None,0.70929,13310,293,86,35,51,65.891,0.42574,0.2935,0.3375,0.1427,6.4613
+FIN,EUR,99,"Helsinki, Finland",60.17,24.94,20,1.28,True,False,None,0.78141,9576,249,73,37,36,48.364,0.36869,0.2932,0.3215,0.1433,7.6232
+GBR,EUR,90,"England & Scotland, UK",53.5,-2.0,80,2.55,True,False,None,0.77319,7461,206,55,13,42,41.45,0.30556,0.267,0.2725,0.1428,7.3717
+CEU,EUR,122,"Utah, USA (NW European ancestry)",40.76,-111.89,1300,2.95,False,True,Moderate_elevation_recruitment_1300m,0.77786,10498,252,71,22,49,43.025,0.29098,0.2817,0.2716,0.1426,6.7632
+TSI,EUR,107,"Tuscany, Italy",43.77,11.25,50,5.65,True,False,None,0.78371,9533,240,72,20,52,44.547,0.33645,0.3,0.2899,0.1436,7.5527
+IBS,EUR,107,"Iberia, Spain",40.42,-3.7,650,6.45,True,False,None,0.78269,9556,271,69,26,43,44.654,0.32243,0.2546,0.295,0.1432,7.2206
+PJL,SAS,104,"Lahore, Pakistan",31.55,74.34,217,12.1,True,False,None,0.81225,14142,324,77,26,51,67.99,0.37019,0.2377,0.2924,0.1478,5.4448
+GIH,SAS,102,"Houston, TX (Gujarati ancestry)",23.02,72.57,50,14.6,True,False,Diaspora_sampling_Gujarat_reference,0.80284,13633,310,71,28,43,66.828,0.34804,0.229,0.2851,0.1452,5.208
+BEB,SAS,101,"Dhaka, Bangladesh",23.81,90.41,10,14.8,True,False,None,0.8108,13710,295,67,28,39,67.871,0.33168,0.2271,0.2967,0.1509,4.8869
+ITU,SAS,104,UK (Telugu ancestry),17.38,78.49,540,15.4,True,False,Diaspora_sampling_Telangana_reference,0.79592,14990,337,90,22,68,72.067,0.43269,0.2671,0.3104,0.1557,6.004
+STU,SAS,103,UK (Sri Lankan Tamil ancestry),7.87,80.77,15,16.4,True,False,Diaspora_sampling_SriLanka_reference,0.80274,15425,363,100,32,68,74.879,0.48544,0.2755,0.3079,0.152,6.483

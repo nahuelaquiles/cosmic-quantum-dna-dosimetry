@@ -1,0 +1,349 @@
+\documentclass[9pt,letterpaper,twocolumn]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[left=0.62in,right=0.62in,top=0.72in,bottom=0.74in,columnsep=0.24in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\setlength{\bibsep}{1.2pt plus 0.2ex}
+\usepackage[colorlinks=true,linkcolor=pnasblue,citecolor=pnasblue,urlcolor=pnasblue]{hyperref}
+
+% PNAS Research Report visual styling built cleanly on native article.cls
+\definecolor{pnasblue}{RGB}{0,75,135}
+\definecolor{pnaslightblue}{RGB}{236,243,249}
+\definecolor{pnasgray}{RGB}{90,98,106}
+\definecolor{pnasrule}{RGB}{185,204,222}
+
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+% Compact PNAS typography and section headers
+\titleformat{\section}
+  {\normalsize\bfseries\sffamily\color{pnasblue}}
+  {}{0pt}{}[\vspace{1.5pt}{\color{pnasrule}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{4pt plus 1pt}
+
+\titleformat{\subsection}
+  {\small\bfseries\sffamily\color{black}}
+  {}{0pt}{}
+\titlespacing*{\subsection}{0pt}{7pt plus 1.5pt minus 1pt}{2.5pt}
+
+\captionsetup{
+  font={footnotesize,sf},
+  labelfont={bf,color=pnasblue},
+  skip=4pt
+}
+
+% Running headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{pnasgray}PNAS Research Report Format \quad|\quad Biophysics \& Computational Biology $\cdot$ Genetics}
+\fancyhead[R]{\footnotesize\sffamily\color{pnasgray}Garcia}
+\fancyfoot[L]{\footnotesize\sffamily\color{pnasgray}Terrestrial, Spaceflight, and Deep-Time Cosmic--Quantum DNA Audit}
+\fancyfoot[R]{\footnotesize\sffamily\color{pnasblue}\textbf{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pnasrule}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \fancyfoot[L]{\footnotesize\sffamily\color{pnasgray}Correspondence: Nahuel Aquiles Garcia (\href{mailto:gecorpinfo@gmail.com}{gecorpinfo@gmail.com}). Code: \href{https://github.com/nahuelaquiles/cosmic-quantum-dna-dosimetry}{github.com/nahuelaquiles/cosmic-quantum-dna-dosimetry}}
+  \fancyfoot[R]{\footnotesize\sffamily\color{pnasblue}\textbf{\thepage}}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\setlength{\parskip}{2.5pt}
+\setlength{\parindent}{10pt}
+\sloppy
+
+\begin{document}
+\thispagestyle{firstpage}
+
+\twocolumn[{
+\begin{@twocolumnfalse}
+\vspace*{-12pt}
+{\footnotesize\sffamily\bfseries\color{pnasblue}RESEARCH REPORT \quad|\quad BIOPHYSICS AND COMPUTATIONAL BIOLOGY $\cdot$ GENETICS}\\[3pt]
+{\color{pnasblue}\rule{\textwidth}{1.4pt}}\\[8pt]
+
+{\LARGE\sffamily\bfseries\color{pnasblue}Physical Boundaries, 3D Chromatin Clustering, and Non-Coding Indel Dosimetry of Cosmic-Ray and Spin-Selective DNA Coupling\par}
+\vspace{7pt}
+
+{\normalsize\sffamily\textbf{Nahuel Aquiles Garcia}$^{1,\ast}$}\\[3pt]
+{\footnotesize\sffamily $^{1}$Independent Researcher, Computational Biophysics and Evolutionary Genomics; $^{\ast}$To whom correspondence should be addressed: \href{mailto:gecorpinfo@gmail.com}{gecorpinfo@gmail.com}}\\[6pt]
+
+{\footnotesize\sffamily\textbf{Abstract}\quad
+Can cosmic rays, Earth's magnetic field, or sub-cellular quantum effects measurably mutate human DNA, accelerate aging, or steer evolution? Answering this question across physics and biology requires separating viable mechanisms from thermally excluded claims under strict scale separation. Here I integrate biophysical bounds, 3D chromosome-folding simulations, human and mouse spaceflight multi-omics, normal radiotherapy and aging genomes, 60.00~Mb of 1000 Genomes variation across 2,590 founders, and 1.5-Myr North Atlantic sediment cores under frozen \textit{a priori} falsification gates. Direct radio (Sgr~A*, 14.14~dex deficit), microwave, and gravitational (37.18~dex deficit) DNA reception is drowned out by body-temperature thermal motion, whereas magnetic radical-pair spin effects survive only within a 1.0--4.39~nm chromatin-tethered flavin window between dipolar locking ($1{,}214.4\times$ Zeeman at 3.94~\AA) and antioxidant quenching. Conversely, ionizing cosmic-ray tracks easily bypass thermal noise ($3{,}741.6\,k_B T$/spur), and 3D fractal-globule chromatin ($D_f = 3.054$) amplifies distal ($\ge 100$~kb) co-damaged pairs $2.66\times$ over open polymers ($p = 1.83 \times 10^{-4}$). At sea level, internal cellular potassium-40 radioactivity ($0.18~\text{mGy/yr}$) overwhelms cosmic muons ($0.0156\times$) and neutrons ($0.0430\times$), explaining clean nulls in somatic aging (0/10), 60-Mb magnetic-shielding regressions (0/6), and 1.5-Myr paleomagnetic--biogenic coherence (0/12). Above Earth's atmosphere, radiation exceeds $^{40}\text{K}$ by $>340\times$; radiotherapy elevates non-coding COSMIC ID8 deletions $2.64\times$--$4.00\times$ in normal colon stem cells independent of aging ($R^2 = 0.155$), purifying selection preserves a $16.06\times$ non-coding ID8 survival reservoir ($p = 6.46 \times 10^{-28}$), and spaceflight remodels \textit{CRY1}/\textit{Cry1}, DNA repair, and repeat chromatin---enabling deep-space biodosimetry.
+}\\[5pt]
+
+{\footnotesize\sffamily\textbf{Keywords:} cosmic-ray microdosimetry $|$ non-coding DNA $|$ COSMIC ID8 $|$ fractal globule $|$ radical-pair mechanism $|$ spaceflight epigenomics}\\[6pt]
+
+\begin{tcolorbox}[
+  colback=pnaslightblue,
+  colframe=pnasblue,
+  boxrule=0pt,
+  leftrule=2.8pt,
+  arc=1pt,
+  left=7pt,right=7pt,top=5pt,bottom=5pt
+]
+{\footnotesize\sffamily\textbf{\color{pnasblue}Significance Statement}\quad
+Whether cosmic radiation or planetary magnetic fields leave a measurable imprint on human DNA has long been polarized between untested speculation and blanket dismissal. Using an audited, open-data framework spanning sub-atomic energy scales to 1.5 million years of ocean-floor sediments, I pinpoint where cosmic--DNA coupling fails and where it succeeds. At sea level, body-temperature thermal noise and natural internal potassium-40 radioactivity overwhelm cosmic signals, ruling out cosmic drivers of ordinary terrestrial aging or rapid human evolution. In space, however, ionizing particles exceed internal radioactivity by more than 340-fold, tightly folded 3D chromosomes cluster track damage, spaceflight remodels repair and repeat chromatin, and non-coding DNA preserves a radiation-specific deletion barcode (COSMIC ID8) ready for NASA/Artemis crew biodosimetry.
+}
+\end{tcolorbox}
+\vspace{8pt}
+\end{@twocolumnfalse}
+}]
+
+\section{Introduction}
+\label{sec:intro}
+
+Every living cell sits inside an astrophysical environment shaped by galactic cosmic rays (GCRs), solar particle bursts, planetary magnetic fields, and occasional deep-time shocks such as geomagnetic excursions and nearby supernovae \cite{miyake2012,garcia2026plosone}. For a multidisciplinary reader, the central scientific question is deceptively simple: do any of these cosmic or geomagnetic signals actually leave a measurable mark on human DNA, cellular aging, or evolutionary history---and if so, where in the genome should scientists look?
+
+Answering that question rigorously requires overcoming two pitfalls that have historically divided physicists and biologists. First, sub-cellular mechanisms must survive hard physical ``kill-switches'': at human body temperature ($310~\text{K}$), random thermal collisions constantly buffet every base pair with $k_B T = 26.73~\text{meV}$ of energy, magnetic dipoles lock electron spins together at angstrom distances \cite{babcock2020,denton2024}, intracellular antioxidants extinguish reactive oxygen species within nanometers, and natural potassium-40 ($^{40}\text{K}$) inside human cells generates an unavoidable background of internal radiation. Any proposed cosmic signal weaker than those built-in barriers cannot leave a physical trace at sea level. Second, even when radiation breaks DNA inside a single cell, that molecular scar does not automatically change the course of evolution: in population genetics, whether a mutation can spread across a species depends on effective population size ($N_{\text{eff}}$), selective advantage ($s_{\text{eff}}$), and how many generations the cosmic exposure lasts \cite{garcia2026plosone}.
+
+Three open-data advances now allow these boundaries to be tested end-to-end without proprietary datasets or speculation. First, chromosome-conformation capture (Hi-C) showed that human DNA is not an open tangled string inside the cell nucleus; rather, it packs into a dense, knot-free 3D ``fractal globule'' whose contact probability scales as $P(s) \propto s^{-1.08}$ \cite{aiden2009}, raising the question of whether a straight high-energy cosmic particle slices across far more distant genomic loci in real folded chromatin than in an unfolded polymer. Second, large-scale sequencing of irradiated healthy cells and tumors revealed a highly specific radiation scar: COSMIC signature ID8, enriched in $\ge 5$~bp blunt and 1-bp microhomology deletions left behind when cells stitch broken DNA ends back together via canonical non-homologous end joining (c-NHEJ) \cite{alexandrov2020,kocakavuk2021,kuijk2022,youk2024,daino2025,matsuda2025,delhomme2022}. Because deleting $\ge 5$ bases inside a protein-coding gene almost always scrambles its reading frame and kills or impairs the cell or embryo, the $\approx 98.5\%$ of human DNA that does not encode proteins (intergenic regions, introns, and retrotransposons) acts as a candidate neutral ``flight recorder''---provided one proves that its ID8 deletions truly measure ionizing radiation rather than ordinary terrestrial aging \cite{zhang2019,kim2022,luquette2022}. Third, open human and mouse spaceflight multi-omics---including the SpaceX Inspiration4 Space Omics and Medical Atlas (SOMA) and International Space Station (ISS) Rodent Research missions \cite{garrettbakelman2019,menciatrinchant2020,brojakowska2022,overbey2024soma,jones2024,mason2024,kim2024}---enable direct testing of whether orbital flight opens non-coding chromatin and shifts DNA-repair and flavin-binding cryptochrome (\textit{CRY1}/\textit{CRY2}) pathways linked to spin chemistry \cite{hore2016,kattnig2016,kattnig2017jpcb,player2019} and circadian repair \cite{kang2010pnas,fujita2020}.
+
+Here I combine first-principles biophysics, 3D chromatin-track microdosimetry, open somatic radiotherapy and aging whole genomes, 60.00~Mb of high-coverage 1000 Genomes germline variation across 2,590 unrelated founders, live NASA Open Science Data Repository (OSDR) spaceflight audits, and 1.5-Myr North Atlantic ocean-floor drift cores (ODP Site 983 and IODP Site U1308). Extending my earlier framework \cite{garcia2026plosone} without modifying any frozen baseline files, I test six linked questions under frozen \textit{a priori} falsification gates and a 79-check automated numerical audit, with complete derivations, sensitivity bounds, and full multi-cohort tables provided in the Supporting Information (\textit{SI Appendix}) and public code archive.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Thermal and Dipolar Kill-Switches Separate Impossible Antenna Channels from Viable Ionizing and Spin-Selective Pathways}
+
+Before examining genomic cohorts, I quantified whether twelve astrophysical and geomagnetic channels can physically register above body-temperature thermal noise ($k_B T = 26.73~\text{meV}$ at $310~\text{K}$), testing both incoherent and upper-bound coherent whole-genome scaling across all $N_{\text{elem}} = 3.05 \times 10^8$ 10-bp segments of the human genome (Table~\ref{tab:physical_bounds}, Fig.~\ref{fig:fig1}, and \textit{SI Appendix}, Text~S1 and Table~S1). Direct non-ionizing electromagnetic and gravitational reception by DNA fails by many orders of magnitude even under physically impossible lossless whole-genome coherence. At 34~GHz, Galactic Center Sgr~A* radio flux ($1.50 \times 10^{-16}~\text{W\,m}^{-2}$) deposits $E_1 / k_B T = 2.38 \times 10^{-25}$ per element ($\tau_{\text{coh}} = 1~\text{ps}$), giving a maximum coherent whole-genome signal-to-noise ratio ($\text{SNR}_{\text{coh}}$) of $7.27 \times 10^{-17}$---still blocked by $14.14~\text{dex}$ even after granting $100\times$ stochastic-resonance amplification. Sgr~A* tidal gravity across a 5-$\mu$m nucleus ($E_1 / k_B T = 2.16 \times 10^{-48}$) fails by $37.18~\text{dex}$ ($\text{SNR}_{\text{coh}} = 6.58 \times 10^{-40}$). Stronger microwave backgrounds---the 2.725~K Cosmic Microwave Background 34~GHz band ($5.97~\text{dex}$ deficit; $\text{SNR}_{\text{coh}} = 1.08 \times 10^{-8}$) and a $10^4$~SFU solar X-class flare gyrosynchrotron burst ($6.31~\text{dex}$ deficit; $\text{SNR}_{\text{coh}} = 4.84 \times 10^{-9}$)---also fail cleanly, as does direct Zeeman coupling on closed-shell B-DNA at $50~\mu\text{T}$ ($E_Z = 5.795~\text{neV}$, $E_Z / k_B T = 2.17 \times 10^{-7}$).
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Physical energy-transduction kill-switches and microdosimetric hierarchy across cosmic, geomagnetic, and endogenous channels.} All values are read verbatim from deterministic biophysical calculations (Modules~1 and~6; 310~K thermal energy $k_B T = 26.73~\text{meV}$; full 12-channel and sensitivity derivations in \textit{SI Appendix}, Text~S1 and Tables~S1--S2).}
+\label{tab:physical_bounds}
+\scriptsize\sffamily
+\begin{tabular}{@{}llllrl@{}}
+\toprule
+\textbf{Physical channel / regime} & \textbf{Flux, field, or dose rate} & \textbf{Primary metric} & \textbf{Gap or ratio} & \textbf{Clustered DSBs} & \textbf{Physical verdict} \\
+ & & & & \textbf{(cell$^{-1}$\,yr$^{-1}$)} & \\
+\midrule
+Sgr~A* 34~GHz direct EM ($\tau = 1$~ps) & $1.50\times 10^{-16}~\text{W\,m}^{-2}$ & $\text{SNR}_{\text{coh}} = 7.27\times 10^{-17}$ & $-14.14~\text{dex}$ & N/A & Thermally blocked \\
+Sgr~A* tidal gravity (5~$\mu$m nucleus) & $\nabla g = 6.85\times 10^{-35}~\text{s}^{-2}$ & $\text{SNR}_{\text{coh}} = 6.58\times 10^{-40}$ & $-37.18~\text{dex}$ & N/A & Thermally blocked \\
+CMB 34~GHz band (2.725~K, 10~GHz BW) & $2.22\times 10^{-8}~\text{W\,m}^{-2}$ & $\text{SNR}_{\text{coh}} = 1.08\times 10^{-8}$ & $-5.97~\text{dex}$ & N/A & Thermally blocked \\
+Solar X-flare 34~GHz ($10^4$~SFU) & $1.00\times 10^{-8}~\text{W\,m}^{-2}$ & $\text{SNR}_{\text{coh}} = 4.84\times 10^{-9}$ & $-6.31~\text{dex}$ & N/A & Thermally blocked \\
+Intra-chromatin radical pair ($r = 3.94$~\AA) & $50~\mu\text{T}$ ($\nu_Z = 1.401~\text{MHz}$) & $|2D| = 1{,}701.7~\text{MHz}$ & $1{,}214.4\times \nu_Z$ & N/A & Dipolar-locked kill-switch \\
+Tethered flavin radical pair ($1.0$--$4.39$~nm) & $50~\mu\text{T} \to \text{HMF}$ & $\tau_{\text{coh}} = 1$--$5~\mu\text{s}$ & $\cdot\text{OH} \ge 1\%$ & N/A & Narrow viable spin window \\
+Extra-chromatin ROS ($r > 4.39$~nm) & Cytoplasmic scavengers & $r = 10~\text{nm}$: $P_{\cdot\text{OH}} = 2.78\times 10^{-5}$ & $<1\%$ at $4.39$~nm & N/A & Antioxidant-quenched \\
+\midrule
+Endogenous intra-genomic $^{14}\text{C}$ beta & $0.00018~\text{mGy\,yr}^{-1}$ & $1.82\times 10^{-5}~\text{decays\,cell}^{-1}\,\text{yr}^{-1}$ & $0.00291\times\,^{40}\text{K}$ & $4.18\times 10^{-6}$ & Sub-floor (stoichiometric) \\
+Sea-level GCR secondary muons & $0.30~\text{mGy\,yr}^{-1}$ ($0.20~\text{keV}/\mu\text{m}$) & $0.447~\text{tracks\,cell}^{-1}\,\text{yr}^{-1}$ & $0.0156\times\,^{40}\text{K}$ & $2.24\times 10^{-5}$ & Below $^{40}\text{K}$ floor \\
+Sea-level GCR fast-neutron recoils & $0.010~\text{mGy\,yr}^{-1}$ ($50~\text{keV}/\mu\text{m}$) & $P_{\text{hit}}(80~\text{yr}) = 0.00476$ & $0.0430\times\,^{40}\text{K}$ & $6.18\times 10^{-5}$ & Below $^{40}\text{K}$ floor \\
+High-altitude (4,500~m) fast neutrons & $0.15~\text{mGy\,yr}^{-1}$ ($50~\text{keV}/\mu\text{m}$) & $P_{\text{hit}}(80~\text{yr}) = 0.0691$ & $0.645\times\,^{40}\text{K}$ & $9.27\times 10^{-4}$ & Approaches $^{40}\text{K}$ floor \\
+\textbf{Endogenous $^{40}\text{K}$ beta floor} & $\mathbf{0.18~\text{mGy\,yr}^{-1}}$ ($175~\text{Bq\,kg}^{-1}$) & $0.192~\text{tracks\,cell}^{-1}\,\text{yr}^{-1}$ & $\mathbf{1.000\times}$ (ref.) & $\mathbf{1.44\times 10^{-3}}$ & \textbf{Irreducible internal floor} \\
+LEO / ISS GCR + trapped protons & $60.0~\text{mGy\,yr}^{-1}$ ($140~\text{mSv\,yr}^{-1}$) & $0.716~\text{tracks\,cell}^{-1}\,\text{yr}^{-1}$ & $344.0\times\,^{40}\text{K}$ & $0.495$ & Viable orbital regime \\
+Deep-space / Mars transit GCR HZE & $180.0~\text{mGy\,yr}^{-1}$ ($500~\text{mSv\,yr}^{-1}$) & $0.537~\text{tracks\,cell}^{-1}\,\text{yr}^{-1}$ & $558.9\times\,^{40}\text{K}$ & $0.804$ & Viable deep-space regime \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{assets/fig1_forward_quantum_fractal_architecture.png}
+\caption{\textbf{Forward quantum--fractal energy-transduction boundaries and non-coding genomic $\pi$-stack hole-sink topology (Module~1).} (\textit{A}) Whole-genome signal-to-noise ratio across 12 astrophysical and terrestrial channels under single-element and maximum coherent scaling, illustrating the $14.14~\text{dex}$ Sgr~A* EM, $37.18~\text{dex}$ gravitational, and $5.97$--$6.31~\text{dex}$ microwave kill-switches versus viable ionizing spurs ($3{,}741.6\,k_B T$) and non-equilibrium spin-selective radical pairs. (\textit{B}) Frozen \textit{a priori} quantum--fractal sequence features (fractal dimension $D_f$, $\pi$-stack hole inverse participation ratio, Eckart proton-tunneling transmission $\kappa_H$, and composite QSI) across human GRCh38 conserved phastCons, distal intergenic, Zoonomia HAR, and HAQER compartments ($n = 24$ loci per class; mean $\pm$ SEM).}
+\label{fig:fig1}
+\end{figure*}
+
+Only two sub-cellular physical mechanisms bypass the $k_B T$ barrier cleanly: (i) ionizing particle spurs ($\sim 100~\text{eV} = 3{,}741.6\,k_B T$ per deposition), which inject localized radicals and electron holes capable of migrating along stacked guanine runs \cite{capobianco2016,peluso2019}; and (ii) non-equilibrium, spin-selective radical-pair reactions governed by the Haberkorn stochastic Liouville equation ($\tau_{\text{coh}} = 1$--$5~\mu\text{s}$) \cite{hore2016,kattnig2016,denton2024}. Explicit spatial modeling of the radical-pair exclusion boundary (Module~6; Table~\ref{tab:physical_bounds}, Fig.~\ref{fig:fig2}\textit{C}, and \textit{SI Appendix}, Table~S2) bounds spin-selective magnetosensitivity tightly from both sides. At intra-chromatin or base-stacking separations ($r = 3.94$~\AA), the axial electron--electron dipolar splitting $|2D(r)|$ reaches $1{,}701.7~\text{MHz}$, exceeding the $50~\mu\text{T}$ geomagnetic Zeeman frequency ($\nu_Z = 1.401~\text{MHz}$) by $1{,}214.4\times$ and locking singlet--triplet interconversion unless rescued by three-radical scavenging \cite{babcock2020,denton2024}. Conversely, beyond $r_{\text{crit}} = 4.39~\text{nm}$, intracellular antioxidants quench hydroxyl-radical survival below $1.0\%$ ($2.78 \times 10^{-5}$ at $10~\text{nm}$). Magnetic radical-pair coupling to DNA is therefore physically restricted to a narrow $1.0$--$4.39~\text{nm}$ chromatin-tethered flavoprotein window (e.g., nuclear CRY1/CRY2 or LSD1/KDM1A).
+
+\subsection{Three-Dimensional Fractal-Globule Chromatin Amplifies Distal Multi-Locus Track Interception Above an Irreducible $^{40}\text{K}$ Floor}
+
+To quantify how realistic interphase chromosome packing alters ionizing particle-track geometry, I simulated 10 independent replicate chromosomes ($1{,}500$ straight-line high-LET traversals per replicate; $15{,}000$ tracks per architecture; bit-for-bit reproducible across process hash seeds) across three 3D polymer ensembles: a Hi-C-calibrated Hilbert fractal globule ($R_g = 1.519 \pm 0.007~\mu\text{m}$, 3D fractal dimension $D_f = 3.054 \pm 0.006$, contact-probability exponent $\alpha = 1.188 \pm 0.008$), a compact equilibrium globule null ($D_f = 3.310 \pm 0.147$, $\alpha = 0.928 \pm 0.099$), and an open random walk null ($D_f = 2.246 \pm 0.145$, $\alpha = 1.370 \pm 0.102$) (Fig.~\ref{fig:fig2}\textit{A} and \textit{SI Appendix}, Text~S1).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[trim=0 0 0 25pt,clip,width=0.96\textwidth]{assets/fig5_fractal_globule_microdosimetry_and_rp_exclusion.png}
+\caption{\textbf{3D fractal-globule track interception, microdosimetry against the endogenous $^{40}\text{K}$ floor, and radical-pair spatial exclusion boundaries (Module~6).} (\textit{A}) Multi-locus and distal ($\ge 100$~kb) co-damage distributions across 10 replicate ensembles ($1{,}500$ tracks/replicate) showing a $2.30\times$ locus-hit and $2.66\times$ distal-pair amplification in fractal-globule chromatin versus open random walks ($p = 1.83 \times 10^{-4}$), while remaining $0.27\times$ below knotted equilibrium globules. (\textit{B}) Annual clustered DSB yield per cell relative to the irreducible endogenous $^{40}\text{K}$ beta floor ($1.44 \times 10^{-3}~\text{cell}^{-1}\,\text{yr}^{-1}$), separating sub-floor sea-level and 4,500~m terrestrial regimes from $>340\times$ LEO/ISS and Mars-transit regimes. (\textit{C}) Radical-pair exclusion diagram bounding viable flavin spin coupling strictly to $1.0$--$4.39~\text{nm}$ between dipolar locking ($1{,}214.4\times$ Zeeman at 3.94~\AA) and antioxidant quenching ($<1\%$ $\cdot\text{OH}$ survival beyond 4.39~nm).}
+\label{fig:fig2}
+\end{figure*}
+
+In the fractal-globule state, each hitting ionizing track intercepts $13.22 \pm 0.78$ chromatin loci (95th percentile: $26.26$ loci), a $2.30\times$ increase over the open random walk ($5.74 \pm 0.83$ loci; Mann--Whitney $U$ $p = 1.83 \times 10^{-4}$). More critically for c-NHEJ misrepair and structural deletions, $88.05\%$ of hitting tracks generate distal ($\ge 100$~kb linear genomic separation) co-damaged pairs, yielding $16.29 \pm 1.43$ distal co-damaged pairs per hit (median maximum 1D span $13.87~\text{Mb}$)---a $2.66\times$ amplification over the open random walk ($6.13 \pm 1.84$ pairs/hit, $p = 1.83 \times 10^{-4}$). Simultaneously, the knot-free territorial packing of the fractal globule suppresses inter-domain tangling relative to an equilibrium globule ($59.95 \pm 6.00$ distal pairs/hit; fractal/equilibrium ratio $= 0.272\times$, $p = 1.83 \times 10^{-4}$).
+
+Integrating this $2.303\times$ fractal-globule clustering multiplier into cavity microdosimetry exposes a sharp boundary against internal radioactivity (Table~\ref{tab:physical_bounds}, Fig.~\ref{fig:fig2}\textit{B}, and \textit{SI Appendix}, Text~S1 and Table~S2). Intracellular $^{40}\text{K}$ beta decay ($0.18~\text{mGy/yr}$, $175~\text{Bq/kg}$, whose stopping beta tracks terminate in high-LET delta-ray track ends) establishes an irreducible internal floor of $1.44 \times 10^{-3}$ clustered double-strand breaks (DSBs) $\text{cell}^{-1}\,\text{yr}^{-1}$. Both sea-level GCR secondary muons ($2.24 \times 10^{-5}~\text{cell}^{-1}\,\text{yr}^{-1}$; $0.0156\times$ $^{40}\text{K}$) and sea-level fast-neutron recoil protons ($6.18 \times 10^{-5}~\text{cell}^{-1}\,\text{yr}^{-1}$; $0.0430\times$ $^{40}\text{K}$, 80-year Poisson hit probability $0.476\%$) sit far below $^{40}\text{K}$, while intra-genomic $^{14}\text{C}$ decays ($0.150$ atoms/cell) contribute only $0.00291\times$ $^{40}\text{K}$. Even at 4,500~m elevation, high-altitude fast neutrons ($9.27 \times 10^{-4}~\text{cell}^{-1}\,\text{yr}^{-1}$) remain at $0.645\times$ the $^{40}\text{K}$ floor. Moreover, as shown in \textit{SI Appendix}, Text~S1, even under an extreme upper-bound sensitivity assumption giving relativistic sea-level muons the identical clustered-DSB efficiency per mGy as stopping $^{40}\text{K}$ betas ($0.30/0.18 = 1.67\times$), sea-level GCR stays order-unity with internal $^{40}\text{K}$. Only orbital and interplanetary exposures break cleanly above this noise floor: LEO/ISS GCR plus trapped protons ($140~\text{mSv/yr}$) yield $0.495$ clustered DSBs $\text{cell}^{-1}\,\text{yr}^{-1}$ ($344.0\times$ $^{40}\text{K}$), and deep-space Mars transit HZE ions ($500~\text{mSv/yr}$) reach $0.804$ clustered DSBs $\text{cell}^{-1}\,\text{yr}^{-1}$ ($558.9\times$ $^{40}\text{K}$).
+
+\subsection{Somatic Radiotherapy Specifically Surges Non-Coding ID8 Deletions, Whereas Normal Terrestrial Aging Follows Clock-Like SNVs}
+
+This physical hierarchy generates a crisp empirical prediction: normal terrestrial aging at sea level should show no cosmic-ray or quantum-feature excess, whereas high-energy ionizing exposure should specifically elevate c-NHEJ non-coding ID8 deletions. I tested both predictions across open somatic whole-genome sequencing (WGS) cohorts (Modules~2 and~11; \textit{SI Appendix}, Figs.~S1--S2 and Table~S5). First, in the open Zenodo normal-tissue WGS compendium (Zenodo 20558289: human neurons \cite{kim2022,luquette2022}, lifespan B lymphocytes \cite{zhang2019}, and somatic body-map tissues; $1{,}350$ non-coding and $210$ coding SNVs matched 1:1 to local sequence controls), adding 10 quantum--fractal features ($\pi$-stack hole-sink density, guanine-run length, local $D_f$, and sequence entropy) to classical replication-timing/GC/CpG covariates yielded zero predictive lift across 10/10 genomic subsets (\texttt{All\_NonCoding\_WGS}: 5-fold CV $\text{AUC}_{\text{classical}} = 0.6282$ vs.\ $\text{AUC}_{\text{quantum}} = 0.6239$, $\Delta\text{AUC} = -0.0043$, likelihood-ratio test $q_{\text{FDR}} = 0.914$; \textit{SI Appendix}, Fig.~S1). COSMIC v3.4 decomposition confirmed that endogenous clock-like signatures (SBS1 + SBS5 + SBS40) explain $100.0\%$ of distal intergenic ($n = 900$, cosine $0.920$) and intronic ($n = 450$, cosine $0.918$) normal somatic SNVs, with $0.0\%$ attributable to oxidative ROS signatures (SBS18/SBS8; \textit{SI Appendix}, Fig.~S2\textit{A}).
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Somatic ionizing-radiation specificity versus normal terrestrial aging and six-autosome (60.00~Mb) germline survival of non-coding COSMIC ID8 deletions (Module~11).} Every count, mean, SD, fold ratio, slope, and exact $p$-value is printed verbatim from deterministic outputs (full per-chromosome and per-cohort breakdowns in \textit{SI Appendix}, Tables~S4--S5).}
+\label{tab:somatic_germline_id8}
+\scriptsize\sffamily
+\begin{tabular}{@{}llrrlrl@{}}
+\toprule
+\textbf{Cohort / contrast (Dataset)} & \textbf{Metric / compartment} & \textbf{Group A} & \textbf{Group B} & \textbf{Effect / fold} & \textbf{Primary $p$} & \textbf{Interpretation} \\
+\midrule
+RT Colon vs.\ Unexposed Colon (Kuijk 2022) & Non-coding ID8 / clone & $45.10 \pm 23.41$ & $17.06 \pm 12.97$ & $\mathbf{2.64\times}$ (donor $2.71\times$) & $2.55\times 10^{-3}$ & Specific RT ID8 surge \\
+RT Colon vs.\ 5-FU/Plat Colon (Kuijk 2022) & Non-coding ID8 / clone & $45.10 \pm 23.41$ & $11.28 \pm 3.58$ & $\mathbf{4.00\times}$ (donor $3.90\times$) & $2.55\times 10^{-4}$ & Specific vs.\ chemotherapy \\
+5-FU/Plat vs.\ Unexposed Colon (Kuijk 2022) & Non-coding ID8 / clone & $11.28 \pm 3.58$ & $17.06 \pm 12.97$ & $0.66\times$ & $0.486$ & Negative control null \\
+RT Colon vs.\ Unexposed Colon (Kuijk 2022) & Non-coding MMEJ ($\ge 2$~bp MH) & $27.00 \pm 11.43$ & $9.06 \pm 3.65$ & $\mathbf{2.98\times}$ (donor $p=0.036$) & $4.18\times 10^{-4}$ & Co-elevated Alt-EJ DSBs \\
+RT Colon vs.\ Unexposed Colon (Kuijk 2022) & Non-coding tandem repeats & $3.50 \pm 2.17$ & $2.59 \pm 1.23$ & $1.35\times$ & $0.463$ & Slippage control null \\
+RT Liver (distant) vs.\ Unexposed Liver & Non-coding ID8 / clone & $16.00 \pm 0.00$ & $24.00 \pm 10.03$ & $0.67\times$ & $0.359$ & Out-of-field control null \\
+\midrule
+Unexposed Aging (13 donors, 9--68~yr) & Classical SNVs / clone & $+36.53~\text{yr}^{-1}$ & $R^2 = 0.793$ & $\rho = 0.905$ & $4.5\times 10^{-5}$ & Strong terrestrial SNV clock \\
+Unexposed Aging (13 donors, 9--68~yr) & Non-coding ID8 / clone & $+0.230~\text{yr}^{-1}$ & $R^2 = 0.155$ & $\rho = 0.264$ & $0.183$ & Weak/NS background aging \\
+\midrule
+Somatic generation: RT Colon (10 clones) & NC vs.\ CD ID8 (per Mb) & $451$ NC & $5$ CD & $1.12\times$ ($98.90\%$ NC) & $0.511$ & Uniform somatic hit rate \\
+Somatic generation: All Kuijk (75 clones) & NC vs.\ CD ID8 (per Mb) & $1{,}657$ NC & $15$ CD & $1.37\times$ ($99.10\%$ NC) & $0.129$ & Uniform somatic hit rate \\
+Somatic generation: Zhang 2019 B cells (56) & NC vs.\ CD ID8 (per Mb) & $37$ NC & $0$ CD & $100.0\%$ NC & $0.639$ & Uniform somatic hit rate \\
+\midrule
+Germline 1000G: \textbf{Pooled 60.00~Mb (6 chr)} & NC vs.\ CD ID8 (per Mb) & $\mathbf{94.02/\text{Mb}}$ ($5{,}561$) & $\mathbf{5.85/\text{Mb}}$ ($5$) & $\mathbf{16.06\times}$ (mod-3 $33.03\%$) & $\mathbf{6.46\times 10^{-28}}$ & Purifying selection reservoir \\
+Germline 1000G: chr22 (10.00~Mb) & NC vs.\ CD ID8 (per Mb) & $123.67/\text{Mb}$ ($1{,}211$) & $4.81/\text{Mb}$ ($1$) & $25.70\times$ (mod-3 $31.96\%$) & $2.37\times 10^{-10}$ & Strongest coding culling \\
+Germline 1000G: Sea-level $R_c$ (22 pops) & Rare NC ID8 / founder (60~Mb) & $\beta = +0.063$ & $\text{SE} = 0.047$ & Wrong sign ($q_{\text{FDR}} = 0.406$) & $0.203$ & Clean sea-level GCR null \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Second, I audited the open somatic indel callset of Kuijk et al.\ \cite{kuijk2022} comprising $n = 75$ deduplicated single-cell-derived healthy human colon and liver adult stem-cell clones across 27 donors (ages 9--68~yr), classifying every 5--50~bp deletion strictly under the COSMIC ID83 rubric (blunt 5:Del:R:0 and 1-bp microhomology 5:Del:M:1 = ID8). Direct-field pelvic radiotherapy in histologically normal colon stem cells ($n = 10$ clones, 3 donors) induced $45.10 \pm 23.41$ non-coding ID8 deletions/clone (donor mean $43.67$), representing a \textbf{$2.64\times$ surge} over unexposed healthy colon ($17.06 \pm 12.97$, $n = 17$ clones, 5 donors; clone Mann--Whitney $p = 2.55 \times 10^{-3}$; donor $p = 0.143$) and a \textbf{$4.00\times$ surge} over 5-fluorouracil/platinum chemotherapy-only colon ($11.28 \pm 3.58$, $n = 18$ clones, 4 donors; clone $p = 2.55 \times 10^{-4}$; donor $p = 0.114$) (Table~\ref{tab:somatic_germline_id8} and Fig.~\ref{fig:fig3}\textit{A}). Microhomology-mediated end joining (5:Del:M:2+) co-elevated $2.98\times$ ($27.00 \pm 11.43$ vs.\ $9.06 \pm 3.65$; clone $p = 4.18 \times 10^{-4}$; donor $p = 0.0357$), consistent with ionizing DSB repair \cite{kocakavuk2021,youk2024}. Crucially, every negative control remained null: chemotherapy-only colon showed no ID8 increase ($0.66\times$, $p = 0.486$), distant out-of-field liver biopsies from radiotherapy patients showed no systemic ID8 elevation ($16.00$ vs.\ $24.00 \pm 10.03$, $p = 0.359$), and polymerase-slippage tandem-repeat deletions (5:Del:R:1+) did not respond to radiotherapy ($3.50$ vs.\ $2.59$, $p = 0.463$).
+
+Directly contrasting terrestrial aging against ionizing radiation across the 13 unexposed healthy donors ($n = 33$ clones, ages 9--68~yr) resolves whether non-coding ID8 functions as a biological aging clock (Fig.~\ref{fig:fig3}\textit{B}). Whereas classical somatic SNVs accumulated steeply and linearly with chronological age ($+36.53~\text{SNVs}\,\text{yr}^{-1}$, donor $R^2 = 0.793$, $p = 4.5 \times 10^{-5}$, Spearman $\rho = 0.905$), non-coding ID8 accumulation was nearly flat and statistically non-significant ($+0.230~\text{ID8}\,\text{yr}^{-1}$, donor $R^2 = 0.155$, $p = 0.183$, $\rho = 0.264$; colon $+0.087~\text{yr}^{-1}$, $p = 0.750$; liver $+0.411~\text{yr}^{-1}$, OLS $p = 0.095$, $\rho = 0.711$, $p = 0.0481$). Thus, a single clinical radiotherapy course deposits $+28.0$ excess non-coding ID8 deletions per stem cell---equivalent to $>120$ years of terrestrial background accumulation---confirming that non-coding ID8 is an ionizing-radiation dosimeter rather than an endogenous aging clock.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[trim=0 0 0 36pt,clip,width=0.96\textwidth]{assets/fig9_somatic_id8_radiation_aging_and_multichr_1000g.png}
+\caption{\textbf{Somatic ionizing-radiation specificity, weak terrestrial aging, and six-autosome (60.00~Mb) germline validation of non-coding COSMIC ID8 deletions (Module~11).} (\textit{A}) Non-coding ID8 counts across $n = 75$ deduplicated healthy adult stem-cell clones (27 donors) from Kuijk et al.\ \cite{kuijk2022}, demonstrating specific $2.64\times$--$4.00\times$ elevation in direct-field radiotherapy colon with null chemotherapy, distant-liver, and repeat controls. (\textit{B}) Donor-level normal aging contrast (13 unexposed donors, ages 9--68~yr) showing steep SNV accumulation ($+36.5~\text{yr}^{-1}$, $R^2 = 0.793$) versus weak/non-significant non-coding ID8 slope ($+0.23~\text{yr}^{-1}$, $R^2 = 0.155$). (\textit{C}) Mechanistic separation of uniform somatic generation ($1.12\times$--$1.37\times$ non-coding/coding rate per Mb) from strong germline purifying selection ($16.06\times$ pooled across 60.00~Mb of 6 autosomes; $25.70\times$ on chr22; zero coding hits on chr2 and chr7). (\textit{D}) Pooled 60.00~Mb rare non-coding ID8 burden across 2,590 unrelated 1000 Genomes founders plotted against vertical geomagnetic cutoff rigidity $R_c$, confirming a clean sea-level null (0/6 GCR-aligned tests after controlling for superpopulation and neutral $\pi$).}
+\label{fig:fig3}
+\end{figure*}
+
+\subsection{Germline Purifying Selection Creates a 16.1-Fold Non-Coding ID8 Survival Reservoir Across 60 Mb While Confirming a Clean Sea-Level Rigidity Null}
+
+Comparing somatic generation against germline standing variation cleanly separates mutation induction from evolutionary filtering (Fig.~\ref{fig:fig3}\textit{C}, Table~\ref{tab:somatic_germline_id8}, and \textit{SI Appendix}, Fig.~S3 and Table~S4). In somatic cells prior to intergenerational selection, ID8 deletions arise nearly uniformly per megabase across non-coding and coding DNA: across all 75 Kuijk stem-cell clones, $1{,}657$ non-coding vs.\ $15$ coding ID8 deletions occurred ($99.10\%$ non-coding; per-Mb non-coding/coding ratio $= 1.37\times$, exact binomial $p = 0.129$ against the $1.23\%$ GRCh38 CDS footprint); in direct-field radiotherapy colon clones, $451$ non-coding vs.\ $5$ coding ID8 deletions occurred ($1.12\times$, $p = 0.511$); and in 56 normal human B lymphocytes from Zhang et al.\ \cite{zhang2019}, $37/37$ ($100.0\%$) ID8 deletions fell in non-coding DNA ($p = 0.639$, expected coding count $0.44$).
+
+In stark contrast, streaming 60.00~Mb of unrestricted high-coverage 1000 Genomes Project phased WGS data \cite{byrskabishop2022} across six autosomes (chr1, chr2, chr7, chr11, chr17, and chr22; 10.00~Mb gene-containing window per chromosome; $2{,}590$ unrelated founders, $\text{AC}_{\text{unrel}} \ge 2$; canonical 5--50~bp COSMIC ID83 range) revealed $5{,}561$ non-coding ID8 deletions ($94.02/\text{Mb}$; $3{,}663$ in unique intronic/intergenic DNA at $120.39/\text{Mb}$ and $1{,}898$ in RepeatMasker retrotransposons at $66.09/\text{Mb}$) versus only $5$ coding exonic ID8 deletions ($5.85/\text{Mb}$) across $0.854~\text{Mb}$ of CDS---a \textbf{$16.06\times$ pooled non-coding survival excess} (exact binomial $p = 6.46 \times 10^{-28}$). Every individual autosome replicated extreme coding depletion: chr11 ($7.51\times$, $918$ vs.\ $1$, $p = 4.76 \times 10^{-3}$), chr1 ($11.92\times$, $957$ vs.\ $1$, $p = 9.17 \times 10^{-5}$), chr17 ($17.57\times$, $1{,}177$ vs.\ $2$, $p = 5.67 \times 10^{-13}$), chr22 ($25.70\times$, $1{,}211$ vs.\ $1$, $p = 2.37 \times 10^{-10}$; closely matching the unrestricted $\ge 5$~bp Module~8 chr22 audit of $25.15\times$ [$1{,}185$ vs.\ $1$], \textit{SI Appendix}, Text~S2 and Fig.~S3\textit{A}), and zero surviving coding ID8 alleles on chr2 ($320$ vs.\ $0$, $p = 0.0273$) and chr7 ($978$ vs.\ $0$, $p = 0.0188$). Confirming evolutionary neutrality inside the non-coding channel, the fraction of non-coding ID8 deletion lengths divisible by three (mod-3) was $33.03\%$ (expected neutral $33.33\%$; range $31.69\%$--$34.20\%$ across all six autosomes).
+
+Testing whether this 60.00~Mb neutral ID8 reservoir tracks terrestrial geomagnetic cutoff rigidity ($R_c$, 1.3--16.8~GV) across the 22 unconfounded sea-level 1000 Genomes populations (with PEL quarantined \textit{a priori} due to coastal Lima sampling and Andean ancestral hypoxia) yielded a decisive empirical null (Fig.~\ref{fig:fig3}\textit{D} and \textit{SI Appendix}, Fig.~S3\textit{B}--\textit{C} and Table~S4). Controlling for superpopulation ancestry and neutral nucleotide diversity ($\pi_{\text{neutral}}$), zero of six population regressions reached FDR significance in the GCR-predicted direction: rare non-coding ID8 alleles per founder showed $\beta = +0.0627 \pm 0.0471~\text{GV}^{-1}$ ($p = 0.203$, $q_{\text{FDR}} = 0.406$; opposite to the negative slope predicted if low-$R_c$ high-latitude GCRs drove germline ID8), self-normalized ID8/repeat ratio showed $\beta = +0.0063 \pm 0.0105$ ($p = 0.561$), all non-coding ID8 showed an opposite-sign residual ($\beta = +0.990 \pm 0.314$, $q_{\text{FDR}} = 0.0395$), and moderate-altitude populations ($1{,}300$--$1{,}520$~m: CLM, LWK, MXL; $n = 25$ cohorts) showed no FDR-significant excess ($\beta = +0.785 \pm 0.459$, $q_{\text{FDR}} = 0.313$). Demographic history (out-of-Africa bottleneck structure, adjusted $R^2 = 0.935$) completely dominates sea-level germline ID8 variance, quantitatively matching the $^{40}\text{K}$ microdosimetry floor.
+
+\subsection{Spaceflight Opens Non-Coding Repeat Chromatin and Replicably Remodels \textit{CRY1}/\textit{Cry1} and DNA-Repair Pathways Across Human and Murine Missions}
+
+Moving from sub-floor terrestrial regimes to orbital spaceflight ($>340\times$ $^{40}\text{K}$), I first performed a live REST metadata audit of 11 NASA Open Science Data Repository (OSDR) spaceflight and simulated-GCR studies (OSD-120, OSD-238, OSD-365, OSD-340, OSD-366, OSD-569, OSD-570, OSD-352, OSD-612, OSD-613, and OSD-210; \textit{SI Appendix}, Table~S3). Crucially, \textbf{0 of 11} accessions currently host open, directly downloadable processed somatic VCF or indel tables: roadmap accessions OSD-120 and OSD-238 contain bulk RNA-seq only, OSD-365 returned an empty manifest, OSD-340, OSD-569, and OSD-210 provide raw FASTQ/md5sum manifests without processed variant calls, and OSD-366 (NSRL heavy-ion $^{56}\text{Fe}$/$^{28}\text{Si}$/$^{40}\text{Ar}$ DSB-coalescence across 15 mouse strains, $6{,}522$ samples) provides imaging and GWAS metadata without somatic indel VCFs. Documenting this repository gap explicitly prevents unverified extrapolation and identifies processed non-coding somatic indel callsets as a high-priority missing public asset.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[trim=0 0 0 25pt,clip,width=0.96\textwidth]{assets/fig6_osdr_spaceflight_noncoding_and_id8_audit.png}
+\caption{\textbf{NASA OSDR open-data audit, human spaceflight non-coding chromatin opening, cross-species \textit{CRY1}/\textit{Cry1} and DNA-repair remodeling, and COSMIC ID8 specificity (Module~7).} (\textit{A}) Inspiration4 human PBMC snATAC-seq (OSD-570) compartment enrichment across acute post-flight (I4-FP1: $87.76\%$ non-coding, $90.0\%$ chr22 repeat overlap) and early recovery (I4-RP1: $93.02\%$ non-coding, $90.3\%$ chr22 repeat overlap vs.\ $51.9\%$ genomic background), preceding complete chromatin closure at I4-RP2 and I4-RP3 (\textit{SI Appendix}, Table~S3). (\textit{B}) Multi-mission ISS mouse brain (OSD-352, OSD-612, OSD-613) differential expression across the frozen 22-gene c-NHEJ/HR/heterochromatin/flavin panel, highlighting replicated \textit{Cry1} repression alongside \textit{Trp53bp1}/\textit{Cbx5} induction and \textit{Rad51} suppression. (\textit{C}) COSMIC v3.4 ID83 benchmark demonstrating that ID8 carries $51.87\%$ blunt/1-bp microhomology $\ge 5$~bp deletion weight ($5.74\times$ runner-up ID6).}
+\label{fig:fig4}
+\end{figure*}
+
+In contrast, verified open processed epigenomic and transcriptomic tables across human and murine spaceflight cohorts reveal a highly reproducible non-coding chromatin and flavin/repair response (Fig.~\ref{fig:fig4} and \textit{SI Appendix}, Fig.~S2\textit{B} and Table~S3). In SpaceX Inspiration4 crew peripheral blood mononuclear cells (OSD-570 snATAC-seq \cite{overbey2024soma,kim2024}), the acute post-flight contrast (I4-FP1, $8{,}751$ unique differentially accessible regions [DARs], $99.38\%$--$100.0\%$ opening) placed \textbf{$87.76\%$ of all DARs in non-coding DNA} (intronic, proximal intergenic, and distal intergenic $>50$~kb). Mapping chr22 DARs ($n = 170$) onto RepeatMasker revealed \textbf{$90.00\%$ retrotransposon/repeat overlap} (50 LINE, 115 SINE, 26 LTR elements) versus $51.86\%$ chromosome background. While early recovery (I4-RP1, $2{,}285$ unique DARs, $93.02\%$ non-coding, $90.32\%$ chr22 repeat overlap; Fig.~\ref{fig:fig4}\textit{A}) retained residual opening ($89.8\%$--$98.2\%$), terrestrial recovery contrasts I4-RP2 ($6{,}233$ unique DARs, $93.33\%$ non-coding) and I4-RP3 ($5{,}204$ unique DARs, $93.39\%$ non-coding) reversed the chromatin-opening wave completely ($0.0\%$ opening across every compartment; mean $\log_2\text{FC} = -0.322$).
+
+Paired single-nucleus RNA-seq pseudobulk profiles from OSD-570 (\textit{SI Appendix}, Fig.~S2\textit{B}) demonstrated acute post-flight (I4-FP1) upregulation of the epigenetic demethylase \textit{TET2} ($\log_2\text{FC} = +0.519$, $p_{\text{adj}} = 3.00 \times 10^{-255}$) and DSB checkpoint kinase \textit{ATM} ($+0.346$, $p_{\text{adj}} = 6.51 \times 10^{-116}$) alongside repression of the flavin-binding circadian/repair regulator \textit{CRY1} ($-0.312$, $p_{\text{adj}} = 4.57 \times 10^{-149}$), with \textit{CRY1} repressed independently across CD4$^+$ T, CD8$^+$ T, other T, and NK cells. At recovery (I4-RP1), both axes inverted symmetrically (\textit{CRY1} $+0.524$, $p_{\text{adj}} = 9.58 \times 10^{-130}$; \textit{CRY2} $+0.305$, $p_{\text{adj}} = 1.85 \times 10^{-85}$; \textit{ATM} $-0.647$, $p_{\text{adj}} = 3.22 \times 10^{-133}$). Auditing open whole-blood and cell-free RNA spaceflight cohorts (Axiom-1 GSE276490 \cite{ao2025}: \textit{CRY1} $-0.261$, \textit{XRCC5} $+0.399$, \textit{XRCC6} $+0.393$; JAXA OSD-530 \cite{husna2024}: \textit{CRY1} $-0.573$, \textit{POLQ} $+0.487$, \textit{PRKDC} $+0.294$) showed concordant directional trends.
+
+Crucially, auditing three independent ISS mouse brain RNA-seq missions (OSD-352 RR-3, OSD-612 RR-10, and OSD-613 RRRM-2 young 12-week and old 29-week cohorts) against a frozen 22-gene c-NHEJ/HR/heterochromatin/flavin panel replicated this response across species (Fig.~\ref{fig:fig4}\textit{B}). In OSD-612 (RR-10), flight brains showed genome-wide significant repression of both \textit{Cry1} ($\log_2\text{FC} = -0.853$, $p_{\text{adj}} = 0.0141$, panel $q = 0.0112$) and the homologous-recombination recombinase \textit{Rad51} ($-0.900$, $p_{\text{adj}} = 0.0337$, panel $q = 0.0251$), alongside \textit{Cry2} upregulation ($+0.403$, $p_{\text{adj}} = 0.0456$). In OSD-613 (RRRM-2, 12-week cohort), flight brains again exhibited \textit{Cry1} downregulation ($-0.282$, nominal $p = 0.00555$, panel $q = 0.0407$) paired with genome-wide significant induction of the c-NHEJ 53BP1 promoter \textit{Trp53bp1} ($+0.535$, $p_{\text{adj}} = 0.00168$, panel $q = 1.53 \times 10^{-4}$) and the heterochromatin guardian \textit{Cbx5} (HP1$\alpha$; $+0.334$, $p_{\text{adj}} = 0.00502$, panel $q = 4.44 \times 10^{-4}$), whereas older 29-week mice (OSD-613) and shorter-archived RR-3 samples (OSD-352) showed attenuated changes. Benchmarking all 23 COSMIC v3.4 ID83 signatures (Fig.~\ref{fig:fig4}\textit{C}) confirmed that ID8 carries $51.87\%$ total blunt (5:Del:R:0: $23.80\%$) plus 1-bp microhomology (5:Del:M:1: $28.07\%$) deletion weight---$5.74\times$ higher than the runner-up ID6 ($9.04\%$, which is $68.97\%$ MMEJ)---making non-coding ID8 the exact mutational readout predicted when spaceflight opens repeat chromatin while tipping DSB repair away from \textit{Rad51}-mediated HR toward \textit{Trp53bp1}/c-NHEJ.
+
+\subsection{High-Resolution North Atlantic Drift Cores and Population-Genetic Dual-Gate Boundaries Rule Out Short-Excursion Human Evolution}
+
+Finally, to test whether geomagnetic excursions or deep-time astrophysical cycles drive detectable biological or macroevolutionary responses on Earth, I audited both high-resolution continuous pelagic drift cores (Module~9) and human accelerated non-coding regions / Dual-Gate fixation boundaries (Module~3).
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{North Atlantic pelagic drift-core resolution (8-cm / 10-cm bioturbation windows), 10,000-surrogate MTM coherence controls, and Dual-Gate evolutionary boundaries (Modules~3 and~9; complete band-by-band tables in \textit{SI Appendix}, Tables~S6--S7).}}
+\label{tab:deeptime_audit}
+\scriptsize\sffamily
+\begin{tabular}{@{}lllrrl@{}}
+\toprule
+\textbf{System / test} & \textbf{Window / regime} & \textbf{Control or gate metric} & \textbf{Observed} & \textbf{$p$ / $q_{\text{FDR}}$} & \textbf{Verdict} \\
+\midrule
+ODP Site 983 (Gardar Drift) & $0.06$--$805.1$~ka ($n=4{,}740$) & Sed.\ rate; 8-cm / 10-cm bioturb. & $13.50~\text{cm\,ka}^{-1}$ & $592.6 / 740.7~\text{yr}$ & Resolves $<2{,}000~\text{yr}$ \\
+IODP Site U1308 (N.\ Atlantic) & $3.0$--$1{,}500.0$~ka ($n=4{,}896$) & Sed.\ rate; 8-cm / 10-cm bioturb. & $7.32~\text{cm\,ka}^{-1}$ & $1{,}093.3 / 1{,}366.7~\text{yr}$ & Resolves $<2{,}000~\text{yr}$ \\
+Positive control: 983 vs.\ U1308 RPI & Non-orbital $48$--$80$~ka & MTM mean coherence (10k surr.) & $0.719$ & $p = 0.00010$ & Positive control PASS \\
+Positive control: U1308 $\delta^{18}\text{O}$ vs.\ 983 \textit{N.\ pach.} & Obliquity $37$--$45$~ka & MTM mean coherence (10k surr.) & $0.679$ & $p = 0.00460$ & Positive control PASS \\
+Positive control: U1308 $\delta^{18}\text{O}$ vs.\ 983 \textit{N.\ pach.} & Eccentricity $85$--$120$~ka & MTM mean coherence (10k surr.) & $0.849$ & $p = 0.00850$ & Positive control PASS \\
+Primary paleomag--biogenic (4 pairs) & 12 non-orbital MTM bands & Milankovitch + $\delta^{18}\text{O}$ residualized & 0/12 $q < 0.05$ & $q \ge 0.283$ & Clean paleomagnetic null \\
+Laschamp (41~ka) \& B--M (775~ka) windows & 8 core $\times$ proxy tests & AR(1) pre-whitened $r$ (2k surr.) & $|r| \le 0.121$ & $q \ge 0.424$ & Clean excursion null \\
+\midrule
+HAR / HAQER non-coding enrichment & 5 UCSC hg38 contrasts & GC + gBGC-controlled CV5 LRT & 0/5 $q < 0.05$ & $q = 0.297$--$0.999$ & gBGC-confounded null \\
+Dual-Gate: Archean (3.8~Ga, microbes) & $50\times$ GCR, $150~\text{Myr}$ & $(2 N_{\text{eff}} |s_{\text{eff}}|,\; \Delta \ln K)$ & $(200.0,\; 1.50\times 10^5)$ & Both $\ge 1$ & Cleared (viable) \\
+Dual-Gate: Galactic plane (32~Myr, metazoa) & $3\times$ GCR, $2~\text{Myr}$ & $(2 N_{\text{eff}} |s_{\text{eff}}|,\; \Delta \ln K)$ & $(2.00,\; 10.0)$ & Both $\ge 1$ & Cleared (viable) \\
+Dual-Gate: Spiral arm (145~Myr, metazoa) & $5\times$ GCR, $10~\text{Myr}$ & $(2 N_{\text{eff}} |s_{\text{eff}}|,\; \Delta \ln K)$ & $(3.40,\; 85.0)$ & Both $\ge 1$ & Cleared (viable) \\
+Dual-Gate: $^{60}\text{Fe}$ SN (2.6~Ma, hominins) & $10\times$ GCR, $10^5~\text{yr}$ & $(2 N_{\text{eff}} |s_{\text{eff}}|,\; \Delta \ln K)$ & $(1.50,\; 0.25)$ & Gate 2 $< 1$ & Kinetically blocked \\
+Dual-Gate: Brunhes--Matuyama (780~ka) & $1.82\times$ $^{10}\text{Be}$, $7~\text{kyr}$ & $(2 N_{\text{eff}} |s_{\text{eff}}|,\; \Delta \ln K)$ & $(0.45,\; 0.00525)$ & Both $< 1$ & Double-blocked neutral \\
+Dual-Gate: Laschamp (41~ka, \textit{H.\ sapiens}) & $1.82\times$ $^{10}\text{Be}$, $1~\text{kyr}$ & $(2 N_{\text{eff}} |s_{\text{eff}}|,\; \Delta \ln K)$ & $(0.30,\; 0.00060)$ & Both $< 1$ & Double-blocked neutral \\
+Dual-Gate: Modern Holocene sea level & $0.35~\text{mSv\,yr}^{-1}$, $10~\text{kyr}$ & $(2 N_{\text{eff}} |s_{\text{eff}}|,\; \Delta \ln K)$ & $(0.04,\; 0.00080)$ & Both $< 1$ & Double-blocked neutral \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Both Gardar Drift ODP Site 162-983 \cite{channell_pangaea808977,barker_pangaea904398} (median sedimentation rate $13.50~\text{cm\,ka}^{-1}$; 8-cm / 10-cm bioturbation windows $592.6 / 740.7~\text{yr}$) and North Atlantic IODP Site 303-U1308 \cite{hodell2016,hodell_pangaea808945,hodell_pangaea871936,hodell_pangaea831743} ($7.32~\text{cm\,ka}^{-1}$; 8-cm / 10-cm bioturbation windows $1{,}093.3 / 1{,}366.7~\text{yr}$) achieve sub-2,000-year temporal resolution across both the Laschamp excursion (41~ka) and Brunhes--Matuyama reversal (775~ka) (Table~\ref{tab:deeptime_audit} and Fig.~\ref{fig:fig5}). Multi-taper cross-spectral coherence calibrated against 10,000 AR(1)-matched phase-randomized Fourier surrogates passed both independent positive controls cleanly: inter-site paleomagnetic coherence between ODP 983 and IODP U1308 RPI peaked at $0.719$ in the non-orbital $48$--$80$~ka band ($p = 0.00010$), and climate-proxy coherence between U1308 benthic $\delta^{18}\text{O}$ and ODP 983 \textit{Neogloboquadrina pachyderma} peaked at $0.679$ in the 41-ka obliquity band ($p = 0.00460$) and $0.849$ in the 100-ka eccentricity band ($p = 0.00850$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[trim=0 0 0 28pt,clip,width=0.96\textwidth]{assets/fig8_pelagic_drift_cores_10k_surrogates.png}
+\caption{\textbf{High-resolution North Atlantic pelagic drift-core audit (ODP Site 983 and IODP Site U1308) calibrated against 10,000 AR(1) phase-randomized Fourier surrogates (Module~9).} (\textit{A}) Sedimentation-rate and 10-cm bioturbation-window audit confirming sub-2,000-year resolution across the full overlap record, Laschamp (25--55~ka), and Brunhes--Matuyama (720--820~ka) intervals (8-cm values in Table~\ref{tab:deeptime_audit}). (\textit{B}) Multi-taper cross-spectral coherence calibrated against 10,000 AR(1)-matched surrogates (vertical ticks: 95th percentile) confirming positive controls (983 vs.\ U1308 RPI at $48$--$80$~ka, $p = 0.00010$; $\delta^{18}\text{O}$ vs.\ \textit{N.\ pachyderma} at 100~ka $p = 0.00850$ and 41~ka $p = 0.00460$) alongside clean nulls across all primary Milankovitch-residualized non-orbital paleomagnetic--biogenic bands (0/12 FDR-significant, $q \ge 0.283$). (\textit{C}) Event-window audit across Laschamp and Brunhes--Matuyama showing deep RPI troughs ($z = -1.99$ to $-2.80$) with zero FDR-significant AR(1)-pre-whitened biogenic correlations (0/8 tests, $|r| \le 0.121$, $q \ge 0.424$).}
+\label{fig:fig5}
+\end{figure*}
+
+Yet after removing Milankovitch orbital harmonics (19, 23, 41, and 100~ka) and benthic $\delta^{18}\text{O}$ glacial variance, \textbf{0 of 12} primary non-orbital paleomagnetic--biogenic MTM bands (testing ODP 983 planktic foraminifera abundance and \textit{N.\ pachyderma} sinistral percentage, and IODP U1308 scanning-XRF biogenic $\text{Ca}/\text{Sr}$ and benthic $\delta^{13}\text{C}$) survived Benjamini--Hochberg FDR correction ($q_{\text{FDR}} \ge 0.283$; \textit{SI Appendix}, Table~S6). The sole band passing FDR among all 24 primary tests fell squarely inside the orbital precession band ($19$--$25$~ka, ODP 983 RPI vs.\ \textit{N.\ pachyderma}, $q_{\text{FDR}} = 0.0192$), reflecting residual climate--rock-magnetic lithologic coupling rather than geomagnetic forcing. Event-window regressions focused specifically on the Laschamp ($z_{\text{RPI}} = -2.46$ to $-2.80$) and Brunhes--Matuyama ($z_{\text{RPI}} = -1.99$ to $-2.23$) dipole troughs confirmed \textbf{0 of 8} significant AR(1)-pre-whitened biogenic correlations ($|r| \le 0.121$, $q_{\text{FDR}} \ge 0.424$).
+
+This paleomagnetic null aligns quantitatively with both genomic acceleration audits and population-genetic fixation theory (Table~\ref{tab:deeptime_audit}, Fig.~\ref{fig:fig6}, and \textit{SI Appendix}, Table~S7). Across five UCSC hg38 non-coding evolutionary contrasts (zooHARs, HAR2649, HAQERs, and distal intergenic subsets vs.\ phastCons conserved controls \cite{kostka2011,keough2022,christmas2023}), \textbf{0 of 5} showed significant quantum--fractal enrichment after controlling for GC content and GC-biased gene conversion (gBGC; LRT $q_{\text{FDR}} = 0.297$--$0.999$). Under the coupled population-genetic Dual-Gate criterion---requiring both drift resistance ($2 N_{\text{eff}} |s_{\text{eff}}| \ge 1$) and kinetic fixation sufficiency ($\Delta \ln K = s_{\text{eff}} T / \tau_{\text{gen}} \ge 1$)---sustained deep-time astrophysical regimes clear both gates: Archean primitive Earth ($3.8~\text{Ga}$, $50\times$ GCR: $2 N_{\text{eff}} |s_{\text{eff}}| = 200$, $\Delta \ln K = 1.50 \times 10^5$), $32~\text{Myr}$ Galactic-plane vertical crossings ($12.0$/$12.0$ in marine microbes; $2.0$/$10.0$ in metazoans), $145~\text{Myr}$ spiral-arm transits ($3.40$/$85.0$), and Jurassic geomagnetic hyper-reversal epochs ($1.20$/$45.0$). By contrast, brief Quaternary pulses are blocked in hominins: the $2.6~\text{Ma}$ $^{60}\text{Fe}$ nearby supernova ($10^5~\text{yr}$) clears drift ($1.50$) but is kinetically blocked ($\Delta \ln K = 0.25$), whereas the Brunhes--Matuyama reversal ($0.45$, $0.00525$), the Laschamp excursion calibrated to empirical PANGAEA~740067 $^{10}\text{Be}/^{9}\text{Be}$ ($1.82\times$ flux \cite{carcaillet_pangaea740067}; $0.30$, $0.00060$), and modern Holocene sea-level steady state ($0.04$, $0.00080$) are double-blocked in the neutral regime.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{assets/fig4_evolutionary_leaps_and_har_validation.png}
+\caption{\textbf{Evolutionary Dual-Gate phase boundaries and gBGC-controlled non-coding HAR/HAQER validation (Module~3).} (\textit{A}) Population-genetic Dual-Gate phase diagram plotting drift resistance ($2 N_{\text{eff}} |s_{\text{eff}}|$) against kinetic fixation sufficiency ($\Delta \ln K$), cleanly separating deep-time evolutionary regimes (Archean 3.8~Ga, 32~Myr Galactic-plane crossings, 145~Myr spiral-arm transits, Jurassic hyper-reversals) from kinetically blocked ($2.6~\text{Ma}$ $^{60}\text{Fe}$ supernova) and double-blocked (Brunhes--Matuyama, Laschamp, modern Holocene) hominin epochs. (\textit{B}) GC- and gBGC-adjusted odds ratios (per SD, 95\% CI) across UCSC hg38 HAR and HAQER non-coding contrasts confirming 0/5 FDR-significant quantum--fractal enrichment ($q_{\text{FDR}} = 0.297$--$0.999$), alongside the PBDB 96-stage Phanerozoic surrogate check.}
+\label{fig:fig6}
+\end{figure*}
+
+\section{Discussion}
+\label{sec:discussion}
+
+In plain terms, this study draws a sharp boundary between what cosmic radiation and quantum physics \emph{cannot} do to human DNA on Earth and what they \emph{do} measurably alter above Earth's atmosphere. On the ground, life is shielded not only by the atmosphere and magnetosphere, but also by two built-in biological noise floors: body-temperature thermal agitation ($k_B T$) and the natural radioactivity of potassium-40 inside every cell. Because those internal floors are far louder than faint cosmic radio waves, gravitational tides, or sea-level cosmic rays, ordinary human aging and recent human evolution show clean, reproducible nulls across every terrestrial test I ran. Once humans leave Earth's atmosphere, however, ionizing radiation jumps more than 340-fold above the internal $^{40}\text{K}$ floor, 3D chromosome folding multiplies clustered track hits, orbital flight opens non-coding repeat chromatin while shifting DNA-repair genes, and non-coding DNA preserves a radiation-specific deletion barcode (COSMIC ID8) that protein-coding genes rapidly purge.
+
+First, the clean nulls obtained across four independent empirical domains---sea-level non-coding somatic SNV aging (0/10 subsets), 60.00~Mb sea-level geomagnetic cutoff rigidity regressions (0/6 tests), gBGC-controlled HAR/HAQER evolution (0/5 contrasts), and high-resolution North Atlantic drift cores across Laschamp and Brunhes--Matuyama (0/12 non-orbital MTM bands; 0/8 reversal windows)---are not methodological failures; they are the exact quantitative consequence of the endogenous $^{40}\text{K}$ beta floor ($1.44 \times 10^{-3}$ clustered DSBs $\text{cell}^{-1}\,\text{yr}^{-1}$) and the kinetic fixation barrier in low-$N_{\text{eff}}$, long-generation primates. Crucially, Module~11 resolves an interpretive pitfall surrounding the dramatic $16.06\times$ pooled ($25.70\times$ on chr22) enrichment of COSMIC ID8 deletions in germline non-coding DNA. Direct inspection of healthy adult stem-cell clones \cite{kuijk2022} and normal B lymphocytes \cite{zhang2019} proves that ionizing radiation and background DSBs generate ID8 deletions nearly uniformly per megabase across coding and non-coding DNA ($1.12\times$--$1.37\times$), and that normal terrestrial aging drives linear SNV accumulation ($+36.5~\text{yr}^{-1}$, $R^2 = 0.793$) while leaving non-coding ID8 nearly flat ($+0.23~\text{yr}^{-1}$, $R^2 = 0.155$). Thus, the germline non-coding ID8 excess is a \textbf{purifying-selection survival reservoir}---coding frameshifts are ruthlessly purged while non-coding deletions survive neutrally (mod-3 $= 33.03\%$)---rather than an endogenous cellular aging clock.
+
+Second, above the $^{40}\text{K}$ threshold (LEO/ISS $344.0\times$; Mars transit $558.9\times$), three positive biophysical and biological mechanisms converge to create a directly actionable biodosimetry blueprint for NASA/Artemis and commercial deep-space missions \cite{mason2024,overbey2024soma}:
+\begin{enumerate}
+\item \textbf{3D Fractal-Globule Track Clustering:} Interphase Hi-C chromatin folding ($D_f = 3.054$) amplifies multi-locus hit counts $2.30\times$ and distal ($\ge 100$~kb) co-damaged locus pairs $2.66\times$ over open polymers, priming complex c-NHEJ misrepair along high-LET HZE tracks.
+\item \textbf{Replicated Spaceflight Chromatin Opening and Flavin/Repair Remodeling:} Acute human spaceflight (OSD-570) opens $8{,}751$ DARs predominantly in non-coding ($87.76\%$) and retrotransposon-rich ($90.0\%$ on chr22) DNA while acutely activating \textit{TET2}/\textit{ATM} and repressing \textit{CRY1}, a flavin-binding circadian/repair regulator sitting within the sole viable $1.0$--$4.39~\text{nm}$ chromatin-tethered radical-pair window. Independent ISS mouse brain cohorts (OSD-612, OSD-613) replicate \textit{Cry1} repression alongside \textit{Rad51} suppression and \textit{Trp53bp1}/\textit{Cbx5} induction, biasing DSB repair away from error-free HR toward c-NHEJ.
+\item \textbf{High-Specificity Non-Coding ID8 Readout:} Because ID8 concentrates $51.87\%$ of its mutational weight in $\ge 5$~bp blunt and 1-bp microhomology deletions ($5.74\times$ above ID6), responds specifically $2.64\times$--$4.00\times$ to direct-field ionizing radiation in healthy human stem cells without responding to 5-FU/platinum chemotherapy or terrestrial chronological aging, and spans $\approx 98.5\%$ of the genome without purifying-selection attrition, ultra-low-error duplex sequencing (NanoSeq or CODEC \cite{abascal2021,bae2023,lawson2025}) targeted to non-coding intergenic and repeat-flanking windows provides a vastly higher-signal radiation dosimeter than coding clonal-hematopoiesis panels alone \cite{menciatrinchant2020,brojakowska2022}.
+\end{enumerate}
+
+Several limitations define the immediate experimental frontier. First, my live audit proved that 0/11 open NASA OSDR studies currently host processed somatic VCF/indel callsets, precluding direct empirical measurement of flight-induced somatic ID8 accumulation in astronauts until controlled-access SOMA/Twins WGS or newly generated duplex-sequencing datasets are released in processed form. Second, in the Kuijk et al.\ radiotherapy cohort, donor sample sizes are modest ($n = 3$ direct-field RT donors, 10 clones), so clone-level Mann--Whitney significance ($p = 2.55 \times 10^{-3}$ vs.\ unexposed; $p = 2.55 \times 10^{-4}$ vs.\ chemotherapy) should be expanded in larger multi-tissue irradiated cohorts and heavy-ion (NSRL $^{56}\text{Fe}$/$^{28}\text{Si}$) duplex-sequencing experiments. Third, while Dual-Gate calculations show that $32~\text{Myr}$ Galactic-plane and $145~\text{Myr}$ spiral-arm transits are mathematically capable of clearing evolutionary fixation gates in high-$N_{\text{eff}}$ marine taxa, direct empirical confirmation requires high-resolution fossil origination/extinction time series corrected for rock-volume sampling bias.
+
+Taken together, these findings provide a clear, falsifiable roadmap for both basic biophysics and space medicine: discard thermally impossible antenna claims and sea-level cosmic aging narratives, and deploy duplex-sequenced non-coding COSMIC ID8 panels alongside chromatin/flavin monitoring to measure real high-LET radiation damage in deep-space crews.
+
+\section{Materials and Methods}
+\label{sec:methods}
+
+\subsection{Deterministic Execution, Public Code Repository, and Automated Audit}
+All 13 computational modules (\texttt{scripts/00}--\texttt{12}) were implemented in Python 3.12 with portable relative paths, fixed process-independent random seeds (\texttt{20261128} for Modules~0--5; \texttt{20261129} with fixed architecture offsets for Modules~6--12; verified bit-for-bit identical across independent \texttt{PYTHONHASHSEED} values), and single-threaded linear algebra (\texttt{OPENBLAS\_NUM\_THREADS=1}, \texttt{OMP\_NUM\_THREADS=1}). All code, curated output tables, publication figures, and manuscript sources are openly archived at \url{https://github.com/nahuelaquiles/cosmic-quantum-dna-dosimetry}. Controlled-access genomic repositories (EGA, dbGaP, PCAWG, UK Biobank, HGRAC) were quarantined and excluded; every empirical dataset came exclusively from unrestricted open public repositories. An automated audit script (\texttt{scripts/05\_audit\_results.py}) verified 79/79 file-integrity, probability-simplex, thermodynamic-bound, negative-control, and quantitative-invariant checks (\texttt{data/audit\_summary.json}).
+
+\subsection{Physical Kill-Switch, Radical-Pair, and 3D Fractal-Globule Models}
+Complete mathematical derivations and sensitivity checks are provided in \textit{SI Appendix}, Text~S1. For each astrophysical channel (Module~1), single-element absorbed energy $E_1$ on a 10-bp B-DNA segment ($\sigma_{\text{geom}} = 6.8~\text{nm}^2$) was compared against $k_B T = 26.73~\text{meV}$ ($310~\text{K}$) under both incoherent ($\sqrt{N_{\text{elem}}}$) and upper-bound coherent ($N_{\text{elem}} = 3.05 \times 10^8$) whole-genome scaling plus $100\times$ stochastic-resonance gain. For radical-pair exclusion boundaries (Module~6), axial electron--electron dipolar splitting $|2D(r)| = \frac{2\mu_0 (g_e \mu_B)^2}{4\pi h r^3}$ ($2D_0 = 104.082~\text{MHz}\cdot\text{nm}^3$) was compared against the $50~\mu\text{T}$ electron Zeeman frequency ($\nu_Z = g_e \mu_B B / h = 1.401~\text{MHz}$), while radial $\cdot\text{OH}$ survival followed $S_{\cdot\text{OH}}(r) = \exp[-\ln(100)\,r / r_{\text{crit}}]$ calibrated to $S_{\cdot\text{OH}}(4.39~\text{nm}) = 0.01$.
+
+Interphase 3D chromosome conformations (Module~6) were generated as 10 independent replicates per architecture (fractal globule via an exact unit-step 3D order-4 Hilbert space-filling territorial curve calibrated to Hi-C $P(s) \propto s^{-1.08}$ \cite{aiden2009}; compact equilibrium globule; and open 3D random walk) and intersected with $1{,}500$ isotropic straight-line high-LET tracks per replicate, measuring intercepted loci per hitting track and co-damaged pairs separated by $\ge 100~\text{kb}$ along the 1D sequence. Single-cell cavity microdosimetry ($R = 3.90~\mu\text{m}$, mean chord $\bar{\ell} = 5.20~\mu\text{m}$, $m_{\text{nuc}} = 2.485 \times 10^{-13}~\text{kg}$) combined specific energy $z_1 = \text{LET}\cdot\bar{\ell}/m_{\text{nuc}}$, annual traversal frequencies, and the empirical fractal-globule clustering multiplier ($2.303\times$) normalized against intracellular $^{40}\text{K}$ beta decay ($0.18~\text{mGy/yr}$, $1.438 \times 10^{-3}$ clustered DSBs $\text{cell}^{-1}\,\text{yr}^{-1}$).
+
+\subsection{Somatic Radiation/Aging, Spaceflight OSDR, and 60-Mb 1000 Genomes Audits}
+Extended protocols are detailed in \textit{SI Appendix}, Text~S2. Normal somatic SNVs (Module~2; Zenodo~20558289 \cite{zhang2019,kim2022,luquette2022}) were evaluated via 5-fold cross-validated logistic regression and nested likelihood-ratio tests comparing classical covariates against 10 quantum--fractal features, alongside NNLS decomposition onto COSMIC v3.4 SBS96 signatures \cite{alexandrov2020}. Somatic indels from Kuijk et al.\ \cite{kuijk2022} (Module~11; $n = 75$ deduplicated healthy adult stem-cell clones across 27 donors) and Zhang et al.\ \cite{zhang2019} ($n = 56$ normal B cells) were annotated against GRCh38 \texttt{ncbiRefSeqCurated} CDS boundaries and classified into COSMIC ID83 channels (ID8 = 5--50~bp deletions with 0-bp or 1-bp microhomology and zero tandem-repeat units; MMEJ = $\ge 2$~bp microhomology; Repeat = $\ge 1$ repeat unit) via exact flanking-sequence matching. Exposure contrasts used two-sided Mann--Whitney $U$ tests at clone and donor levels; aging slopes used donor-mean OLS and Spearman correlation.
+
+NASA OSDR accessions (Module~7) were audited live via the OSDR REST API. Open Inspiration4 PBMC snATAC-seq DARs (OSD-570 \cite{overbey2024soma,kim2024}) were intersected with GRCh38 RefSeq compartments and chr22 RepeatMasker annotations; ISS mouse brain GeneLab DESeq2 tables (OSD-352, OSD-612, OSD-613) were evaluated across a frozen 22-gene panel with genome-wide $p_{\text{adj}}$ and Benjamini--Hochberg panel $q_{\text{FDR}}$.
+
+Germline non-coding vs.\ coding ID8 survival and geomagnetic cutoff rigidity ($R_c$) contrasts (Modules~8 and~11) streamed 60.00~Mb of unrestricted high-coverage 1000 Genomes Project GRCh38 phased VCFs \cite{byrskabishop2022} (chr1, chr2, chr7, chr11, chr17, chr22; 10.00~Mb each) via tabix HTTP range requests across all $2{,}590$ unrelated founders ($\text{AC}_{\text{unrel}} \ge 2$; 5--50~bp COSMIC ID83 window in Module~11, unrestricted $\ge 5$~bp cross-check on chr22 in Module~8). Compartment enrichment used exact binomial tests; population-level $R_c$ ($n = 22$ sea-level) and moderate-altitude ($n = 25$) regressions used OLS controlling for superpopulation and neutral nucleotide diversity ($\pi_{\text{neutral}}$) with PEL quarantined \textit{a priori} and Benjamini--Hochberg FDR correction across all six pooled hypotheses.
+
+\subsection{Pelagic Drift-Core Spectral Coherence and Dual-Gate Evolutionary Bounds}
+Continuous North Atlantic drift-core records from ODP Site 162-983 \cite{channell_pangaea808977,barker_pangaea904398} and IODP Site 303-U1308 \cite{hodell2016,hodell_pangaea808945,hodell_pangaea871936,hodell_pangaea831743} were audited for median sedimentation rate and 8-cm/10-cm bioturbation windows, interpolated onto uniform $0.5~\text{ka}$ grids, residualized against Milankovitch orbital harmonics (19, 23, 41, and 100~ka) plus benthic $\delta^{18}\text{O}$, and tested via multi-taper cross-spectral coherence (DPSS tapers) against $10{,}000$ AR(1)-matched phase-randomized Fourier surrogates. Reversal-window correlations across Laschamp ($41~\text{ka}$) and Brunhes--Matuyama ($775~\text{ka}$) used $0.25~\text{ka}$ AR(1)-pre-whitened residuals against $2{,}000$ surrogates. Evolutionary HAR/HAQER contrasts (Module~3 \cite{kostka2011,keough2022,christmas2023}) controlled for GC content and gBGC proxies, and Dual-Gate evolutionary fixation bounds evaluated $2 N_{\text{eff}} |s_{\text{eff}}| \ge 1$ and $\Delta \ln K = s_{\text{eff}} T / \tau_{\text{gen}} \ge 1$ calibrated to empirical PANGAEA~740067 $^{10}\text{Be}/^{9}\text{Be}$ flux ratios \cite{carcaillet_pangaea740067}.
+
+\section{Data, Materials, and Software Availability}
+All source code (\texttt{scripts/00}--\texttt{12}), standalone baseline reference tables, curated CSV outputs, 300-DPI PNG/SVG figures, the 79-check automated audit log (\texttt{data/audit\_summary.json}), and both the PNAS manuscript and \textit{SI Appendix} LaTeX sources are publicly available without restriction at \url{https://github.com/nahuelaquiles/cosmic-quantum-dna-dosimetry}. All underlying empirical datasets are unrestricted open public records: Zenodo normal-tissue somatic WGS (\texttt{10.5281/zenodo.20558289}), Kuijk et al.\ healthy stem-cell somatic indel callsets \cite{kuijk2022}, EBI IGSR 1000 Genomes high-coverage GRCh38 phased VCFs \cite{byrskabishop2022}, COSMIC v3.4 reference mutational signatures \cite{alexandrov2020}, UCSC hg38 RefSeq/RepeatMasker/HAR/HAQER tracks, NASA OSDR (OSD-570, OSD-352, OSD-612, OSD-613, OSD-366), and PANGAEA marine sediment records (\texttt{10.1594/PANGAEA.740067}, \texttt{.808977}, \texttt{.904398}, \texttt{.808945}, \texttt{.871936}, \texttt{.831743}).
+
+\section{Acknowledgments}
+This computational investigation used exclusively open-access datasets curated by the NASA Open Science Data Repository (OSDR/GeneLab), the International Genome Sample Resource (1000 Genomes Project), the Wellcome Sanger Institute (COSMIC v3.4), the UCSC Genome Browser, Zenodo, and PANGAEA.
+
+{\footnotesize
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+}
+
+\end{document}

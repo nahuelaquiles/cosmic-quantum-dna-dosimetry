@@ -1,0 +1,422 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=pnasblue,citecolor=pnasblue,urlcolor=pnasblue]{hyperref}
+
+\definecolor{pnasblue}{RGB}{0,75,135}
+\definecolor{pnasgray}{RGB}{90,98,106}
+\definecolor{pnasrule}{RGB}{185,204,222}
+
+\titleformat{\section}
+  {\large\bfseries\sffamily\color{pnasblue}}
+  {}{0pt}{}[\vspace{2pt}{\color{pnasrule}\titlerule[0.7pt]}]
+\titleformat{\subsection}
+  {\normalsize\bfseries\sffamily\color{black}}
+  {}{0pt}{}
+
+\captionsetup{
+  font={small,sf},
+  labelfont={bf,color=pnasblue},
+  skip=5pt
+}
+
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{pnasgray}PNAS Supporting Information Appendix}
+\fancyhead[R]{\footnotesize\sffamily\color{pnasgray}Garcia}
+\fancyfoot[L]{\footnotesize\sffamily\color{pnasgray}Physical Boundaries, 3D Chromatin Clustering, and Non-Coding Indel Dosimetry}
+\fancyfoot[R]{\footnotesize\sffamily\color{pnasblue}\textbf{S\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pnasrule}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\sloppy
+
+\begin{document}
+
+\vspace*{-14pt}
+{\footnotesize\sffamily\bfseries\color{pnasblue}PNAS SUPPORTING INFORMATION APPENDIX}\\[3pt]
+{\color{pnasblue}\rule{\textwidth}{1.4pt}}\\[8pt]
+
+{\Large\sffamily\bfseries\color{pnasblue}Supporting Information for: Physical Boundaries, 3D Chromatin Clustering, and Non-Coding Indel Dosimetry of Cosmic-Ray and Spin-Selective DNA Coupling\par}
+\vspace{6pt}
+
+{\normalsize\sffamily\textbf{Nahuel Aquiles Garcia}}\\[2pt]
+{\footnotesize\sffamily Correspondence: \href{mailto:gecorpinfo@gmail.com}{gecorpinfo@gmail.com} \quad|\quad Public Code \& Audited Data Archive: \url{https://github.com/nahuelaquiles/cosmic-quantum-dna-dosimetry}}\\[10pt]
+
+\noindent\textbf{This PDF file includes:}
+\begin{itemize}
+  \item \textbf{SI Text S1:} Complete Biophysical Derivations, 3D Hilbert Fractal-Globule Algorithm, and $^{40}\text{K}$ Microdosimetry Sensitivity Bounds
+  \item \textbf{SI Text S2:} Extended Somatic, Germline 60-Mb 1000 Genomes, Spaceflight OSDR, Pelagic Drift-Core, and Dual-Gate Statistical Methods
+  \item \textbf{SI Tables S1--S7:} Full Audited Numerical Reference Tables Generated Directly from Deterministic Outputs
+  \item \textbf{SI Figures S1--S3:} Supplementary Somatic Aging, Spaceflight Expression, and Single-Chromosome 1000 Genomes Diagnostic Figures
+\end{itemize}
+
+\section*{SI Text S1: Biophysical Derivations, 3D Chromatin Track Geometry, and Sensitivity Bounds}
+
+\subsection*{1.1 Thermal Noise Floor and Whole-Genome Fractal Antenna Scaling (Module 1)}
+At physiological human core temperature $T = 310.15~\text{K}$, the characteristic thermal fluctuation energy per degree of freedom is
+\begin{equation}
+  k_B T = (1.380649 \times 10^{-23}~\text{J\,K}^{-1})(310.15~\text{K}) = 4.2821 \times 10^{-21}~\text{J} = 26.727~\text{meV}.
+\end{equation}
+For any incident non-ionizing electromagnetic flux $F$ ($\text{W\,m}^{-2}$) absorbed over a 10-bp B-DNA structural segment of geometric cross-section $\sigma_{\text{geom}} = (2.0~\text{nm})(3.4~\text{nm}) = 6.8 \times 10^{-18}~\text{m}^2$ during phase-coherence lifetime $\tau_{\text{coh}}$ ($\tau_{\text{coh}} = 1~\text{ps}$ in aqueous physiological chromatin; also tested up to an unphysical $1~\text{s}$ lossless cavity upper bound), the single-element absorbed energy is
+\begin{equation}
+  E_1 = F\,\sigma_{\text{geom}}\,\tau_{\text{coh}}.
+\end{equation}
+Across the $N_{\text{elem}} = 3.05 \times 10^8$ 10-bp elements of the $3.05~\text{Gb}$ haploid human genome, incoherent summation scales as $\text{SNR}_{\text{incoh}} = \sqrt{N_{\text{elem}}}\,(E_1 / k_B T)$, partial fractal coherence ($\gamma = 0.75$) scales as $N_{\text{elem}}^{0.75}(E_1 / k_B T)$, and the strict mathematical upper bound assuming lossless phase coherence across every chromosome simultaneously scales as $\text{SNR}_{\text{coh}} = N_{\text{elem}}\,(E_1 / k_B T)$. Even granting an additional $100\times$ stochastic-resonance ceiling ($\text{SNR}_{\text{SR}} = 100\,\text{SNR}_{\text{coh}}$), Sgr~A* 34~GHz radio flux ($1.50 \times 10^{-16}~\text{W\,m}^{-2}$) remains blocked by $14.14~\text{dex}$ ($\log_{10}[1 / (100\,\text{SNR}_{\text{coh}})] = 14.139$), tidal gravity from Sgr~A* ($4.30 \times 10^6~M_\odot$ at $8.28~\text{kpc}$, $\nabla g = 6.85 \times 10^{-35}~\text{s}^{-2}$ across a $5~\mu\text{m}$ nucleus) remains blocked by $37.18~\text{dex}$, the 2.725~K Cosmic Microwave Background 34~GHz band (10~GHz bandwidth) by $5.97~\text{dex}$, and a $10^4$~SFU solar X-class flare by $6.31~\text{dex}$ (Table~\ref{tab:si_s1}).
+
+\subsection*{1.2 Radical-Pair Dipolar Locking and Intracellular Antioxidant Quenching (Module 6)}
+Spin-selective radical-pair reactions bypass the equilibrium $k_B T$ barrier because singlet--triplet interconversion operates out of thermal equilibrium during spin coherence ($\tau_{\text{coh}} = 1$--$5~\mu\text{s}$). However, two physical kill-switches bound viable radical-pair coupling to DNA from both short and long distances. At separation $r$, the axial electron--electron dipolar (EED) splitting frequency between two unpaired electron spins is
+\begin{equation}
+  |2D(r)| = \frac{2 D_0}{r^3}, \qquad D_0 = \frac{\mu_0 (g_e \mu_B)^2}{4\pi h} = 52.041~\text{MHz}\cdot\text{nm}^3,
+\end{equation}
+giving $2D_0 = 104.082~\text{MHz}\cdot\text{nm}^3$, compared against the terrestrial $50~\mu\text{T}$ electron Zeeman Larmor frequency $\nu_Z = g_e \mu_B B / h = 1.4012~\text{MHz}$. At stacked DNA/intra-chromatin separation $r = 3.94$~\AA, $|2D| = 1{,}701.7~\text{MHz} = 1{,}214.4\,\nu_Z$, locking singlet--triplet interconversion against weak geomagnetic fields unless attenuated by three-radical scavenging or quantum Zeno dynamics \cite{babcock2020,denton2024}. At larger separations, hydroxyl-radical survival decays exponentially under intracellular antioxidant scavenging as $S_{\cdot\text{OH}}(r) = \exp[-\ln(100)\,r / r_{\text{crit}}]$ with $r_{\text{crit}} = 4.39~\text{nm}$ ($1\%$ survival; $2.78 \times 10^{-5}$ at $10~\text{nm}$), while $\text{H}_2\text{O}_2$ decays with enzymatic diffusion length $\lambda_{\text{H}_2\text{O}_2} = 1{,}067.22~\text{nm}$ (Table~\ref{tab:si_s2}, bottom). Viable magnetic radical-pair coupling to chromatin is therefore strictly confined to $1.0 \le r \le 4.39~\text{nm}$, matching chromatin-tethered flavoproteins such as CRY1/CRY2 and LSD1/KDM1A.
+
+\subsection*{1.3 3D Hilbert Fractal-Globule Track Simulation and Microdosimetric $^{40}\text{K}$ Sensitivity (Module 6)}
+To quantify how interphase chromosome packing modifies multi-locus high-LET ionizing damage (\texttt{scripts/06\_fractal\_globule\_chromatin\_target.py}), I generated 10 independent replicate conformations (seed \texttt{20261129} with fixed architecture offsets \texttt{1001}, \texttt{2002}, \texttt{3003}; verified bit-for-bit invariant across distinct \texttt{PYTHONHASHSEED} values) for three 4,096-monomer ($100~\text{Mb}$, $24.4~\text{kb}$/monomer) polymer ensembles:
+\begin{enumerate}
+  \item \textbf{Hi-C Fractal Globule:} exact unit-step recursive order-4 3D Hilbert space-filling territorial curve ($N = 4{,}096$ monomers, continuous unit-step continuity asserted in code) perturbed by sub-domain thermal jitter and scaled to a $1.52~\mu\text{m}$ territory ($R_g = 1.519 \pm 0.007~\mu\text{m}$, $D_f = 3.054 \pm 0.006$, $P(s) \propto s^{-1.188 \pm 0.008}$).
+  \item \textbf{Equilibrium Globule Null:} densely confined spherical polymer with long-range inter-domain mixing ($R_g = 1.371 \pm 0.033~\mu\text{m}$, $D_f = 3.310 \pm 0.147$, $\alpha = 0.928 \pm 0.099$).
+  \item \textbf{Open Random Walk Null:} unconfined 3D self-avoiding/Gaussian polymer ($R_g = 3.124 \pm 0.401~\mu\text{m}$, $D_f = 2.246 \pm 0.145$, $\alpha = 1.370 \pm 0.102$).
+\end{enumerate}
+Each replicate was intersected by $1{,}500$ isotropic straight-line tracks ($15{,}000$ tracks per architecture). The empirical multi-locus hit amplification in fractal globules relative to open random walks is $13.2157 / 5.7376 = 2.3033\times$ ($p = 1.83 \times 10^{-4}$), and distal ($\ge 100~\text{kb}$) co-damaged pair amplification is $16.2946 / 6.1343 = 2.6563\times$ ($p = 1.83 \times 10^{-4}$), while knot-free territoriality reduces distal entanglement to $0.2718\times$ that of equilibrium globules ($59.948$ pairs/hit).
+
+Single-cell cavity microdosimetry models a spherical hematopoietic stem-cell nucleus of radius $R = 3.90~\mu\text{m}$ (mean chord length $\bar{\ell} = \frac{4}{3}R = 5.20~\mu\text{m}$, water-equivalent nuclear mass $m_{\text{nuc}} = 2.485 \times 10^{-13}~\text{kg}$):
+\begin{equation}
+  z_1 = \frac{\text{LET}\cdot\bar{\ell}}{m_{\text{nuc}}}, \qquad \lambda_1 = \frac{D_{\text{yr}}}{z_1}, \qquad P_{\text{hit}}(80~\text{yr}) = 1 - \exp(-80\lambda_1).
+\end{equation}
+For intra-genomic $^{14}\text{C}$, exact molecular stoichiometry ($0.150$ $^{14}\text{C}$ atoms per diploid DNA molecule; half-life $5{,}730~\text{yr}$) fixes $\lambda_1 = 0.150 \ln(2)/5730 = 1.815 \times 10^{-5}~\text{decays\,cell}^{-1}\,\text{yr}^{-1}$. For intracellular $^{40}\text{K}$ ($0.18~\text{mGy\,yr}^{-1}$, $175~\text{Bq\,kg}^{-1}$), stopping beta particles ($E_{\max} = 1.31~\text{MeV}$) deposit $20$--$30\%$ of their energy in high-LET ($10$--$30~\text{keV}/\mu\text{m}$) terminal delta-ray track ends ($p_{\text{cDSB}} = 0.0075$, yielding $1.438 \times 10^{-3}$ clustered DSBs $\text{cell}^{-1}\,\text{yr}^{-1}$), whereas minimum-ionizing 4-GeV sea-level muons ($0.30~\text{mGy\,yr}^{-1}$, $\text{LET} = 0.20~\text{keV}/\mu\text{m}$) traverse cells without stopping ($p_{\text{cDSB}} = 5.0 \times 10^{-5}$, $0.0156\times\,^{40}\text{K}$). \textbf{Sensitivity bound:} even under an extreme upper-bound counterfactual assigning relativistic sea-level muons the identical clustered-DSB yield per mGy as stopping $^{40}\text{K}$ betas ($0.30 / 0.18 = 1.67\times$), total sea-level GCR remains order-unity with internal $^{40}\text{K}$, whereas LEO/ISS ($344.0\times$) and Mars transit ($558.9\times$) remain $>2$ orders of magnitude above the endogenous floor (Table~\ref{tab:si_s2}, top).
+
+\section*{SI Text S2: Extended Genomic, Spaceflight OSDR, and Paleomagnetic Statistical Methods}
+
+\subsection*{2.1 Exact Flanking-Sequence COSMIC ID83 Classifier and Window Reconciliation (Modules 8 and 11)}
+Every deletion was normalized by trimming shared prefix and suffix nucleotides to extract the exact deleted sequence $\text{del\_seq}$ of length $d$ at 0-based GRCh38 coordinates $[s, e)$. Against exact GRCh38 flanking reference DNA, downstream tandem-repeat unit count $R$ was computed as the number of consecutive copies of $\text{del\_seq}$ immediately downstream of $e$; microhomology length $M = \max(M_L, M_R)$ was computed as the maximal base-by-base prefix match with the right flank or suffix match with the left flank. Deletions with $R \ge 1$ were classified as \texttt{Tandem\_Repeat\_R1p} (\texttt{5:Del:R:1+}), deletions with $R = 0$ and $M \ge 2$ as \texttt{MMEJ\_MH2plus} (\texttt{5:Del:M:2+}), and deletions with $R = 0$ and $M \le 1$ as \texttt{ID8\_Blunt\_M0\_or\_M1} (\texttt{5:Del:R:0} + \texttt{5:Del:M:1}).
+
+In Module~11 (six autosomes, 60.00~Mb total: five $2.0~\text{Mb}$ gene-containing windows per chromosome on \texttt{chr1}, \texttt{chr2}, \texttt{chr7}, \texttt{chr11}, \texttt{chr17}, and \texttt{chr22}), deletions were restricted to the canonical COSMIC ID83 small-indel range ($5 \le d \le 50~\text{bp}$), yielding $1{,}211$ non-coding vs.\ $1$ coding ID8 deletions on \texttt{chr22} ($25.70\times$, $p = 2.37 \times 10^{-10}$) and $5{,}561$ vs.\ $5$ pooled across 60.00~Mb ($16.06\times$, $p = 6.46 \times 10^{-28}$; Table~\ref{tab:si_s4}, top). Module~8's single-chromosome \texttt{chr22} audit included unrestricted $\ge 5~\text{bp}$ deletions with raw \texttt{len(ref) - len(alt) >= 5}, yielding $1{,}185$ vs.\ $1$ ($25.15\times$, $p = 6.86 \times 10^{-10}$; Fig.~\ref{fig:si_s3}\textit{A})---completely concordant within $2.2\%$. Across population regressions, \texttt{PEL} (Peruvians sampled in coastal Lima at $\sim 150~\text{m}$ with high Andean hypoxic ancestry) was quarantined \textit{a priori} to prevent hypoxia-induced DNA-repair confounding, leaving $n = 22$ unconfounded sea-level cohorts for vertical cutoff rigidity ($R_c$) regressions and $n = 25$ cohorts (adding moderate-altitude non-hypoxic \texttt{CLM}, \texttt{LWK}, \texttt{MXL} at $1{,}300$--$1{,}520~\text{m}$) for altitude regressions (Table~\ref{tab:si_s4}, bottom).
+
+\subsection*{2.2 Kuijk et al.\ Somatic Clone Deduplication and Donor-vs-Clone Inference (Module 11A)}
+The open Kuijk et al.\ \cite{kuijk2022} healthy adult stem-cell somatic indel callset was deduplicated to $n = 75$ unique single-cell-derived colon and liver organoid clones across $27$ unique human donors (ages 9--68~yr) after removing technical replicates. Because multiple clones are nested within donors, Table~\ref{tab:si_s5} reports both clone-level and donor-aggregated Mann--Whitney $U$ $p$-values alongside donor-level OLS and Spearman aging regressions. Direct-field pelvic radiotherapy significantly elevates non-coding ID8 at the clone level ($2.64\times$ vs.\ unexposed colon, $p = 2.55 \times 10^{-3}$; $4.00\times$ vs.\ 5-FU/platinum chemotherapy, $p = 2.55 \times 10^{-4}$; donor-level means $43.67$ vs.\ $16.10$ and $11.21$, respectively, limited in donor-level power by $n = 3$ RT donors) and reaches significance at both clone ($p = 4.18 \times 10^{-4}$) and donor ($p = 0.0357$) levels for co-elevated MMEJ DSB deletions.
+
+\subsection*{2.3 Pelagic Drift-Core AR(1) Pre-Whitened 10,000-Surrogate MTM Protocol (Module 9)}
+Continuous records from Gardar Drift ODP Site 162-983 \cite{channell_pangaea808977,barker_pangaea904398} and IODP Site 303-U1308 \cite{hodell2016,hodell_pangaea808945,hodell_pangaea871936,hodell_pangaea831743} were audited for sedimentation rate and both 8-cm and 10-cm bioturbation filtering windows across the full overlap, Laschamp ($25$--$55~\text{ka}$), and Brunhes--Matuyama ($720$--$820~\text{ka}$) intervals (all six windows resolve $<2{,}000~\text{yr}$). Series were linearly interpolated onto uniform $0.5~\text{ka}$ grids, linearly detrended, and (for primary paleomagnetic--biogenic tests) residualized via OLS against sine/cosine Milankovitch harmonics at 19, 23, 41, and 100~ka plus concurrent benthic $\delta^{18}\text{O}$. Multi-taper cross-spectral coherence (DPSS tapers, $NW = 4$, $K = 7$) was calibrated against $10{,}000$ independent AR(1)-matched phase-randomized Fourier surrogates preserving both autocorrelation ($\hat{\phi}_1$) and power spectra (Table~\ref{tab:si_s6}, top). Reversal windows used $0.25~\text{ka}$ AR(1)-pre-whitened residuals calibrated against $2{,}000$ surrogates (Table~\ref{tab:si_s6}, bottom).
+
+\subsection*{2.4 Public GitHub Repository Reproduction Instructions}
+Every table, figure, and audit check in the main manuscript and this \textit{SI Appendix} can be reproduced directly from \url{https://github.com/nahuelaquiles/cosmic-quantum-dna-dosimetry} using Python~3.12 (\texttt{numpy}, \texttt{pandas}, \texttt{scipy}, \texttt{statsmodels}, \texttt{scikit-learn}, \texttt{matplotlib}, \texttt{requests}):
+\begin{verbatim}
+git clone https://github.com/nahuelaquiles/cosmic-quantum-dna-dosimetry.git
+cd cosmic-quantum-dna-dosimetry
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 scripts/05_audit_results.py
+\end{verbatim}
+
+\clearpage
+\section*{SI Tables S1--S7}
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Full 12-channel biophysical thermal-noise and whole-genome fractal-scaling audit (Module~1).}}
+\label{tab:si_s1}
+\scriptsize\sffamily
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+\textbf{Channel ID} & \textbf{$E_1 / k_B T$} & \textbf{$\text{SNR}_{\text{incoh}}$} & \textbf{$\text{SNR}_{\text{coh}}$} & \textbf{Gap (dex)} & \textbf{Physical verdict} \\
+\midrule
+SgrA\_EM\_34GHz\_Direct & 2.38e-25 & 4.16e-21 & 7.27e-17 & 14.14 & THERMALLY\_BLOCKED\_KILL\_SWITCH \\
+SgrA\_EM\_34GHz\_1s\_Resonant & 2.38e-13 & 4.16e-09 & 7.27e-05 & 2.14 & THERMALLY\_BLOCKED\_KILL\_SWITCH \\
+SgrA\_Tidal\_Gravity & 2.16e-48 & 3.77e-44 & 6.58e-40 & 37.18 & THERMALLY\_BLOCKED\_KILL\_SWITCH \\
+CMB\_34GHz\_Band & 3.53e-17 & 6.16e-13 & 1.08e-08 & 5.97 & THERMALLY\_BLOCKED\_KILL\_SWITCH \\
+Solar\_34GHz\_XFlare & 1.59e-17 & 2.77e-13 & 4.84e-09 & 6.31 & THERMALLY\_BLOCKED\_KILL\_SWITCH \\
+Geomagnetic\_ClosedShell\_DNA & 2.17e-07 & 3.79e-03 & 6.61e+01 & 0.00 & THERMALLY\_BLOCKED\_KILL\_SWITCH \\
+Geomagnetic\_Chromatin\_RadicalPair & 2.17e-07 & 3.79e-03 & 6.61e+01 & 0.00 & VIABLE\_PARTIAL\_OR\_DIRECT \\
+GCR\_SeaLevel\_Muons\_Neutrons & 3.74e+03 & 6.53e+07 & 1.14e+12 & 0.00 & VIABLE\_PARTIAL\_OR\_DIRECT \\
+GCR\_LEO\_ISS\_SAA\_Circadian & 3.74e+03 & 6.53e+07 & 1.14e+12 & 0.00 & VIABLE\_PARTIAL\_OR\_DIRECT \\
+Laschamp\_Excursion\_41ka & 3.74e+03 & 6.53e+07 & 1.14e+12 & 0.00 & VIABLE\_PARTIAL\_OR\_DIRECT \\
+GalacticPlane\_Crossing\_32Myr\_SN\_60Fe & 3.74e+03 & 6.53e+07 & 1.14e+12 & 0.00 & VIABLE\_PARTIAL\_OR\_DIRECT \\
+Archean\_3\_8Ga\_HighGCR & 3.74e+03 & 6.53e+07 & 1.14e+12 & 0.00 & VIABLE\_PARTIAL\_OR\_DIRECT \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Full 7-regime single-cell cavity microdosimetry vs.\ endogenous $^{40}\text{K}$ beta floor (top) and 14-distance spatial radical-pair exclusion profile (bottom: axial EED dipolar locking vs.\ $50~\mu\text{T}$ Zeeman $\nu_Z = 1.401~\text{MHz}$ and antioxidant quenching; Module~6).}}
+\label{tab:si_s2}
+\scriptsize\sffamily
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Regime ID} & \textbf{Dose} & \textbf{LET} & \textbf{$z_1$} & \textbf{$\lambda_1$} & \textbf{FG mult.} & \textbf{cDSB} & \textbf{Ratio vs.} \\
+ & \textbf{(mGy/yr)} & \textbf{(keV/$\mu$m)} & \textbf{(Gy)} & \textbf{(yr$^{-1}$)} & & \textbf{(cell$^{-1}$yr$^{-1}$)} & \textbf{$^{40}\text{K}$ floor} \\
+\midrule
+SeaLevel\_GCR\_Muons & 0.3 & 0.20 & 6.71e-04 & 4.47e-01 & 1.000 & 2.24e-05 & 0.01556$\times$ \\
+SeaLevel\_GCR\_FastNeutrons & 0.01 & 50.00 & 1.68e-01 & 5.96e-05 & 2.303 & 6.18e-05 & 0.043$\times$ \\
+HighAlt\_4500m\_FastNeutrons & 0.15 & 50.00 & 1.68e-01 & 8.95e-04 & 2.303 & 9.27e-04 & 0.6449$\times$ \\
+LEO\_ISS\_GCR\_HZE & 60 & 25.00 & 8.38e-02 & 7.16e-01 & 2.303 & 4.95e-01 & 344$\times$ \\
+DeepSpace\_Mars\_GCR\_HZE & 180 & 100.00 & 3.35e-01 & 5.37e-01 & 2.303 & 8.04e-01 & 558.9$\times$ \\
+Endogenous\_40K\_Beta\_Floor & 0.18 & 0.28 & 9.39e-04 & 1.92e-01 & 1.000 & 1.44e-03 & 1$\times$ \\
+Endogenous\_14C\_Intragenomic & 0.00018 & 12.00 & 9.92e-03 & 1.81e-05 & 2.303 & 4.18e-06 & 0.002907$\times$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{8pt}
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+\textbf{$r$ (nm)} & \textbf{$r$ (\AA)} & \textbf{$|2D|$ (MHz)} & \textbf{$|2D|/\nu_Z$} & \textbf{$S_{\cdot\text{OH}}(r)$} & \textbf{$S_{\text{H}_2\text{O}_2}(r)$} & \textbf{Biophysical verdict} \\
+\midrule
+0.350 & 3.50 & 2.43e+03 & 1.73e+03$\times$ & 6.927e-01 & 0.9997 & DIPOLAR\_LOCKED\_KILL\_SWITCH \\
+0.394 & 3.94 & 1.70e+03 & 1.21e+03$\times$ & 6.615e-01 & 0.9996 & DIPOLAR\_LOCKED\_KILL\_SWITCH \\
+0.450 & 4.50 & 1.14e+03 & 815$\times$ & 6.237e-01 & 0.9996 & DIPOLAR\_LOCKED\_KILL\_SWITCH \\
+0.600 & 6.00 & 482 & 344$\times$ & 5.329e-01 & 0.9994 & DIPOLAR\_LOCKED\_KILL\_SWITCH \\
+0.800 & 8.00 & 203 & 145$\times$ & 4.321e-01 & 0.9993 & DIPOLAR\_LOCKED\_KILL\_SWITCH \\
+1.000 & 10.00 & 104 & 74.3$\times$ & 3.503e-01 & 0.9991 & NARROW\_TETHERED\_WINDOW\_CRY1\_LSD1 \\
+1.500 & 15.00 & 30.8 & 22.0$\times$ & 2.073e-01 & 0.9986 & NARROW\_TETHERED\_WINDOW\_CRY1\_LSD1 \\
+2.000 & 20.00 & 13.0 & 9.28$\times$ & 1.227e-01 & 0.9981 & NARROW\_TETHERED\_WINDOW\_CRY1\_LSD1 \\
+3.000 & 30.00 & 3.85 & 2.75$\times$ & 4.298e-02 & 0.9972 & NARROW\_TETHERED\_WINDOW\_CRY1\_LSD1 \\
+4.390 & 43.90 & 1.23 & 0.878$\times$ & 1.000e-02 & 0.9959 & NARROW\_TETHERED\_WINDOW\_CRY1\_LSD1 \\
+10.000 & 100.00 & 0.104 & 0.0743$\times$ & 2.781e-05 & 0.9907 & ANTIOXIDANT\_QUENCHED\_KILL\_SWITCH \\
+50.000 & 500.00 & 0.000833 & 0.000594$\times$ & 1.663e-23 & 0.9542 & ANTIOXIDANT\_QUENCHED\_KILL\_SWITCH \\
+100.000 & 1000.00 & 0.000104 & 7.43e-05$\times$ & 2.766e-46 & 0.9106 & ANTIOXIDANT\_QUENCHED\_KILL\_SWITCH \\
+1067.220 & 10672.20 & 8.56e-08 & 6.11e-08$\times$ & 0.000e+00 & 0.3679 & ANTIOXIDANT\_QUENCHED\_KILL\_SWITCH \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Live NASA OSDR REST metadata audit across 11 spaceflight and simulated-GCR accessions (Module~7A) and Inspiration4 PBMC snATAC-seq contrast summary (OSD-570; Module~7B).}}
+\label{tab:si_s3}
+\scriptsize\sffamily
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+\textbf{Accession} & \textbf{Organism} & \textbf{Total files} & \textbf{Open VCFs} & \textbf{Processed tbls} & \textbf{Module~7 usage} \\
+\midrule
+OSD-120 & Arabidopsis thaliana & 851 & 0 & 3 & NO \\
+OSD-238 & Mus musculus & 565 & 0 & 3 & NO \\
+OSD-365 & N/A & 0 & 0 & 0 & NO \\
+OSD-340 & Mus musculus & 105 & 0 & 0 & NO \\
+OSD-366 & Mus musculus & 12738 & 0 & 6368 & YES\_GCR\_DSB\_DESIGN \\
+OSD-569 & Homo sapiens & 11 & 0 & 2 & NO \\
+OSD-570 & Homo sapiens & 12 & 0 & 4 & YES\_SNATAC\_NONCODING \\
+OSD-352 & Mus musculus & 228 & 0 & 26 & YES\_BRAIN\_REPAIR\_DE \\
+OSD-612 & Mus musculus & 233 & 0 & 35 & YES\_BRAIN\_REPAIR\_DE \\
+OSD-613 & Mus musculus & 417 & 0 & 59 & YES\_BRAIN\_REPAIR\_DE \\
+OSD-210 & Arabidopsis thaliana & 6 & 0 & 0 & NO \\
+\bottomrule
+\end{tabular}
+
+\vspace{8pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{OSD-570 contrast} & \textbf{Unique DARs} & \textbf{Non-coding \%} & \textbf{Opening \% range} & \textbf{Mean $\log_2\text{FC}$} & \textbf{chr22 DARs} & \textbf{chr22 repeat \%} \\
+\midrule
+I4-FP1 & 8,751 & 87.76\% & 99.4\%--100.0\% & +0.305 & 170 & 90.00\% \\
+I4-FP2 & 536 & 77.98\% & 34.2\%--70.3\% & -0.026 & 11 & 100.00\% \\
+I4-RP1 & 2,285 & 93.02\% & 89.8\%--98.2\% & +0.319 & 62 & 90.32\% \\
+I4-RP2 & 6,233 & 93.33\% & 0.0\%--0.0\% & -0.322 & 92 & 86.96\% \\
+I4-RP3 & 5,204 & 93.39\% & 0.0\%--0.0\% & -0.319 & 78 & 84.62\% \\
+I4-LP1 & 16,118 & 91.39\% & 99.8\%--100.0\% & +0.368 & 352 & 87.50\% \\
+I4-LP2 & 742 & 80.34\% & 13.8\%--54.4\% & -0.151 & 14 & 100.00\% \\
+I4-LP3 & 653 & 79.31\% & 23.1\%--59.5\% & -0.094 & 10 & 100.00\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Six-autosome (60.00~Mb) high-coverage 1000 Genomes germline ID8 compartment survival and population cutoff-rigidity/altitude regressions across 2,590 unrelated founders (Module~11B; PEL quarantined \textit{a priori}).}}
+\label{tab:si_s4}
+\scriptsize\sffamily
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Chrom.} & \textbf{CDS Mb} & \textbf{CD ID8 (/Mb)} & \textbf{NC ID8 (/Mb)} & \textbf{Repeat ID8} & \textbf{NC/CD fold} & \textbf{NC mod-3} & \textbf{Binom.\ $p$} \\
+\midrule
+chr1 & 0.123 & 1 (8.13) & 957 (96.89) & 340 & 11.92$\times$ & 33.75\% & 9.17e-05 \\
+chr2 & 0.112 & 0 (0.00) & 320 (32.36) & 94 & $\infty$ & 33.44\% & 2.73e-02 \\
+chr7 & 0.041 & 0 (0.00) & 978 (98.20) & 281 & $\infty$ & 34.05\% & 1.88e-02 \\
+chr11 & 0.081 & 1 (12.32) & 918 (92.55) & 275 & 7.51$\times$ & 34.20\% & 4.76e-03 \\
+chr17 & 0.290 & 2 (6.90) & 1,177 (121.21) & 506 & 17.57$\times$ & 31.69\% & 5.67e-13 \\
+chr22 & 0.208 & 1 (4.81) & 1,211 (123.67) & 402 & 25.70$\times$ & 31.96\% & 2.37e-10 \\
+POOLED\_6\_AUTOSOMES\_60MB & 0.854 & 5 (5.85) & 5,561 (94.02) & 1,898 & 16.06$\times$ & 33.03\% & 6.46e-28 \\
+\bottomrule
+\end{tabular}
+
+\vspace{8pt}
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+\textbf{Regression test (60.00~Mb)} & \textbf{$n_{\text{pop}}$} & \textbf{$\beta$} & \textbf{SE} & \textbf{Adj.\ $R^2$} & \textbf{$p$} & \textbf{$q_{\text{FDR}}$} & \textbf{GCR sign?} \\
+\midrule
+SeaLevel\_Rc\_60Mb\_rare\_id8\_nc\_per\_ind & 22 & +0.0627 & 0.0471 & 0.935 & 0.2030 & 0.4059 & False \\
+SeaLevel\_Rc\_60Mb\_all\_id8\_nc\_per\_ind & 22 & +0.9896 & 0.3140 & 0.989 & 0.0066 & 0.0395 & False \\
+SeaLevel\_Rc\_60Mb\_rare\_id8\_over\_repeat\_ratio & 22 & +0.0063 & 0.0105 & 0.413 & 0.5605 & 0.6726 & False \\
+SeaLevel\_Rc\_60Mb\_rare\_mmej\_nc\_per\_ind & 22 & +0.0075 & 0.0449 & 0.952 & 0.8688 & 0.8688 & False \\
+ModAlt\_1300\_1520m\_60Mb\_rare\_id8\_nc\_per\_ind & 25 & +0.7848 & 0.4586 & 0.910 & 0.1042 & 0.3126 & True \\
+ModAlt\_1300\_1520m\_60Mb\_rare\_id8\_over\_repeat\_ratio & 25 & -0.0488 & 0.0749 & 0.416 & 0.5228 & 0.6726 & False \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Complete somatic ionizing-radiation specificity, negative controls, terrestrial aging slopes, and somatic compartment generation tests across Kuijk et al.\ ($n = 75$ clones, 27 donors) and Zhang et al.\ ($n = 56$ B cells) (Module~11A).} For exposure contrasts, Group~A/B show clone means; for aging regressions, Group~A shows clone mean and Group~B shows donor age span and donor $R^2$; for compartment generation tests, Group~A/B show exact total counts and per-Mb-per-cell rates.}
+\label{tab:si_s5}
+\scriptsize\sffamily
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Test ID} & \textbf{Clones/Donors} & \textbf{Group A} & \textbf{Group B / Range} & \textbf{Fold / slope} & \textbf{$p$ (clone)} & \textbf{$p$ (donor)} \\
+\midrule
+RT\_Colon\_vs\_Unexposed\_Colon\_ID8\_NC & 10/3 & 45.10 & 17.06 & 2.64$\times$ & 2.551e-03 & 0.1429 \\
+RT\_Colon\_vs\_ChemoOnly\_Colon\_ID8\_NC & 10/3 & 45.10 & 11.28 & 4.00$\times$ & 2.547e-04 & 0.1143 \\
+ChemoOnly\_Colon\_vs\_Unexposed\_Colon\_ID8\_NC & 18/4 & 11.28 & 17.06 & 0.66$\times$ & 4.861e-01 & 1.0000 \\
+RT\_Colon\_vs\_Unexposed\_Colon\_MMEJ\_NC & 10/3 & 27.00 & 9.06 & 2.98$\times$ & 4.176e-04 & 0.0357 \\
+RT\_Colon\_vs\_Unexposed\_Colon\_Repeat\_NC & 10/3 & 3.50 & 2.59 & 1.35$\times$ & 4.633e-01 & 0.2938 \\
+RT\_Liver\_Distant\_vs\_Unexposed\_Liver\_ID8\_NC & 2/1 & 16.00 & 24.00 & 0.67$\times$ & 3.592e-01 & 0.5596 \\
+ChemoOnly\_Liver\_vs\_Unexposed\_Liver\_ID8\_NC & 12/6 & 24.75 & 24.00 & 1.03$\times$ & 7.803e-01 & 0.4767 \\
+Aging\_Unexposed\_Colon\_ID8\_NC & 17/5 & 17.06 & 9--67~yr ($R^2{=}0.039$) & +0.087/yr & 6.818e-01 & 0.7504 \\
+Aging\_Unexposed\_Liver\_ID8\_NC & 16/8 & 24.00 & 24--68~yr ($R^2{=}0.396$) & +0.411/yr & 5.126e-02 & 0.0946 \\
+Aging\_Unexposed\_Combined\_ID8\_NC & 33/13 & 20.42 & 9--68~yr ($R^2{=}0.155$) & +0.230/yr & 3.042e-01 & 0.1832 \\
+Aging\_Unexposed\_Combined\_SNV & 33/13 & 2314.06 & 9--68~yr ($R^2{=}0.793$) & +36.534/yr & 1.440e-10 & 4.486e-05 \\
+Somatic\_Compartment\_RT\_Colon\_ID8 & 10/3 & 451 (0.0170/Mb) & 5 (0.0152/Mb) & 1.12$\times$ & 5.114e-01 & --- \\
+Somatic\_Compartment\_Unexposed\_All\_ID8 & 33/13 & 674 (0.0077/Mb) & 6 (0.0055/Mb) & 1.40$\times$ & 2.709e-01 & --- \\
+Somatic\_Compartment\_AllHealthy\_Kuijk\_ID8 & 75/27 & 1,657 (0.0083/Mb) & 15 (0.0061/Mb) & 1.37$\times$ & 1.293e-01 & --- \\
+Somatic\_Compartment\_Zhang2019\_Bcells\_ID8 & 56/14 & 37 (0.00024/Mb) & 0 (0.0000/Mb) & 100\% NC & 6.393e-01 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+
+\begin{table}[h]
+\centering
+\caption{\textbf{North Atlantic drift-core (ODP Site 983 and IODP Site U1308) 10,000-surrogate MTM coherence audit (top: all 12 primary non-orbital bands plus significant positive-control bands) and 2,000-surrogate Laschamp/Brunhes--Matuyama event-window regressions (bottom; Module~9).}}
+\label{tab:si_s6}
+\scriptsize\sffamily
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Analysis pair} & \textbf{Frequency band} & \textbf{Obs.\ coh.} & \textbf{95th surr.} & \textbf{$p_{\text{10k}}$} & \textbf{$q_{\text{FDR}}$} \\
+\midrule
+ODP983\_RPI\_vs\_PlankticForam\_log1p & SubOrbital\_2\_15ka & 0.200 & 0.218 & 0.35036 & 0.769 \\
+ODP983\_RPI\_vs\_PlankticForam\_log1p & NonOrbital\_26\_36ka & 0.106 & 0.340 & 0.89801 & 0.995 \\
+ODP983\_RPI\_vs\_PlankticForam\_log1p & NonOrbital\_48\_80ka & 0.187 & 0.257 & 0.27607 & 0.769 \\
+ODP983\_RPI\_vs\_Npachyderma\_pct & SubOrbital\_2\_15ka & 0.208 & 0.228 & 0.38206 & 0.769 \\
+ODP983\_RPI\_vs\_Npachyderma\_pct & NonOrbital\_26\_36ka & 0.170 & 0.430 & 0.60594 & 0.909 \\
+ODP983\_RPI\_vs\_Npachyderma\_pct & NonOrbital\_48\_80ka & 0.390 & 0.345 & 0.02360 & 0.283 \\
+IODP\_U1308\_RPI\_vs\_Biogenic\_CaSr & SubOrbital\_2\_15ka & 0.156 & 0.216 & 1.00000 & 1.000 \\
+IODP\_U1308\_RPI\_vs\_Biogenic\_CaSr & NonOrbital\_26\_36ka & 0.138 & 0.373 & 0.90091 & 0.995 \\
+IODP\_U1308\_RPI\_vs\_Biogenic\_CaSr & NonOrbital\_48\_80ka & 0.213 & 0.296 & 0.23538 & 0.769 \\
+IODP\_U1308\_RPI\_vs\_Benthic\_d13C & SubOrbital\_2\_15ka & 0.219 & 0.218 & 0.03790 & 0.303 \\
+IODP\_U1308\_RPI\_vs\_Benthic\_d13C & NonOrbital\_26\_36ka & 0.168 & 0.300 & 0.59694 & 0.909 \\
+IODP\_U1308\_RPI\_vs\_Benthic\_d13C & NonOrbital\_48\_80ka & 0.062 & 0.252 & 0.98090 & 1.000 \\
+ODP983\_RPI\_vs\_U1308\_RPI\_GeomagneticPosCtrl & SubOrbital\_2\_15ka & 0.233 & 0.224 & 0.00620 & PosCtrl \\
+ODP983\_RPI\_vs\_U1308\_RPI\_GeomagneticPosCtrl & Precession\_19\_25ka\_Milankovitch & 0.533 & 0.371 & 0.00040 & PosCtrl \\
+ODP983\_RPI\_vs\_U1308\_RPI\_GeomagneticPosCtrl & NonOrbital\_26\_36ka & 0.488 & 0.397 & 0.00480 & PosCtrl \\
+ODP983\_RPI\_vs\_U1308\_RPI\_GeomagneticPosCtrl & NonOrbital\_48\_80ka & 0.719 & 0.435 & 0.00010 & PosCtrl \\
+U1308\_d18O\_vs\_ODP983\_Npachyderma\_OrbitalPosCtrl & Precession\_19\_25ka\_Milankovitch & 0.559 & 0.528 & 0.02910 & PosCtrl \\
+U1308\_d18O\_vs\_ODP983\_Npachyderma\_OrbitalPosCtrl & NonOrbital\_26\_36ka & 0.540 & 0.485 & 0.01620 & PosCtrl \\
+U1308\_d18O\_vs\_ODP983\_Npachyderma\_OrbitalPosCtrl & Obliquity\_37\_45ka\_Milankovitch & 0.679 & 0.549 & 0.00460 & PosCtrl \\
+U1308\_d18O\_vs\_ODP983\_Npachyderma\_OrbitalPosCtrl & NonOrbital\_48\_80ka & 0.496 & 0.490 & 0.04619 & PosCtrl \\
+U1308\_d18O\_vs\_ODP983\_Npachyderma\_OrbitalPosCtrl & Eccentricity\_85\_120ka\_Milankovitch & 0.849 & 0.794 & 0.00850 & PosCtrl \\
+\bottomrule
+\end{tabular}
+
+\vspace{8pt}
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+\textbf{Event window} & \textbf{Core} & \textbf{Biogenic proxy} & \textbf{Min RPI $z$} & \textbf{AR(1) $r$} & \textbf{$p_{\text{2k}}$} & \textbf{$q_{\text{FDR}}$} \\
+\midrule
+Laschamp\_Excursion\_41ka & ODP\_983 & log1p\_Planktic\_Foram\_per\_g & -2.46 & -0.0632 & 0.3453 & 0.921 \\
+Laschamp\_Excursion\_41ka & ODP\_983 & N\_pachyderma\_sinistral\_pct & -2.46 & -0.0388 & 0.6207 & 0.997 \\
+Laschamp\_Excursion\_41ka & IODP\_U1308 & Biogenic\_Ca\_Sr\_ratio & -2.80 & +0.0095 & 0.9061 & 0.997 \\
+Laschamp\_Excursion\_41ka & IODP\_U1308 & Benthic\_Cibicidoides\_d13C & -2.80 & -0.1208 & 0.0530 & 0.424 \\
+Brunhes\_Matuyama\_Reversal\_775ka & ODP\_983 & log1p\_Planktic\_Foram\_per\_g & -1.99 & +0.0080 & 0.8851 & 0.997 \\
+Brunhes\_Matuyama\_Reversal\_775ka & ODP\_983 & N\_pachyderma\_sinistral\_pct & -1.99 & -0.0622 & 0.2859 & 0.921 \\
+Brunhes\_Matuyama\_Reversal\_775ka & IODP\_U1308 & Biogenic\_Ca\_Sr\_ratio & -2.23 & +0.0125 & 0.8116 & 0.997 \\
+Brunhes\_Matuyama\_Reversal\_775ka & IODP\_U1308 & Benthic\_Cibicidoides\_d13C & -2.23 & +0.0003 & 0.9970 & 0.997 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Full 9-regime population-genetic Dual-Gate phase boundary table (top) and 5 GC/gBGC-controlled UCSC hg38 HAR/HAQER non-coding contrasts (bottom; Module~3).}}
+\label{tab:si_s7}
+\scriptsize\sffamily
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+\textbf{Epoch ID} & \textbf{mSv/yr} & \textbf{Dur.\ (yr)} & \textbf{$N_{\text{eff}}$} & \textbf{$2N_{\text{eff}}|s_{\text{eff}}|$} & \textbf{$\Delta\ln K$} & \textbf{Dual-Gate verdict} \\
+\midrule
+Archean\_3\_8Ga\_Prokaryotes & 17.5 & 1.50e+08 & 1.0e+08 & 200.00 & 1.5e+05 & DUAL\_GATE\_CLEARED\_EVOLUTIONARY\_LEAP\_VIABLE \\
+GalacticPlane\_32Myr\_Microbial & 1.05 & 2.00e+06 & 1.0e+08 & 12.00 & 12 & DUAL\_GATE\_CLEARED\_EVOLUTIONARY\_LEAP\_VIABLE \\
+GalacticPlane\_32Myr\_Metazoans & 1.05 & 2.00e+06 & 1.0e+05 & 2.00 & 10 & DUAL\_GATE\_CLEARED\_EVOLUTIONARY\_LEAP\_VIABLE \\
+Galactic\_SpiralArm\_145Myr\_Metazoans & 1.75 & 1.00e+07 & 1.0e+05 & 3.40 & 85 & DUAL\_GATE\_CLEARED\_EVOLUTIONARY\_LEAP\_VIABLE \\
+Nearby\_SN\_60Fe\_2\_6Ma\_Hominins & 3.5 & 1.00e+05 & 1.5e+04 & 1.50 & 0.25 & KINETICALLY\_BLOCKED\_TRANSIENT\_PULSE \\
+Jurassic\_HyperReversal\_Metazoans & 0.63 & 1.50e+07 & 1.0e+05 & 1.20 & 45 & DUAL\_GATE\_CLEARED\_EVOLUTIONARY\_LEAP\_VIABLE \\
+Matuyama\_Brunhes\_780ka\_Hominins & 0.637 & 7.00e+03 & 1.5e+04 & 0.45 & 0.00525 & DOUBLE\_BLOCKED\_NEUTRAL \\
+Laschamp\_Excursion\_41ka\_Humans & 0.637 & 1.00e+03 & 1.0e+04 & 0.30 & 0.0006 & DOUBLE\_BLOCKED\_NEUTRAL \\
+Modern\_SeaLevel\_Holocene\_Humans & 0.35 & 1.00e+04 & 1.0e+04 & 0.04 & 0.0008 & DOUBLE\_BLOCKED\_NEUTRAL \\
+\bottomrule
+\end{tabular}
+
+\vspace{8pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\textbf{HAR / HAQER contrast} & \textbf{$n_{\text{acc}}/n_{\text{ctrl}}$} & \textbf{AUC$_{\text{gBGC}}$} & \textbf{AUC$_{\text{+Q}}$} & \textbf{$\Delta$AUC} & \textbf{LRT $p$} & \textbf{$q_{\text{FDR}}$} \\
+\midrule
+Zoonomia\_zooHARs\_vs\_phastCons & 86/265 & 0.6562 & 0.6367 & -0.0195 & 0.0593 & 0.2966 \\
+Pollard\_HAR2649\_vs\_phastCons & 350/265 & 0.7018 & 0.6742 & -0.0276 & 0.2119 & 0.3151 \\
+HAQERs\_vs\_phastCons & 350/265 & 0.9925 & 0.9932 & +0.0008 & 0.2521 & 0.3151 \\
+Distal\_Intergenic\_HAR2649\_vs\_Distal\_phastCons & 161/38 & 0.7282 & 0.7221 & -0.0060 & 0.2265 & 0.3151 \\
+Distal\_Intergenic\_HAQERs\_vs\_Distal\_phastCons & 130/38 & 0.9935 & 0.9783 & -0.0152 & 0.9986 & 0.9986 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section*{SI Figures S1--S3}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.96\textwidth]{assets/fig2_noncoding_somatic_aging_prediction.png}
+\caption{\textbf{Normal human somatic non-coding aging trajectory and 5-fold cross-validated classical vs.\ quantum--fractal predictive lift audit (Module~2).} (\textit{A}) Lifetime accumulation of distal intergenic ($>50~\text{kb}$) SNVs across $n = 199$ single human neurons ($+0.0011~\text{SNV\,Mb}^{-1}\,\text{yr}^{-1}$, $p = 1.36 \times 10^{-20}$). (\textit{B}) Out-of-sample 5-fold CV ROC-AUC across all 10 genomic and mutational subsets confirming 0/10 predictive lift from adding 10 \textit{a priori} quantum--fractal features ($q_{\text{FDR}} = 0.914$).}
+\label{fig:si_s1}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.96\textwidth]{assets/fig3_aging_signatures_and_spaceflight_noncoding.png}
+\caption{\textbf{COSMIC v3.4 somatic SNV decomposition and Inspiration4 spaceflight chromatin/flavin/repair remodeling (Module~2).} (\textit{A}) NNLS decomposition confirming $100.0\%$ clock-like endogenous signatures (SBS1 + SBS5 + SBS40) and $0.0\%$ oxidative ROS signatures (SBS18/SBS8) in distal intergenic and intronic normal somatic SNVs. (\textit{B}) Inspiration4 acute post-flight PBMC snRNA-seq cell-type differential expression (OSD-570, all $p_{\text{adj}} < 0.05$) showing coordinated \textit{TET2}/\textit{ATM}/\textit{ATRX}/\textit{PRKDC}/\textit{XRCC5} activation paired with multi-lineage \textit{CRY1} repression.}
+\label{fig:si_s2}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[trim=0 0 0 28.3pt,clip,width=0.96\textwidth]{assets/fig7_1000g_noncoding_id8_rigidity_audit.png}
+\caption{\textbf{Single-chromosome (10.00~Mb chr22) high-coverage 1000 Genomes non-coding ID8 survival and population cutoff-rigidity audit across 2,590 unrelated founders (Module~8).} (\textit{A}) Unrestricted $\ge 5$~bp ID8 compartment density showing $25.15\times$ non-coding survival ($p = 6.86 \times 10^{-10}$, neutral mod-3 $= 32.8\%$). (\textit{B}) Rare non-coding ID8 per 1,000 rare SNVs versus vertical cutoff rigidity $R_c$ across all 26 populations with PEL quarantined. (\textit{C}) Within-continent sea-level and moderate-altitude binary contrasts confirming clean terrestrial GCR nulls.}
+\label{fig:si_s3}
+\end{figure}
+
+\clearpage
+{\footnotesize
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+}
+
+\end{document}

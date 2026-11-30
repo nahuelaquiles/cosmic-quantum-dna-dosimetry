@@ -1,0 +1,7 @@
+core_site,time_window,age_min_ka,age_max_ka,n_points,median_sed_rate_cm_per_ka,iqr_sed_rate_cm_per_ka,median_native_dt_yr,bioturb_window_8cm_yr,bioturb_window_10cm_yr,resolves_sub_2000yr
+ODP_Site_162_983_GardarDrift,Full_Overlap,0.06,805.14,4740,13.5,6.4,148.0,592.6,740.7,True
+ODP_Site_162_983_GardarDrift,Laschamp_Window_25_55ka,25.22,54.84,140,10.6,2.12,188.0,754.7,943.4,True
+ODP_Site_162_983_GardarDrift,Brunhes_Matuyama_720_820ka,720.04,805.14,465,11.5,5.5,173.0,695.7,869.6,True
+IODP_Site_303_U1308_NorthAtlantic,Full_Overlap,2.99,1499.99,4896,7.32,3.7,275.0,1093.3,1366.7,True
+IODP_Site_303_U1308_NorthAtlantic,Laschamp_Window_25_55ka,25.29,54.88,119,10.0,2.78,215.0,800.0,1000.0,True
+IODP_Site_303_U1308_NorthAtlantic,Brunhes_Matuyama_720_820ka,720.68,819.84,269,5.77,1.63,345.0,1387.5,1734.4,True

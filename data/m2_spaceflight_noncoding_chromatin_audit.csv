@@ -1,0 +1,159 @@
+study_cohort,species,context_or_celltype,gene,quantum_noncoding_axis,effect_metric,effect_value,p_value,p_adj,direction,significant_q05
+Inspiration4_OSD570_PBMC_snRNAseq,Human,B Cell (I4-FP1),ATM,DSB_Checkpoint,avg_log2FC,0.392825970032616,9.84682374059198e-36,3.01322653285855e-31,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,B Cell (I4-FP1),ATRX,Heterochromatin_NonCoding_Guardian,avg_log2FC,0.254295613946143,4.25426293829346e-17,1.30184700174718e-12,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD4+ T Cell (I4-FP1),ATM,DSB_Checkpoint,avg_log2FC,0.505733275689833,1.10361465849782e-136,3.37717121646917e-132,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD4+ T Cell (I4-FP1),CRY1,Chromatin_Flavin_RP,avg_log2FC,-0.262169080743948,5.61114710682043e-37,1.71706712615812e-32,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD8+ T Cell (I4-FP1),ATM,DSB_Checkpoint,avg_log2FC,0.6381929845689,1.0231408757707e-85,3.13091339394592e-81,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD8+ T Cell (I4-FP1),CRY1,Chromatin_Flavin_RP,avg_log2FC,-0.269379839553892,9.413778958384271e-20,2.8807104990551704e-15,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD8+ T Cell (I4-FP1),ATRX,Heterochromatin_NonCoding_Guardian,avg_log2FC,0.27338347495193,1.5994340726455098e-18,4.8944282057025104e-14,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Other T Cell (I4-FP1),ATM,DSB_Checkpoint,avg_log2FC,0.683371457532247,1.51373356542649e-38,4.63217608356161e-34,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Other T Cell (I4-FP1),ATRX,Heterochromatin_NonCoding_Guardian,avg_log2FC,0.355187608234542,1.83406073421653e-15,5.6124092527760003e-11,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Other T Cell (I4-FP1),CRY1,Chromatin_Flavin_RP,avg_log2FC,-0.379952496330673,2.3195413422109097e-11,7.09802846129961e-07,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Other T Cell (I4-FP1),PRKDC,cNHEJ_Repair,avg_log2FC,0.291590557718036,5.00836863252411e-10,1.5326108852387e-05,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Other T Cell (I4-FP1),PER1,Circadian_Chromatin_Clock,avg_log2FC,-0.25876295656845,1.34970296865206e-07,0.0041302260543721,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD14+ Monocyte (I4-FP1),TET2,Epigenetic_NonCoding_Regulator,avg_log2FC,0.658479618484267,5.07923697127964e-127,1.5542973055812798e-122,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD16+ Monocyte (I4-FP1),TET2,Epigenetic_NonCoding_Regulator,avg_log2FC,0.536307996172426,7.03608238867606e-13,2.15311157175876e-08,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD16+ Monocyte (I4-FP1),ATM,DSB_Checkpoint,avg_log2FC,0.447717450468995,5.98226642019811e-07,0.0183063334724482,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD16+ Monocyte (I4-FP1),XRCC6,cNHEJ_Repair,avg_log2FC,-0.285821116421898,3.09049576020977e-06,0.0945722607581792,DOWN,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Dendritic Cell (I4-FP1),XRCC6,cNHEJ_Repair,avg_log2FC,-0.34129255618798,1.8103647937936e-05,0.55398973054878,DOWN,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Dendritic Cell (I4-FP1),ATRX,Heterochromatin_NonCoding_Guardian,avg_log2FC,0.306160455105432,7.29224494935407e-05,1.0,UP,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Dendritic Cell (I4-FP1),ATM,DSB_Checkpoint,avg_log2FC,0.428746621201244,0.0017678253470021,1.0,UP,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Dendritic Cell (I4-FP1),TET2,Epigenetic_NonCoding_Regulator,avg_log2FC,0.34676343749728,0.003304320707248,1.0,UP,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Natural Killer Cell (I4-FP1),ATM,DSB_Checkpoint,avg_log2FC,0.792716107620199,1.98130034056067e-60,6.06297717214971e-56,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Natural Killer Cell (I4-FP1),CLOCK,Circadian_Chromatin_Clock,avg_log2FC,0.350688778037306,6.1691561909985e-33,1.8878234860074498e-28,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Natural Killer Cell (I4-FP1),CRY1,Chromatin_Flavin_RP,avg_log2FC,-0.271797273446592,2.9883055564677503e-09,9.14451383334696e-05,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Other (I4-FP1),XRCC5,cNHEJ_Repair,avg_log2FC,0.302384677445719,2.74837515533122e-10,8.41030281282907e-06,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Other (I4-FP1),PRKDC,cNHEJ_Repair,avg_log2FC,0.289644688293101,6.11911167208902e-09,0.0001872509362775,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Other (I4-FP1),ATM,DSB_Checkpoint,avg_log2FC,0.514432819027536,4.96485093363113e-06,0.151929403420046,UP,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,PBMC Pseudobulk (I4-FP1),TET2,Epigenetic_NonCoding_Regulator,avg_log2FC,0.51880626974141,9.794834691928741e-260,2.99731736407711e-255,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,PBMC Pseudobulk (I4-FP1),CRY1,Chromatin_Flavin_RP,avg_log2FC,-0.311759589114439,1.4950438088396798e-153,4.5749835594303205e-149,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,PBMC Pseudobulk (I4-FP1),ATM,DSB_Checkpoint,avg_log2FC,0.345612009199848,2.1265422623508303e-120,6.50743197701977e-116,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,B Cell (I4-RP1),ATM,DSB_Checkpoint,avg_log2FC,-0.605361922098867,2.87499863867755e-17,8.79778333421718e-13,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,B Cell (I4-RP1),CRY2,Chromatin_Flavin_RP,avg_log2FC,0.379967832751593,1.09996987305391e-14,3.36601780853226e-10,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,B Cell (I4-RP1),CRY1,Chromatin_Flavin_RP,avg_log2FC,0.311799696609971,5.8960673146594e-12,1.80425555895892e-07,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,B Cell (I4-RP1),ATRX,Heterochromatin_NonCoding_Guardian,avg_log2FC,-0.41363718796594,3.19390121055096e-10,9.77365709440699e-06,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,B Cell (I4-RP1),PER1,Circadian_Chromatin_Clock,avg_log2FC,0.287542756380223,1.05835733048014e-09,3.23867926700229e-05,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,B Cell (I4-RP1),TET2,Epigenetic_NonCoding_Regulator,avg_log2FC,0.31041846621161,0.0024835065421227,1.0,UP,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD4+ T Cell (I4-RP1),ATM,DSB_Checkpoint,avg_log2FC,-0.661405413453042,5.84434959326027e-66,1.7884294190335702e-61,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD4+ T Cell (I4-RP1),CRY1,Chromatin_Flavin_RP,avg_log2FC,0.664420810061791,6.52623192587081e-66,1.99709223163573e-61,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD4+ T Cell (I4-RP1),PER1,Circadian_Chromatin_Clock,avg_log2FC,0.455092459677562,1.17219407548736e-63,3.5870310903988602e-59,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD4+ T Cell (I4-RP1),ATRX,Heterochromatin_NonCoding_Guardian,avg_log2FC,-0.286610992148472,2.02083387872115e-18,6.183953752274611e-14,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD4+ T Cell (I4-RP1),XRCC6,cNHEJ_Repair,avg_log2FC,0.275556330815511,6.50577133256429e-16,1.990831085478e-11,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD8+ T Cell (I4-RP1),ATM,DSB_Checkpoint,avg_log2FC,-0.682659626852092,1.34579678612725e-31,4.11827274522799e-27,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD8+ T Cell (I4-RP1),CRY1,Chromatin_Flavin_RP,avg_log2FC,0.604939092224491,3.64865180004306e-27,1.1165239373311798e-22,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD8+ T Cell (I4-RP1),PER1,Circadian_Chromatin_Clock,avg_log2FC,0.369940723451582,1.1869859239327902e-19,3.63229562582675e-15,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD8+ T Cell (I4-RP1),CLOCK,Circadian_Chromatin_Clock,avg_log2FC,-0.322762593287166,8.75160180197958e-12,2.67807766742377e-07,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD8+ T Cell (I4-RP1),ATRX,Heterochromatin_NonCoding_Guardian,avg_log2FC,-0.336781144610393,2.55076849435401e-10,7.80560666957269e-06,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Other T Cell (I4-RP1),CRY1,Chromatin_Flavin_RP,avg_log2FC,0.893134627527145,5.99198196399025e-14,1.83360640080066e-09,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Other T Cell (I4-RP1),PER1,Circadian_Chromatin_Clock,avg_log2FC,0.532714352054875,1.13922977509564e-08,0.000348615703477,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Other T Cell (I4-RP1),ATM,DSB_Checkpoint,avg_log2FC,-0.66286345966533,4.95905368463799e-08,0.001517520018036,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Other T Cell (I4-RP1),ATRX,Heterochromatin_NonCoding_Guardian,avg_log2FC,-0.499526732384265,2.71252454623587e-06,0.0830059636393637,DOWN,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD14+ Monocyte (I4-RP1),CRY2,Chromatin_Flavin_RP,avg_log2FC,0.446302998510717,3.22304619994126e-50,9.862843676440241e-46,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD14+ Monocyte (I4-RP1),ATM,DSB_Checkpoint,avg_log2FC,-0.563616350000851,2.44109979116541e-39,7.470009470945281e-35,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD14+ Monocyte (I4-RP1),PER2,Circadian_Chromatin_Clock,avg_log2FC,0.30689372680202,5.37935787987491e-26,1.64613730482052e-21,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD14+ Monocyte (I4-RP1),PER1,Circadian_Chromatin_Clock,avg_log2FC,0.310286688451966,1.50542933077922e-24,4.6067642951175e-20,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD14+ Monocyte (I4-RP1),XRCC5,cNHEJ_Repair,avg_log2FC,-0.301885851756644,1.0899851970970001e-19,3.33546370163654e-15,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD14+ Monocyte (I4-RP1),ATRX,Heterochromatin_NonCoding_Guardian,avg_log2FC,-0.285532010148458,6.72468023846434e-14,2.0578193997724704e-09,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD14+ Monocyte (I4-RP1),TET2,Epigenetic_NonCoding_Regulator,avg_log2FC,-0.258453267868965,3.97128220765353e-13,1.21525206836406e-08,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD16+ Monocyte (I4-RP1),PER1,Circadian_Chromatin_Clock,avg_log2FC,0.533093260800556,3.49333954980758e-06,0.106899683563662,UP,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD16+ Monocyte (I4-RP1),ATM,DSB_Checkpoint,avg_log2FC,-0.834057715597076,6.27885572536827e-05,1.0,DOWN,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD16+ Monocyte (I4-RP1),CRY2,Chromatin_Flavin_RP,avg_log2FC,0.425379443500303,0.0006495702212317,1.0,UP,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD16+ Monocyte (I4-RP1),ATRX,Heterochromatin_NonCoding_Guardian,avg_log2FC,-0.46948528330122,0.004634136574269,1.0,DOWN,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD16+ Monocyte (I4-RP1),PRKDC,cNHEJ_Repair,avg_log2FC,-0.342761598304528,0.008242827530475,1.0,DOWN,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,CD16+ Monocyte (I4-RP1),CLOCK,Circadian_Chromatin_Clock,avg_log2FC,-0.356338125673194,0.0146599621534897,1.0,DOWN,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Dendritic Cell (I4-RP1),ATRX,Heterochromatin_NonCoding_Guardian,avg_log2FC,-0.637828664444946,2.09041219844251e-05,0.639687036845394,DOWN,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Dendritic Cell (I4-RP1),PER2,Circadian_Chromatin_Clock,avg_log2FC,0.313224856837864,0.0007943202023766,1.0,UP,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Dendritic Cell (I4-RP1),PER1,Circadian_Chromatin_Clock,avg_log2FC,0.507171780253081,0.0010820371645822,1.0,UP,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Dendritic Cell (I4-RP1),CRY1,Chromatin_Flavin_RP,avg_log2FC,0.272288414733436,0.001589082973527,1.0,UP,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Dendritic Cell (I4-RP1),CRY2,Chromatin_Flavin_RP,avg_log2FC,0.282851207794345,0.0022169474904981,1.0,UP,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Dendritic Cell (I4-RP1),ATM,DSB_Checkpoint,avg_log2FC,-0.581422143015907,0.0055931686869875,1.0,DOWN,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Dendritic Cell (I4-RP1),CLOCK,Circadian_Chromatin_Clock,avg_log2FC,-0.328441401846037,0.0059000660332911,1.0,DOWN,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Dendritic Cell (I4-RP1),TET2,Epigenetic_NonCoding_Regulator,avg_log2FC,-0.472176879307486,0.009444760483094,1.0,DOWN,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Dendritic Cell (I4-RP1),XRCC6,cNHEJ_Repair,avg_log2FC,0.293046974900233,0.0207303369910879,1.0,UP,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Dendritic Cell (I4-RP1),PRKDC,cNHEJ_Repair,avg_log2FC,-0.291915525820923,0.0414894354584201,1.0,DOWN,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Natural Killer Cell (I4-RP1),ATM,DSB_Checkpoint,avg_log2FC,-0.66754272196447,3.86927582995683e-14,1.18403709672509e-09,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Natural Killer Cell (I4-RP1),CRY1,Chromatin_Flavin_RP,avg_log2FC,0.623053678960395,6.73905195798035e-12,2.06221728966157e-07,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Natural Killer Cell (I4-RP1),PER1,Circadian_Chromatin_Clock,avg_log2FC,0.318699772446851,1.35950015107961e-07,0.0041602064123187,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Natural Killer Cell (I4-RP1),ARNTL,Circadian_Chromatin_Clock,avg_log2FC,-0.266661428025603,0.0001035842896404,1.0,DOWN,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Natural Killer Cell (I4-RP1),CLOCK,Circadian_Chromatin_Clock,avg_log2FC,-0.278263391481341,0.0003902036382241,1.0,DOWN,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Other (I4-RP1),ATM,DSB_Checkpoint,avg_log2FC,-0.818929983363495,1.36461258781755e-06,0.0417585097998047,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Other (I4-RP1),CRY2,Chromatin_Flavin_RP,avg_log2FC,0.489497080283818,3.88555939208388e-06,0.118902002957159,UP,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Other (I4-RP1),XRCC5,cNHEJ_Repair,avg_log2FC,-0.372717775434874,5.8540199730255e-05,1.0,DOWN,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Other (I4-RP1),ATRX,Heterochromatin_NonCoding_Guardian,avg_log2FC,-0.384048771863651,0.000210154368988,1.0,DOWN,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Other (I4-RP1),TET2,Epigenetic_NonCoding_Regulator,avg_log2FC,0.527299112996203,0.0005533839414727,1.0,UP,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Other (I4-RP1),CRY1,Chromatin_Flavin_RP,avg_log2FC,0.433340342004279,0.0019812163206779,1.0,UP,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,Other (I4-RP1),PRKDC,cNHEJ_Repair,avg_log2FC,-0.296990449271628,0.0020428267433486,1.0,DOWN,False
+Inspiration4_OSD570_PBMC_snRNAseq,Human,PBMC Pseudobulk (I4-RP1),ATM,DSB_Checkpoint,avg_log2FC,-0.646567712053854,1.05377175723616e-137,3.22464695431837e-133,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,PBMC Pseudobulk (I4-RP1),CRY1,Chromatin_Flavin_RP,avg_log2FC,0.52432453356155,3.12945293061245e-134,9.57643891296715e-130,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,PBMC Pseudobulk (I4-RP1),PER1,Circadian_Chromatin_Clock,avg_log2FC,0.378665703222145,1.90201980801876e-128,5.8203708145182e-124,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,PBMC Pseudobulk (I4-RP1),CRY2,Chromatin_Flavin_RP,avg_log2FC,0.304601496885066,6.03043607670783e-90,1.84537374383336e-85,UP,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,PBMC Pseudobulk (I4-RP1),ATRX,Heterochromatin_NonCoding_Guardian,avg_log2FC,-0.312200641329119,1.86921256019582e-58,5.719977355455231e-54,DOWN,True
+Inspiration4_OSD570_PBMC_snRNAseq,Human,PBMC Pseudobulk (I4-RP1),CLOCK,Circadian_Chromatin_Clock,avg_log2FC,-0.250446641750392,1.93598353164195e-52,5.924303205177519e-48,DOWN,True
+NASA_OSD-104_Mouse_RNAseq,Mouse,Mouse_Soleus,CRY1,Chromatin_Flavin_RP,DESeq2_log2FC,0.6398237149947217,5.85605349005855e-10,1.293541545129487e-08,UP,True
+NASA_OSD-104_Mouse_RNAseq,Mouse,Mouse_Soleus,DNMT3A,Epigenetic_NonCoding_Regulator,DESeq2_log2FC,0.3253250486576216,3.564432673650872e-05,0.0003071895733464932,UP,True
+NASA_OSD-104_Mouse_RNAseq,Mouse,Mouse_Soleus,LIG3,MMEJ_AltEJ_Repair,DESeq2_log2FC,0.1056503438903666,0.0910351304333759,0.2075376666028207,UP,False
+NASA_OSD-104_Mouse_RNAseq,Mouse,Mouse_Soleus,PER1,Circadian_Chromatin_Clock,DESeq2_log2FC,-0.4808260326917844,0.0737399536366366,0.1776915467546225,DOWN,False
+NASA_OSD-104_Mouse_RNAseq,Mouse,Mouse_Soleus,XRCC6,cNHEJ_Repair,DESeq2_log2FC,-0.1368234219162266,0.0169027730221982,0.0569278662140143,DOWN,False
+NASA_OSD-104_Mouse_RNAseq,Mouse,Mouse_Soleus,PRKDC,cNHEJ_Repair,DESeq2_log2FC,0.1415347681123151,0.0356275023521331,0.1019599443590736,UP,False
+NASA_OSD-104_Mouse_RNAseq,Mouse,Mouse_Soleus,XRCC5,cNHEJ_Repair,DESeq2_log2FC,-0.4852563710439714,1.9246844953966546e-08,3.340945697097821e-07,DOWN,True
+NASA_OSD-104_Mouse_RNAseq,Mouse,Mouse_Soleus,PARP1,Oxidative_BER_HoleSink_Repair,DESeq2_log2FC,0.1162647990143906,0.0152777614688284,0.052657404886851,UP,False
+NASA_OSD-104_Mouse_RNAseq,Mouse,Mouse_Soleus,CLOCK,Circadian_Chromatin_Clock,DESeq2_log2FC,0.2883243283385518,4.400137755537552e-06,4.73963218423224e-05,UP,True
+NASA_OSD-104_Mouse_RNAseq,Mouse,Mouse_Soleus,OGG1,Oxidative_BER_HoleSink_Repair,DESeq2_log2FC,-0.0834175596151201,0.4459163935386034,0.62569926741968,DOWN,False
+NASA_OSD-104_Mouse_RNAseq,Mouse,Mouse_Soleus,POLQ,MMEJ_AltEJ_Repair,DESeq2_log2FC,-0.0107482028745733,0.9227614569426535,0.961281320193858,DOWN,False
+NASA_OSD-104_Mouse_RNAseq,Mouse,Mouse_Soleus,ATM,DSB_Checkpoint,DESeq2_log2FC,0.1651090345372032,0.0118227379111095,0.0427549786368756,UP,True
+NASA_OSD-104_Mouse_RNAseq,Mouse,Mouse_Soleus,TET1,Epigenetic_NonCoding_Regulator,DESeq2_log2FC,1.0590691478754124,1.576702742719971e-17,9.818102951889598e-16,UP,True
+NASA_OSD-104_Mouse_RNAseq,Mouse,Mouse_Soleus,LIG4,cNHEJ_Repair,DESeq2_log2FC,-0.0050838976348906,0.9394291519824514,0.9698382845889052,DOWN,False
+NASA_OSD-104_Mouse_RNAseq,Mouse,Mouse_Soleus,XRCC1,Oxidative_BER_HoleSink_Repair,DESeq2_log2FC,0.0370628143125227,0.5744855050940447,0.7338195612411883,UP,False
+NASA_OSD-104_Mouse_RNAseq,Mouse,Mouse_Soleus,PER2,Circadian_Chromatin_Clock,DESeq2_log2FC,-1.0747034134533602,4.5089512539091695e-05,0.0003799101324975445,DOWN,True
+NASA_OSD-104_Mouse_RNAseq,Mouse,Mouse_Soleus,CRY2,Chromatin_Flavin_RP,DESeq2_log2FC,-0.6356123950859296,3.2183667964781736e-13,1.1498773171752163e-11,DOWN,True
+NASA_OSD-105_Mouse_RNAseq,Mouse,Mouse_Tibialis_Anterior,CRY1,Chromatin_Flavin_RP,DESeq2_log2FC,0.5978305884772445,8.251169501386119e-11,2.0805553096897923e-08,UP,True
+NASA_OSD-105_Mouse_RNAseq,Mouse,Mouse_Tibialis_Anterior,DNMT3A,Epigenetic_NonCoding_Regulator,DESeq2_log2FC,0.1409339451355459,0.0115304950983262,0.0968700317029676,UP,False
+NASA_OSD-105_Mouse_RNAseq,Mouse,Mouse_Tibialis_Anterior,LIG3,MMEJ_AltEJ_Repair,DESeq2_log2FC,-0.0219629590621229,0.6443304048927447,0.865822298474685,DOWN,False
+NASA_OSD-105_Mouse_RNAseq,Mouse,Mouse_Tibialis_Anterior,PER1,Circadian_Chromatin_Clock,DESeq2_log2FC,-0.2749179727875863,0.0203359855410753,0.1398838723640415,DOWN,False
+NASA_OSD-105_Mouse_RNAseq,Mouse,Mouse_Tibialis_Anterior,XRCC6,cNHEJ_Repair,DESeq2_log2FC,0.0114670953186614,0.8616064818204405,0.9578974695315432,UP,False
+NASA_OSD-105_Mouse_RNAseq,Mouse,Mouse_Tibialis_Anterior,PRKDC,cNHEJ_Repair,DESeq2_log2FC,-0.0047119483890708,0.9461933339392136,0.9856570324836929,DOWN,False
+NASA_OSD-105_Mouse_RNAseq,Mouse,Mouse_Tibialis_Anterior,XRCC5,cNHEJ_Repair,DESeq2_log2FC,-0.0444360233596084,0.5588523623947487,0.81967722081731,DOWN,False
+NASA_OSD-105_Mouse_RNAseq,Mouse,Mouse_Tibialis_Anterior,PARP1,Oxidative_BER_HoleSink_Repair,DESeq2_log2FC,-0.0206901051354507,0.6985783710755682,0.8921419757229138,DOWN,False
+NASA_OSD-105_Mouse_RNAseq,Mouse,Mouse_Tibialis_Anterior,CLOCK,Circadian_Chromatin_Clock,DESeq2_log2FC,0.3734849152728468,3.22677333336031e-10,6.974055936566242e-08,UP,True
+NASA_OSD-105_Mouse_RNAseq,Mouse,Mouse_Tibialis_Anterior,OGG1,Oxidative_BER_HoleSink_Repair,DESeq2_log2FC,-0.1462630905673895,0.111996346448246,0.3802681260085854,DOWN,False
+NASA_OSD-105_Mouse_RNAseq,Mouse,Mouse_Tibialis_Anterior,POLQ,MMEJ_AltEJ_Repair,DESeq2_log2FC,-0.3026121654838663,0.0719077376927287,0.3004504393303036,DOWN,False
+NASA_OSD-105_Mouse_RNAseq,Mouse,Mouse_Tibialis_Anterior,ATM,DSB_Checkpoint,DESeq2_log2FC,-0.1632436913077809,0.0063773288109634,0.0660847058008225,DOWN,False
+NASA_OSD-105_Mouse_RNAseq,Mouse,Mouse_Tibialis_Anterior,TET1,Epigenetic_NonCoding_Regulator,DESeq2_log2FC,0.2101764860630244,0.0242081796203628,0.1560679320022527,UP,False
+NASA_OSD-105_Mouse_RNAseq,Mouse,Mouse_Tibialis_Anterior,LIG4,cNHEJ_Repair,DESeq2_log2FC,-0.0684238182676891,0.2772319868801574,0.5976004477906852,DOWN,False
+NASA_OSD-105_Mouse_RNAseq,Mouse,Mouse_Tibialis_Anterior,XRCC1,Oxidative_BER_HoleSink_Repair,DESeq2_log2FC,0.0112499733945846,0.8352083627312429,0.9483872720395088,UP,False
+NASA_OSD-105_Mouse_RNAseq,Mouse,Mouse_Tibialis_Anterior,PER2,Circadian_Chromatin_Clock,DESeq2_log2FC,-1.683802991282109,7.12012389032012e-14,4.0395577883988046e-11,DOWN,True
+NASA_OSD-105_Mouse_RNAseq,Mouse,Mouse_Tibialis_Anterior,CRY2,Chromatin_Flavin_RP,DESeq2_log2FC,-0.5129527639938286,4.546308401031517e-06,0.0002413398509377988,DOWN,True
+Axiom1_GSE276490_Astronaut_Blood,Human,Whole_Blood_t2_vs_t0 (n=2),ATM,DSB_Checkpoint,mean_log2FC_TPM,-0.1940991052493267,,,DOWN,False
+Axiom1_GSE276490_Astronaut_Blood,Human,Whole_Blood_t2_vs_t0 (n=2),CLOCK,Circadian_Chromatin_Clock,mean_log2FC_TPM,0.13377086979643288,,,UP,False
+Axiom1_GSE276490_Astronaut_Blood,Human,Whole_Blood_t2_vs_t0 (n=2),CRY1,Chromatin_Flavin_RP,mean_log2FC_TPM,-0.2613871148221285,,,DOWN,False
+Axiom1_GSE276490_Astronaut_Blood,Human,Whole_Blood_t2_vs_t0 (n=2),CRY2,Chromatin_Flavin_RP,mean_log2FC_TPM,0.1930490427409882,,,UP,False
+Axiom1_GSE276490_Astronaut_Blood,Human,Whole_Blood_t2_vs_t0 (n=2),DNMT3A,Epigenetic_NonCoding_Regulator,mean_log2FC_TPM,0.2810269789085826,,,UP,False
+Axiom1_GSE276490_Astronaut_Blood,Human,Whole_Blood_t2_vs_t0 (n=2),LIG3,MMEJ_AltEJ_Repair,mean_log2FC_TPM,0.285221491361901,,,UP,False
+Axiom1_GSE276490_Astronaut_Blood,Human,Whole_Blood_t2_vs_t0 (n=2),LIG4,cNHEJ_Repair,mean_log2FC_TPM,-0.5384802037839355,,,DOWN,False
+Axiom1_GSE276490_Astronaut_Blood,Human,Whole_Blood_t2_vs_t0 (n=2),OGG1,Oxidative_BER_HoleSink_Repair,mean_log2FC_TPM,0.5819373149651458,,,UP,False
+Axiom1_GSE276490_Astronaut_Blood,Human,Whole_Blood_t2_vs_t0 (n=2),PARP1,Oxidative_BER_HoleSink_Repair,mean_log2FC_TPM,0.0946176840748587,,,UP,False
+Axiom1_GSE276490_Astronaut_Blood,Human,Whole_Blood_t2_vs_t0 (n=2),PER1,Circadian_Chromatin_Clock,mean_log2FC_TPM,-0.46159799898457055,,,DOWN,False
+Axiom1_GSE276490_Astronaut_Blood,Human,Whole_Blood_t2_vs_t0 (n=2),PER2,Circadian_Chromatin_Clock,mean_log2FC_TPM,-0.5066483532970921,,,DOWN,False
+Axiom1_GSE276490_Astronaut_Blood,Human,Whole_Blood_t2_vs_t0 (n=2),POLQ,MMEJ_AltEJ_Repair,mean_log2FC_TPM,0.052633743359006745,,,UP,False
+Axiom1_GSE276490_Astronaut_Blood,Human,Whole_Blood_t2_vs_t0 (n=2),PRKDC,cNHEJ_Repair,mean_log2FC_TPM,0.11228362179122386,,,UP,False
+Axiom1_GSE276490_Astronaut_Blood,Human,Whole_Blood_t2_vs_t0 (n=2),TET1,Epigenetic_NonCoding_Regulator,mean_log2FC_TPM,0.12830301273101932,,,UP,False
+Axiom1_GSE276490_Astronaut_Blood,Human,Whole_Blood_t2_vs_t0 (n=2),XRCC1,Oxidative_BER_HoleSink_Repair,mean_log2FC_TPM,0.5685729766411681,,,UP,False
+Axiom1_GSE276490_Astronaut_Blood,Human,Whole_Blood_t2_vs_t0 (n=2),XRCC5,cNHEJ_Repair,mean_log2FC_TPM,0.39876177874507235,,,UP,False
+Axiom1_GSE276490_Astronaut_Blood,Human,Whole_Blood_t2_vs_t0 (n=2),XRCC6,cNHEJ_Repair,mean_log2FC_TPM,0.39334840240246266,,,UP,False
+JAXA_OSD530_ISS_cfRNA,Human,Plasma_cfRNA_Flight_vs_Pre,ATM,DSB_Checkpoint,log2_Flight_vs_Pre_Ratio,-0.00717513487641772,,,DOWN,False
+JAXA_OSD530_ISS_cfRNA,Human,Plasma_cfRNA_Flight_vs_Pre,CLOCK,Circadian_Chromatin_Clock,log2_Flight_vs_Pre_Ratio,0.8734359135104646,,,UP,False
+JAXA_OSD530_ISS_cfRNA,Human,Plasma_cfRNA_Flight_vs_Pre,CRY1,Chromatin_Flavin_RP,log2_Flight_vs_Pre_Ratio,-0.5733088818200192,,,DOWN,False
+JAXA_OSD530_ISS_cfRNA,Human,Plasma_cfRNA_Flight_vs_Pre,CRY2,Chromatin_Flavin_RP,log2_Flight_vs_Pre_Ratio,-0.20253960256649584,,,DOWN,False
+JAXA_OSD530_ISS_cfRNA,Human,Plasma_cfRNA_Flight_vs_Pre,DNMT3A,Epigenetic_NonCoding_Regulator,log2_Flight_vs_Pre_Ratio,0.4755540334599238,,,UP,False
+JAXA_OSD530_ISS_cfRNA,Human,Plasma_cfRNA_Flight_vs_Pre,LIG3,MMEJ_AltEJ_Repair,log2_Flight_vs_Pre_Ratio,0.26032168035771724,,,UP,False
+JAXA_OSD530_ISS_cfRNA,Human,Plasma_cfRNA_Flight_vs_Pre,LIG4,cNHEJ_Repair,log2_Flight_vs_Pre_Ratio,0.41057785108814404,,,UP,False
+JAXA_OSD530_ISS_cfRNA,Human,Plasma_cfRNA_Flight_vs_Pre,OGG1,Oxidative_BER_HoleSink_Repair,log2_Flight_vs_Pre_Ratio,0.3412577093187634,,,UP,False
+JAXA_OSD530_ISS_cfRNA,Human,Plasma_cfRNA_Flight_vs_Pre,PARP1,Oxidative_BER_HoleSink_Repair,log2_Flight_vs_Pre_Ratio,0.30901737610728924,,,UP,False
+JAXA_OSD530_ISS_cfRNA,Human,Plasma_cfRNA_Flight_vs_Pre,PER1,Circadian_Chromatin_Clock,log2_Flight_vs_Pre_Ratio,-0.4420513990360025,,,DOWN,False
+JAXA_OSD530_ISS_cfRNA,Human,Plasma_cfRNA_Flight_vs_Pre,PER2,Circadian_Chromatin_Clock,log2_Flight_vs_Pre_Ratio,-0.24542855534063018,,,DOWN,False
+JAXA_OSD530_ISS_cfRNA,Human,Plasma_cfRNA_Flight_vs_Pre,POLQ,MMEJ_AltEJ_Repair,log2_Flight_vs_Pre_Ratio,0.4865997933791904,,,UP,False
+JAXA_OSD530_ISS_cfRNA,Human,Plasma_cfRNA_Flight_vs_Pre,PRKDC,cNHEJ_Repair,log2_Flight_vs_Pre_Ratio,0.29376420632408573,,,UP,False
+JAXA_OSD530_ISS_cfRNA,Human,Plasma_cfRNA_Flight_vs_Pre,TET1,Epigenetic_NonCoding_Regulator,log2_Flight_vs_Pre_Ratio,0.03658215325945965,,,UP,False
+JAXA_OSD530_ISS_cfRNA,Human,Plasma_cfRNA_Flight_vs_Pre,XRCC1,Oxidative_BER_HoleSink_Repair,log2_Flight_vs_Pre_Ratio,-0.5169297618171177,,,DOWN,False
+JAXA_OSD530_ISS_cfRNA,Human,Plasma_cfRNA_Flight_vs_Pre,XRCC5,cNHEJ_Repair,log2_Flight_vs_Pre_Ratio,0.06204804490500486,,,UP,False
+JAXA_OSD530_ISS_cfRNA,Human,Plasma_cfRNA_Flight_vs_Pre,XRCC6,cNHEJ_Repair,log2_Flight_vs_Pre_Ratio,0.14104425635795656,,,UP,False

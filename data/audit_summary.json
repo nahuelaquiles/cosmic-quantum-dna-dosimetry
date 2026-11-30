@@ -1,0 +1,402 @@
+{
+  "total_checks": 79,
+  "passed_checks": 79,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "csv_exists_public_dataset_audit.csv",
+      "passed": true,
+      "detail": "bytes=7402"
+    },
+    {
+      "check": "csv_exists_m1_quantum_fractal_snr_and_amplification.csv",
+      "passed": true,
+      "detail": "bytes=6371"
+    },
+    {
+      "check": "csv_exists_m1_noncoding_window_predictions.csv",
+      "passed": true,
+      "detail": "bytes=14544"
+    },
+    {
+      "check": "csv_exists_m2_somatic_aging_prediction_lift.csv",
+      "passed": true,
+      "detail": "bytes=3035"
+    },
+    {
+      "check": "csv_exists_m2_somatic_feature_effects.csv",
+      "passed": true,
+      "detail": "bytes=16760"
+    },
+    {
+      "check": "csv_exists_m2_neuron_aging_trajectories.csv",
+      "passed": true,
+      "detail": "bytes=24123"
+    },
+    {
+      "check": "csv_exists_m2_cosmic_signature_decomposition.csv",
+      "passed": true,
+      "detail": "bytes=656"
+    },
+    {
+      "check": "csv_exists_m2_spaceflight_noncoding_chromatin_audit.csv",
+      "passed": true,
+      "detail": "bytes=25205"
+    },
+    {
+      "check": "csv_exists_m3_har_noncoding_enrichment_gbgc_controlled.csv",
+      "passed": true,
+      "detail": "bytes=1787"
+    },
+    {
+      "check": "csv_exists_m3_har_feature_effects_gbgc_controlled.csv",
+      "passed": true,
+      "detail": "bytes=9362"
+    },
+    {
+      "check": "csv_exists_m3_evolutionary_leap_dual_gate.csv",
+      "passed": true,
+      "detail": "bytes=3281"
+    },
+    {
+      "check": "csv_exists_m3_deeptime_surrogate_coherence.csv",
+      "passed": true,
+      "detail": "bytes=3548"
+    },
+    {
+      "check": "fig_exists_fig1_forward_quantum_fractal_architecture.png",
+      "passed": true,
+      "detail": "bytes=493543"
+    },
+    {
+      "check": "fig_exists_fig1_forward_quantum_fractal_architecture.svg",
+      "passed": true,
+      "detail": "bytes=164095"
+    },
+    {
+      "check": "fig_exists_fig2_noncoding_somatic_aging_prediction.png",
+      "passed": true,
+      "detail": "bytes=561793"
+    },
+    {
+      "check": "fig_exists_fig2_noncoding_somatic_aging_prediction.svg",
+      "passed": true,
+      "detail": "bytes=191109"
+    },
+    {
+      "check": "fig_exists_fig3_aging_signatures_and_spaceflight_noncoding.png",
+      "passed": true,
+      "detail": "bytes=432149"
+    },
+    {
+      "check": "fig_exists_fig3_aging_signatures_and_spaceflight_noncoding.svg",
+      "passed": true,
+      "detail": "bytes=156838"
+    },
+    {
+      "check": "fig_exists_fig4_evolutionary_leaps_and_har_validation.png",
+      "passed": true,
+      "detail": "bytes=558113"
+    },
+    {
+      "check": "fig_exists_fig4_evolutionary_leaps_and_har_validation.svg",
+      "passed": true,
+      "detail": "bytes=180597"
+    },
+    {
+      "check": "m1_no_nan_snr",
+      "passed": true,
+      "detail": "rows=12"
+    },
+    {
+      "check": "m1_coherent_ge_incoherent",
+      "passed": true,
+      "detail": "SNR_coh >= SNR_incoh across all 12 channels"
+    },
+    {
+      "check": "m1_sgra_kill_switch_exact",
+      "passed": true,
+      "detail": "gap=14.14 dex"
+    },
+    {
+      "check": "m1_df_in_bounds",
+      "passed": true,
+      "detail": "Df range=[1.245, 1.543]"
+    },
+    {
+      "check": "m1_entropy_in_bounds",
+      "passed": true,
+      "detail": "All entropies <= 2.0 bits"
+    },
+    {
+      "check": "m2_lift_no_nan",
+      "passed": true,
+      "detail": "subsets=10"
+    },
+    {
+      "check": "m2_auc_valid",
+      "passed": true,
+      "detail": "All CV5 AUCs in (0.5, 1.0]"
+    },
+    {
+      "check": "m2_cosmic_simplex_sum",
+      "passed": true,
+      "detail": "sums=[1.0, 1.0, 1.0]"
+    },
+    {
+      "check": "m3_archean_anchor_exact",
+      "passed": true,
+      "detail": "2Nes=200.0, dlnK=150000.0"
+    },
+    {
+      "check": "m3_dual_gate_consistency",
+      "passed": true,
+      "detail": "Exact Dual-Gate boundary logic"
+    },
+    {
+      "check": "m3_har_no_nan",
+      "passed": true,
+      "detail": "contrasts=5"
+    },
+    {
+      "check": "m3_surrogate_pvals_valid",
+      "passed": true,
+      "detail": "tests=14"
+    },
+    {
+      "check": "frozen_baseline_intact",
+      "passed": true,
+      "detail": "baseline_files=15"
+    },
+    {
+      "check": "p1_csv_exists_m6_fractal_globule_track_interception.csv",
+      "passed": true,
+      "detail": "bytes=1357"
+    },
+    {
+      "check": "p1_csv_exists_m6_microdosimetry_vs_endogenous_baselines.csv",
+      "passed": true,
+      "detail": "bytes=3164"
+    },
+    {
+      "check": "p1_csv_exists_m6_radical_pair_exclusion_boundary.csv",
+      "passed": true,
+      "detail": "bytes=2424"
+    },
+    {
+      "check": "p1_csv_exists_m7_osdr_live_metadata_audit.csv",
+      "passed": true,
+      "detail": "bytes=4299"
+    },
+    {
+      "check": "p1_csv_exists_m7_osdr_noncoding_snatac_compartments.csv",
+      "passed": true,
+      "detail": "bytes=5109"
+    },
+    {
+      "check": "p1_csv_exists_m7_osdr_noncoding_indel_and_repair_audit.csv",
+      "passed": true,
+      "detail": "bytes=11187"
+    },
+    {
+      "check": "p1_csv_exists_m7_cosmic_v34_id8_benchmark.csv",
+      "passed": true,
+      "detail": "bytes=1636"
+    },
+    {
+      "check": "p1_csv_exists_m8_1000g_population_rigidity_metadata.csv",
+      "passed": true,
+      "detail": "bytes=4566"
+    },
+    {
+      "check": "p1_csv_exists_m8_1000g_noncoding_vs_coding_id8_audit.csv",
+      "passed": true,
+      "detail": "bytes=790"
+    },
+    {
+      "check": "p1_csv_exists_m8_1000g_rigidity_altitude_regression.csv",
+      "passed": true,
+      "detail": "bytes=3150"
+    },
+    {
+      "check": "p1_csv_exists_m9_drift_core_sedimentation_bioturbation.csv",
+      "passed": true,
+      "detail": "bytes=807"
+    },
+    {
+      "check": "p1_csv_exists_m9_mtm_coherence_10k_surrogates.csv",
+      "passed": true,
+      "detail": "bytes=8703"
+    },
+    {
+      "check": "p1_csv_exists_m9_reversal_window_event_audit.csv",
+      "passed": true,
+      "detail": "bytes=1337"
+    },
+    {
+      "check": "p1_fig_exists_fig5_fractal_globule_microdosimetry_and_rp_exclusion.png",
+      "passed": true,
+      "detail": "bytes=442548"
+    },
+    {
+      "check": "p1_fig_exists_fig5_fractal_globule_microdosimetry_and_rp_exclusion.svg",
+      "passed": true,
+      "detail": "bytes=72197"
+    },
+    {
+      "check": "p1_fig_exists_fig6_osdr_spaceflight_noncoding_and_id8_audit.png",
+      "passed": true,
+      "detail": "bytes=391422"
+    },
+    {
+      "check": "p1_fig_exists_fig6_osdr_spaceflight_noncoding_and_id8_audit.svg",
+      "passed": true,
+      "detail": "bytes=62217"
+    },
+    {
+      "check": "p1_fig_exists_fig7_1000g_noncoding_id8_rigidity_audit.png",
+      "passed": true,
+      "detail": "bytes=448259"
+    },
+    {
+      "check": "p1_fig_exists_fig7_1000g_noncoding_id8_rigidity_audit.svg",
+      "passed": true,
+      "detail": "bytes=44333"
+    },
+    {
+      "check": "p1_fig_exists_fig8_pelagic_drift_cores_10k_surrogates.png",
+      "passed": true,
+      "detail": "bytes=449398"
+    },
+    {
+      "check": "p1_fig_exists_fig8_pelagic_drift_cores_10k_surrogates.svg",
+      "passed": true,
+      "detail": "bytes=38568"
+    },
+    {
+      "check": "m6_fractal_globule_topology",
+      "passed": true,
+      "detail": "FG/OpenRW=2.656x, FG/Equil=0.272x"
+    },
+    {
+      "check": "m6_endogenous_40k_floor_hierarchy",
+      "passed": true,
+      "detail": "SL_n=0.0430x, 4500m=0.645x, LEO=344.0x"
+    },
+    {
+      "check": "m6_radical_pair_boundaries",
+      "passed": true,
+      "detail": "r_crit=4.39nm OH=0.0100, 3.94A EED/Z=1214.4x"
+    },
+    {
+      "check": "m7_osdr_zero_fabricated_vcfs",
+      "passed": true,
+      "detail": "accessions=11, open_vcfs=0"
+    },
+    {
+      "check": "m7_cosmic_id8_specificity",
+      "passed": true,
+      "detail": "top_sig=ID8, blunt+M1=0.5187"
+    },
+    {
+      "check": "m7_osd570_noncoding_share",
+      "passed": true,
+      "detail": "I4-FP1 non-coding DAR share=0.8776"
+    },
+    {
+      "check": "m8_1000g_cohort_and_pel_quarantine",
+      "passed": true,
+      "detail": "pops=26, unrelated_founders=2590, PEL_sea_level_elig=False"
+    },
+    {
+      "check": "m8_noncoding_dosimeter_and_rc_null",
+      "passed": true,
+      "detail": "NC/Coding_ID8=25.15x (p=6.86e-10), GCR-aligned sea-level Rc sig=0/4"
+    },
+    {
+      "check": "m9_drift_core_resolution_sub2000yr",
+      "passed": true,
+      "detail": "all 6 windows resolve <2000 yr"
+    },
+    {
+      "check": "m9_pos_controls_and_primary_null",
+      "passed": true,
+      "detail": "geomag_ctrl_p=0.00010, orbital_ctrl_p=0.00460, primary_nonorb_q05=0/12"
+    },
+    {
+      "check": "m9_reversal_windows_null",
+      "passed": true,
+      "detail": "event_tests=8, q05_pass=0"
+    },
+    {
+      "check": "m11_csv_exists_m11_kuijk_clone_id8_table.csv",
+      "passed": true,
+      "detail": "bytes=15100"
+    },
+    {
+      "check": "m11_csv_exists_m11_somatic_id8_radiation_and_aging_summary.csv",
+      "passed": true,
+      "detail": "bytes=5250"
+    },
+    {
+      "check": "m11_csv_exists_m11_1000g_multichr_compartment_audit.csv",
+      "passed": true,
+      "detail": "bytes=1888"
+    },
+    {
+      "check": "m11_csv_exists_m11_1000g_multichr_population_table.csv",
+      "passed": true,
+      "detail": "bytes=3829"
+    },
+    {
+      "check": "m11_csv_exists_m11_1000g_multichr_rigidity_regression.csv",
+      "passed": true,
+      "detail": "bytes=1742"
+    },
+    {
+      "check": "m11_fig9_exists.png",
+      "passed": true,
+      "detail": "bytes=324312"
+    },
+    {
+      "check": "m11_fig9_exists.svg",
+      "passed": true,
+      "detail": "bytes=122713"
+    },
+    {
+      "check": "m11_kuijk_dedup_clones",
+      "passed": true,
+      "detail": "clones=75, donors=27"
+    },
+    {
+      "check": "m11_rt_id8_surge_and_chemo_null",
+      "passed": true,
+      "detail": "RT_vs_Unexp=2.64x (p=2.55e-03), Chemo_vs_Unexp_p=0.486"
+    },
+    {
+      "check": "m11_somatic_uniform_generation",
+      "passed": true,
+      "detail": "Kuijk somatic NC/CD=1.37x (p=0.129)"
+    },
+    {
+      "check": "m11_snv_clock_vs_weak_id8_aging",
+      "passed": true,
+      "detail": "SNV_R2=0.793, ID8_NC_R2=0.155"
+    },
+    {
+      "check": "m11_multichr_60mb_germline_survival",
+      "passed": true,
+      "detail": "60Mb NC/CD=16.06x (p=6.46e-28), mod3=33.03%"
+    },
+    {
+      "check": "m11_multichr_60mb_rc_null",
+      "passed": true,
+      "detail": "GCR-aligned FDR<0.05 tests=0/6"
+    },
+    {
+      "check": "cosci_run2_readonly_intact",
+      "passed": true,
+      "detail": "cosci/run-2/summary.md bytes=standalone_repo"
+    }
+  ]
+}

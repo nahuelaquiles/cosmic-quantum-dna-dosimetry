@@ -1,0 +1,4 @@
+compartment,territory_Mb,all_del_ge5_count,all_del_ge5_per_Mb,all_id8_count,all_id8_per_Mb,all_id8_share_of_del5,all_mmej_share_of_del5,all_repeat_share_of_del5,all_id8_inframe_mod3_frac,rare_ac2_10_del_ge5_count,rare_ac2_10_id8_count,rare_ac2_10_id8_per_Mb,rare_ac2_10_id8_share_of_del5,rare_ac2_10_id8_inframe_mod3_frac,comm_id8_count,comm_id8_per_Mb,rare_ac2_10_snv_count,rare_ac2_10_id8_per_1000_snv
+Coding_Exonic,0.2078,23,110.69,1,4.81,0.0435,0.6087,0.3478,0.0,11,1,4.81,0.0909,0.0,0,0.0,2056,0.4864
+NonCoding_Repeat_Retrotransposon,4.5637,1822,399.24,392,85.89,0.2151,0.3364,0.4484,0.3265,731,174,38.13,0.238,0.3506,40,8.76,46219,3.7647
+NonCoding_Unique_Intronic_Intergenic,5.2285,2742,524.43,793,151.67,0.2892,0.4464,0.2644,0.3291,1249,380,72.68,0.3042,0.3316,79,15.11,48542,7.8283
