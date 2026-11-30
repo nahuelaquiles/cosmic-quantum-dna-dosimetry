@@ -1,9 +1,17 @@
-# Physical Boundaries, 3D Chromatin Clustering, and Non-Coding Indel Dosimetry of Cosmic-Ray and Spin-Selective DNA Coupling
+# How Cosmic Rays and Earth's Magnetic Field Couple to Human DNA: Physical Doorways, 3D Chromatin Clustering, Non-Coding Indel Preservation, and Evolutionary Thresholds
 
 **Author:** Nahuel Aquiles Garcia (`gecorpinfo@gmail.com`)  
-**Manuscript & Supporting Information Sources:** [`pnas_manuscript.tex`](pnas_manuscript.tex) | [`pnas_si_appendix.tex`](pnas_si_appendix.tex) | [`references.bib`](references.bib)
+**Format:** PNAS Research Report (`pnas_manuscript.tex`) + PNAS Supporting Information Appendix (`pnas_si_appendix.tex`)  
+**Audit Status:** 79/79 automated deterministic checks PASS (`data/audit_summary.json`), verified bit-for-bit invariant across independent `PYTHONHASHSEED` values.
 
----
+### Plain-Language Summary
+
+Do cosmic rays and Earth's magnetic field actually interact with human DNA on Earth? This reproducible computational study answers that question with a quantitative **yes**, pinpointing **two viable physical doorways** and the exact internal radioactivity floor that determines when cosmic interactions stay hidden versus when they become biologically and evolutionarily measurable on Earth:
+
+1. **Ionizing Cosmic-Ray Tracks & 3D Fractal-Globule Chromosome Folding:** Ionizing cosmic-ray particles hitting cells on Earth deliver $3{,}741.6\,k_B T$ per track spur, easily overcoming body-temperature thermal noise. Inside human nuclei, 3D Hi-C fractal-globule folding ($D_f = 3.054$) amplifies multi-locus track hits $2.30\times$ and distal ($\ge 100$ kb) co-damaged DNA pairs $2.66\times$ over unfolded polymers ($p = 1.83 \times 10^{-4}$).
+2. **A Narrow $1.0$--$4.39\,\text{nm}$ Geomagnetic Spin Window Next to DNA:** Bare DNA cannot sense Earth's $50\,\mu\text{T}$ magnetic field directly (dipolar locking $1{,}214.4\times$ Zeeman at $3.94$ \AA), and antioxidants quench hydroxyl radicals beyond $4.39$ nm, leaving a narrow $1.0$--$4.39$ nm spin-selective radical-pair window matching chromatin-tethered flavoproteins (*CRY1*/*CRY2*, *LSD1*/*KDM1A*). Direct Sgr A* radio ($14.14$ dex) and tidal gravity ($37.18$ dex) antenna claims are thermally impossible.
+3. **Non-Coding DNA Preserves a $16.06\times$ Neutral Archive of Radiation-Specific Deletions (COSMIC ID8):** In healthy human colon stem cells, ionizing radiotherapy surges non-coding COSMIC ID8 deletions $2.64\times$--$4.00\times$ ($p = 2.55 \times 10^{-3}$ vs. unexposed; $p = 2.55 \times 10^{-4}$ vs. chemotherapy) independent of chronological aging ($R^2 = 0.155$, $+0.23\,\text{yr}^{-1}$ vs. $+36.5\,\text{yr}^{-1}$ for SNVs). Across $60.00$ Mb of high-coverage 1000 Genomes variation ($2{,}590$ founders), purifying selection preserves a $16.06\times$ non-coding ID8 archive ($p = 6.46 \times 10^{-28}$; $25.70\times$ on chr22; neutral mod-3 $= 33.03\%$).
+4. **Why Sea-Level Audits Are Clean Nulls---and Where Thresholds Are Crossed:** Internal cellular $^{40}\text{K}$ beta decay ($0.18$ mGy/yr, $1.44 \times 10^{-3}$ clustered DSBs/cell/yr) masks sea-level cosmic muons ($0.0156\times$) and fast neutrons ($0.0430\times$), quantitatively explaining clean terrestrial nulls in normal aging (0/10), sea-level geomagnetic rigidity (0/6), HAR/HAQER evolution (0/5), and 1.5-Myr North Atlantic drift cores across Laschamp and Brunhes--Matuyama (0/12 non-orbital MTM bands; 0/8 excursion windows). Crossing the floor---at high altitude ($4{,}500$ m, $0.645\times$ $^{40}\text{K}$), in unshielded orbital multi-omics stress tests ($>340\times$ $^{40}\text{K}$, confirming repeat-chromatin opening and cross-species *CRY1*/*Cry1* + c-NHEJ/HR remodeling), and across multi-million-year Galactic cycles on Earth (Archean $3.8$ Ga, $32$ Myr Galactic-plane crossings, $145$ Myr spiral-arm transits)---produces measurable genomic and evolutionary effects.
 
 ## Plain-Language Overview
 
