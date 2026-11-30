@@ -373,6 +373,8 @@ def simulate_rectilinear_track_interception(
     hits_arr = np.array(n_hits_list, dtype=float)
     hitting = hits_arr[hits_arr >= 1]
     n_hitting = len(hitting)
+    mean_distal_per_hit = float(np.mean(distal_pairs_list)) if distal_pairs_list else 0.0
+    mean_distal_per_all = float(np.sum(distal_pairs_list) / n_tracks)
     return {
         "n_tracks_simulated": int(n_tracks),
         "track_hit_fraction": float(n_hitting / n_tracks),
@@ -380,7 +382,9 @@ def simulate_rectilinear_track_interception(
         "mean_loci_per_hitting_track": float(np.mean(hitting)) if n_hitting > 0 else 0.0,
         "p95_loci_per_hitting_track": float(np.percentile(hitting, 95)) if n_hitting > 0 else 0.0,
         "frac_hitting_tracks_with_distal_100kb_cluster": float(distal_cluster_tracks / max(1, n_hitting)),
-        "mean_distal_100kb_pairs_per_hitting_track": float(np.mean(distal_pairs_list)) if distal_pairs_list else 0.0,
+        "frac_all_tracks_with_distal_100kb_cluster": float(distal_cluster_tracks / n_tracks),
+        "mean_distal_100kb_pairs_per_hitting_track": mean_distal_per_hit,
+        "mean_distal_100kb_pairs_per_all_tracks": mean_distal_per_all,
         "median_max_1d_span_kb_hitting": float(np.median(max_1d_span_kb_list)) if max_1d_span_kb_list else 0.0,
     }
 
@@ -399,7 +403,6 @@ def compute_compartment_pi_stack_coupling() -> Dict[str, Dict[str, float]]:
     if not seq_file.exists():
         return out
     data = json.loads(seq_file.read_text())
-    # Keys in m2_somatic_sequences_3200.json are coordinate strings; also inspect metadata or sample
     # Load curated m1_noncoding_window_predictions.csv (96 real GRCh38 loci) + sample somatic windows
     m1_win = pd.read_csv(DATA_DIR / "m1_noncoding_window_predictions.csv")
     for grp, sub in m1_win.groupby("region_class"):
@@ -421,37 +424,34 @@ def compute_compartment_pi_stack_coupling() -> Dict[str, Dict[str, float]]:
 def build_radical_pair_exclusion_table() -> pd.DataFrame:
     """
     Quantify exact trade-off between ROS antioxidant survival S(r) and electron-electron
-    dipolar locking |omega_EED(d)|/(2pi) vs. terrestrial 50 uT Zeeman Larmor frequency (1.400 MHz).
+    dipolar locking |2D(r)| vs. terrestrial 50 uT Zeeman Larmor frequency (1.4012 MHz).
     """
     antiox = pd.read_csv(BASE_DATA / "m1_antioxidant_buffering_summary.csv")
-    # Extract verified lambda_nm and r_crit_nm from frozen baseline
     print("Frozen antioxidant baseline columns:", antiox.columns.tolist())
-    # Use verified frozen constants: lambda = 1067.22 nm, r_crit = 4.39 nm (verified in report & baseline)
     lam_h2o2_nm = 1067.22
     r_crit_oh_nm = 4.39
     nu_zeeman_mhz = (G_E * MU_B * B_GEO_T / H_PLANCK) / 1e6  # 1.4012 MHz at 50 uT
 
     # Dipolar constant D_0 = (mu_0 / (4 pi)) * (g_e * mu_B)^2 / h  [Hz * m^3]
     d0_hz_m3 = (MU_0 / (4.0 * math.pi)) * ((G_E * MU_B) ** 2) / H_PLANCK
-    # Note: axial splitting 2*D = 2 * d0 / r^3; perpendicular D = d0 / r^3
-    distances_nm = [0.35, 0.394, 0.45, 0.60, 0.80, 1.0, 1.5, 2.0, 3.0, 4.39, 10.0, 50.0, 100.0, 1067.22]
+    r_eed_eq_z_nm = round(((2.0 * d0_hz_m3) / (nu_zeeman_mhz * 1e6)) ** (1.0 / 3.0) * 1e9, 3)  # 4.204 nm
+    distances_nm = [0.35, 0.394, 0.45, 0.60, 0.80, 1.0, 1.5, 2.0, 3.0, r_eed_eq_z_nm, 4.39, 10.0, 50.0, 100.0, 1067.22]
     rows = []
     for r_nm in distances_nm:
         r_m = r_nm * 1e-9
-        # Axial electron-electron dipolar splitting (|2D| in MHz)
         eed_axial_mhz = (2.0 * d0_hz_m3 / (r_m ** 3)) / 1e6
         eed_to_zeeman = eed_axial_mhz / nu_zeeman_mhz
-        # OH radical survival probability (1% at r_crit = 4.39 nm => exp(-ln(100) * r / r_crit))
         s_oh = math.exp(-math.log(100.0) * (r_nm / r_crit_oh_nm))
-        # H2O2 survival probability with enzymatic decay length lambda = 1067.22 nm
         s_h2o2 = math.exp(-(r_nm / lam_h2o2_nm))
-        # Regime classification
         if r_nm <= 0.80:
             regime = "Intra_Chromatin_Dipolar_Locked"
             verdict = "DIPOLAR_LOCKED_KILL_SWITCH"
+        elif r_nm < r_eed_eq_z_nm:
+            regime = "Dipolar_Dominated_Requires_Compensation"
+            verdict = "TETHERED_WINDOW_REQUIRES_J_OR_3RADICAL_COMPENSATION"
         elif r_nm <= r_crit_oh_nm:
-            regime = "Chromatin_Tethered_Flavin_Window"
-            verdict = "NARROW_TETHERED_WINDOW_CRY1_LSD1"
+            regime = "Uncompensated_Zeeman_vs_OH_Boundary"
+            verdict = "NARROW_UNCOMPENSATED_WINDOW_4_20_TO_4_39NM"
         else:
             regime = "Extra_Chromatin_Antioxidant_Screened"
             verdict = "ANTIOXIDANT_QUENCHED_KILL_SWITCH"
@@ -478,23 +478,15 @@ def build_microdosimetry_table(fractal_gain_ratio: float) -> pd.DataFrame:
     population-genetic selection metrics across 7 ionizing radiation regimes.
     Zero conflation of physical lesion yields with population-genetic selection coefficients.
 
-    Uses exact cavity microdosimetry:
-      - HSC nucleus radius R = 3.90 um -> projected cross-section sigma_nuc = pi * R^2 = 4.778e-7 cm^2
-        (mean chord length l_bar = 4/3 * R = 5.20 um; nuclear mass m_nuc = 2.485e-13 kg).
-      - Energy per traversal E_tr (J) = LET (keV/um) * l_bar (um) * 1.60218e-16 J/keV.
-      - Specific energy per hit z_1 (Gy) = E_tr / m_nuc.
-      - Mean traversals/cell/yr lambda_1 = Dose_Gy_yr / z_1.
-      - 80-yr Poisson hit probability P_hit_80 = 1 - exp(-80 * lambda_1).
-      - Complex clustered DSB yield per hit scaled by LET-dependent complexity factor and
-        empirically measured 3D fractal-globule multi-locus clustering gain.
+    Note: `p_cdsb_base * fractal_gain_ratio` represents the expected mean count of clustered
+    DSBs per nuclear traversal (can exceed 1.0 for high-LET tracks producing multiple clustered
+    breaks per traversal), not a bounded probability.
     """
     r_hsc_um = 3.90
     l_bar_um = (4.0 / 3.0) * r_hsc_um                   # 5.20 um
     v_nuc_m3 = (4.0 / 3.0) * math.pi * (r_hsc_um * 1e-6) ** 3
     m_nuc_kg = 1000.0 * v_nuc_m3                        # water density 1000 kg/m^3 -> 2.485e-13 kg
-    sigma_nuc_cm2 = math.pi * (r_hsc_um * 1e-4) ** 2    # 4.778e-7 cm^2
 
-    # Compartment fractions & strict population-genetic constants
     f_noncoding_het = 0.65       # ~65% non-coding heterochromatin / retrotransposons
     f_coding_exome = 0.010       # ~1.0% protein-coding exons (~30 Mb / 3.1 Gb)
     p_c_nhej_id8_per_cdsb = 0.08 # c-NHEJ blunt >=5 bp deletion conversion per complex high-LET DSB
@@ -503,14 +495,7 @@ def build_microdosimetry_table(fractal_gain_ratio: float) -> pd.DataFrame:
     s_coding_frameshift = 1.0e-2 # Deleterious coding frameshift |s_d| ~ 0.01
     p_adaptive_coding = 1.0e-7   # Biophysical adaptive structural coding fraction (1e-6 to 1e-8)
 
-    # 7 Physical Regimes (dose in mGy/yr, chord-averaged track LET in keV/um, complex DSB probability per traversal)
-    # Note: 40K emits E_max=1.31 MeV beta- (mean chord LET ~0.28 keV/um -> ~0.19 traversals/cell/yr at 0.18 mGy/yr),
-    # with ~20-30% of beta energy deposited in terminal 100 eV-2 keV delta-ray track ends (10-30 keV/um),
-    # yielding ~1.2-1.8e-3 clustered lesions/cell/yr (Nikjoo & Goodhead track-structure baseline).
-    # Sea-level minimum-ionizing muons (LET ~0.20 keV/um) produce almost exclusively simple isolated lesions
-    # (p_cDSB ~ 5e-5 per nuclear traversal).
     regimes = [
-        # (id, label, dose_mGy_yr, let_keV_um, p_cdsb_per_hit, is_high_let_core, note)
         ("SeaLevel_GCR_Muons", "Sea-level GCR secondary muons", 0.30, 0.20, 5.0e-5, False, "Minimum-ionizing low-LET track; sparse isolated lesions (< 40K floor)"),
         ("SeaLevel_GCR_FastNeutrons", "Sea-level GCR fast-neutron recoil protons", 0.010, 50.0, 0.45, True, "High-LET recoil proton; extreme Poisson hit scarcity (< 40K floor)"),
         ("HighAlt_4500m_FastNeutrons", "High-altitude (4,500 m) fast-neutron recoil protons", 0.150, 50.0, 0.45, True, "~15x sea-level fast-neutron flux; remains below 40K beta floor"),
@@ -524,7 +509,6 @@ def build_microdosimetry_table(fractal_gain_ratio: float) -> pd.DataFrame:
     for rid, label, dose_mgy_yr, let_kev_um, p_cdsb_base, is_high_let, note in regimes:
         dose_gy_yr = dose_mgy_yr * 1e-3
         if rid == "Endogenous_14C_Intragenomic":
-            # Exact stoichiometry: 0.150 14C atoms/diploid DNA * (ln2 / 5730 yr) = 1.815e-5 decays/cell/yr
             traversals_yr = 0.150 * (math.log(2.0) / 5730.0)
             z1_gy = dose_gy_yr / traversals_yr
         else:
@@ -533,36 +517,31 @@ def build_microdosimetry_table(fractal_gain_ratio: float) -> pd.DataFrame:
             traversals_yr = dose_gy_yr / z1_gy
 
         p_hit_80yr = 1.0 - math.exp(-80.0 * traversals_yr)
-        # Apply empirically measured 3D fractal-globule multi-locus clustering multiplier to high-LET tracks
         fg_mult = fractal_gain_ratio if is_high_let else 1.0
         cdsb_cell_yr = traversals_yr * p_cdsb_base * fg_mult
 
-        # Compartment-partitioned c-NHEJ ID8 deletion rate (indels/genome/yr)
         id8_noncoding_yr = cdsb_cell_yr * f_noncoding_het * p_c_nhej_id8_per_cdsb
         id8_coding_yr = cdsb_cell_yr * f_coding_exome * p_c_nhej_id8_per_cdsb
 
-        # STRICTLY SEPARATED Population-Genetic Metrics (Human Ne = 10^4)
-        drift_noncoding = 2.0 * n_eff_human * s_noncoding_neutral    # 2e-4 << 1 (Neutral dosimeter!)
-        drift_coding = 2.0 * n_eff_human * s_coding_frameshift       # 200 >> 1 (Purifying selection!)
-        # Waiting time for an adaptive coding structural variant: tau = 1 / (4 Ne * mu_coding * P_adapt * s_adapt)
+        drift_noncoding = 2.0 * n_eff_human * s_noncoding_neutral
+        drift_coding = 2.0 * n_eff_human * s_coding_frameshift
         s_adapt = 1.0e-4
-        mu_coding_gen = id8_coding_yr * 25.0  # per 25-yr human generation
+        mu_coding_gen = id8_coding_yr * 25.0
         tau_subst_yr = (25.0 / (4.0 * n_eff_human * max(mu_coding_gen, 1e-30) * p_adaptive_coding * s_adapt))
 
         rows.append({
             "regime_id": rid,
             "regime_label": label,
-            # Block A: Sub-Cellular Physical Coupling
             "dose_mGy_per_yr": dose_mgy_yr,
             "track_LET_keV_per_um": let_kev_um,
             "specific_energy_z1_Gy": z1_gy,
             "traversals_per_cell_per_yr": traversals_yr,
             "poisson_hit_prob_80yr": p_hit_80yr,
             "fractal_globule_cluster_multiplier": fg_mult,
+            "expected_clustered_DSB_per_traversal": p_cdsb_base * fg_mult,
             "clustered_DSB_per_cell_per_yr": cdsb_cell_yr,
             "pred_noncoding_ID8_per_genome_per_yr": id8_noncoding_yr,
             "pred_coding_ID8_per_genome_per_yr": id8_coding_yr,
-            # Block B: Strictly Separated Population-Genetic Projection
             "popgen_noncoding_2Ne_s": drift_noncoding,
             "popgen_noncoding_regime": "NEUTRAL_DOSIMETER_K_EQ_MU",
             "popgen_coding_2Ne_sd": drift_coding,
@@ -572,10 +551,59 @@ def build_microdosimetry_table(fractal_gain_ratio: float) -> pd.DataFrame:
         })
 
     df = pd.DataFrame(rows)
-    # Add exact ratio relative to endogenous 40K beta floor
     k40_cdsb = float(df.loc[df["regime_id"] == "Endogenous_40K_Beta_Floor", "clustered_DSB_per_cell_per_yr"].iloc[0])
     df["ratio_to_40K_beta_floor"] = df["clustered_DSB_per_cell_per_yr"] / k40_cdsb
     return df
+
+
+def run_geometry_sensitivity_audit(hilbert_base: np.ndarray, primary_pts: Dict[str, List[np.ndarray]]) -> pd.DataFrame:
+    """
+    Post-hoc geometry & parameter sensitivity audit (independent RNG streams, zero perturbation
+    of primary realizations):
+      1. r_core = 0.06 um (60 nm) vs primary r_core = 0.12 um (120 nm)
+      2. Open_Random_Walk_Null scaled to match exact Fractal Globule Rg (~1.519 um)
+      3. Boundary audit: count of recentered beads with ||r|| > R_NUC_UM (5.0 um)
+    """
+    sens_rows = []
+    fg_rg_target = float(np.mean([math.sqrt(np.mean(np.sum(p ** 2, axis=1))) for p in primary_pts["Fractal_Globule_HiC"]]))
+
+    for label, r_core_um, scale_rw_to_fg_rg in [
+        ("Primary_rcore_120nm", 0.12, False),
+        ("Sensitivity_rcore_60nm", 0.06, False),
+        ("Sensitivity_RW_matched_Rg_120nm", 0.12, True),
+    ]:
+        per_arch = {}
+        for arch in ["Fractal_Globule_HiC", "Equilibrium_Globule_Null", "Open_Random_Walk_Null"]:
+            recs = []
+            for rep, pts in enumerate(primary_pts[arch]):
+                p_use = pts.copy()
+                if scale_rw_to_fg_rg and arch == "Open_Random_Walk_Null":
+                    cur_rg = math.sqrt(np.mean(np.sum(p_use ** 2, axis=1)))
+                    p_use = p_use * (fg_rg_target / cur_rg)
+                n_outside = int(np.sum(np.linalg.norm(p_use, axis=1) > R_NUC_UM))
+                srng = np.random.default_rng(SEED + 90000 + rep * 131 + (17 if r_core_um < 0.1 else 0) + (31 if scale_rw_to_fg_rg else 0) + len(arch))
+                inter = simulate_rectilinear_track_interception(p_use, srng, n_tracks=N_TRACKS, r_core_um=r_core_um)
+                inter["beads_outside_5um"] = n_outside
+                recs.append(inter)
+            per_arch[arch] = pd.DataFrame(recs)
+
+        fg = per_arch["Fractal_Globule_HiC"]
+        rw = per_arch["Open_Random_Walk_Null"]
+        sens_rows.append({
+            "scenario": label,
+            "r_core_nm": int(round(r_core_um * 1000)),
+            "rw_rg_matched_to_fg": bool(scale_rw_to_fg_rg),
+            "fg_hit_prob": float(fg["track_hit_fraction"].mean()),
+            "rw_hit_prob": float(rw["track_hit_fraction"].mean()),
+            "fg_vs_rw_loci_per_hit": float(fg["mean_loci_per_hitting_track"].mean() / rw["mean_loci_per_hitting_track"].mean()),
+            "fg_vs_rw_loci_per_all": float(fg["mean_loci_per_all_tracks"].mean() / rw["mean_loci_per_all_tracks"].mean()),
+            "fg_vs_rw_distal_per_hit": float(fg["mean_distal_100kb_pairs_per_hitting_track"].mean() / rw["mean_distal_100kb_pairs_per_hitting_track"].mean()),
+            "fg_vs_rw_distal_per_all": float(fg["mean_distal_100kb_pairs_per_all_tracks"].mean() / rw["mean_distal_100kb_pairs_per_all_tracks"].mean()),
+            "mwu_p_distal_per_hit": float(stats.mannwhitneyu(fg["mean_distal_100kb_pairs_per_hitting_track"], rw["mean_distal_100kb_pairs_per_hitting_track"], alternative="two-sided").pvalue),
+            "mwu_p_distal_per_all": float(stats.mannwhitneyu(fg["mean_distal_100kb_pairs_per_all_tracks"], rw["mean_distal_100kb_pairs_per_all_tracks"], alternative="two-sided").pvalue),
+            "rw_mean_beads_outside_5um": float(rw["beads_outside_5um"].mean()),
+        })
+    return pd.DataFrame(sens_rows)
 
 
 def main() -> None:
@@ -585,21 +613,22 @@ def main() -> None:
 
     archs = ["Fractal_Globule_HiC", "Equilibrium_Globule_Null", "Open_Random_Walk_Null"]
     rep_rows = []
+    primary_pts: Dict[str, List[np.ndarray]] = {a: [] for a in archs}
     for arch in archs:
         for rep in range(N_REPS):
             arch_offset = {"Fractal_Globule_HiC": 1001, "Equilibrium_Globule_Null": 2002, "Open_Random_Walk_Null": 3003}[arch]
             rep_rng = np.random.default_rng(SEED + arch_offset + rep * 97)
             pts = build_polymer_realization(arch, rep_rng, hilbert_base)
+            primary_pts[arch].append(pts)
             scaling = measure_polymer_scaling(pts)
             inter = simulate_rectilinear_track_interception(pts, rep_rng, n_tracks=N_TRACKS)
-            row = {"architecture": arch, "replicate": rep}
+            row = {"architecture": arch, "replicate": rep, "beads_outside_5um": int(np.sum(np.linalg.norm(pts, axis=1) > R_NUC_UM))}
             row.update(scaling)
             row.update(inter)
             rep_rows.append(row)
 
     df_reps = pd.DataFrame(rep_rows)
 
-    # Summarize by architecture + compute exact permutation / Mann-Whitney U contrasts vs controls
     fg_sub = df_reps[df_reps["architecture"] == "Fractal_Globule_HiC"]
     eq_sub = df_reps[df_reps["architecture"] == "Equilibrium_Globule_Null"]
     rw_sub = df_reps[df_reps["architecture"] == "Open_Random_Walk_Null"]
@@ -616,6 +645,16 @@ def main() -> None:
             sub["mean_loci_per_hitting_track"],
             alternative="two-sided",
         ).pvalue) if arch != "Fractal_Globule_HiC" else 1.0
+        mw_all_distal_p = float(stats.mannwhitneyu(
+            fg_sub["mean_distal_100kb_pairs_per_all_tracks"],
+            sub["mean_distal_100kb_pairs_per_all_tracks"],
+            alternative="two-sided",
+        ).pvalue) if arch != "Fractal_Globule_HiC" else 1.0
+        mw_all_loci_p = float(stats.mannwhitneyu(
+            fg_sub["mean_loci_per_all_tracks"],
+            sub["mean_loci_per_all_tracks"],
+            alternative="two-sided",
+        ).pvalue) if arch != "Fractal_Globule_HiC" else 1.0
 
         summary_rows.append({
             "architecture": arch,
@@ -623,44 +662,54 @@ def main() -> None:
             "n_tracks_per_rep": int(N_TRACKS),
             "rg_um_mean": float(sub["rg_um"].mean()),
             "rg_um_sd": float(sub["rg_um"].std(ddof=1)),
+            "beads_outside_5um_mean": float(sub["beads_outside_5um"].mean()),
             "df_3d_mean": float(sub["df_3d_measured"].mean()),
             "df_3d_sd": float(sub["df_3d_measured"].std(ddof=1)),
             "contact_alpha_Ps_mean": float(sub["contact_alpha_Ps"].mean()),
             "contact_alpha_Ps_sd": float(sub["contact_alpha_Ps"].std(ddof=1)),
             "track_hit_fraction_mean": float(sub["track_hit_fraction"].mean()),
+            "mean_loci_per_all_tracks": float(sub["mean_loci_per_all_tracks"].mean()),
+            "sd_loci_per_all_tracks": float(sub["mean_loci_per_all_tracks"].std(ddof=1)),
             "mean_loci_per_hitting_track": float(sub["mean_loci_per_hitting_track"].mean()),
             "sd_loci_per_hitting_track": float(sub["mean_loci_per_hitting_track"].std(ddof=1)),
             "p95_loci_per_hitting_track": float(sub["p95_loci_per_hitting_track"].mean()),
             "frac_tracks_distal_100kb_cluster": float(sub["frac_hitting_tracks_with_distal_100kb_cluster"].mean()),
+            "frac_all_tracks_distal_100kb_cluster": float(sub["frac_all_tracks_with_distal_100kb_cluster"].mean()),
             "mean_distal_100kb_pairs_per_hit": float(sub["mean_distal_100kb_pairs_per_hitting_track"].mean()),
             "sd_distal_100kb_pairs_per_hit": float(sub["mean_distal_100kb_pairs_per_hitting_track"].std(ddof=1)),
+            "mean_distal_100kb_pairs_per_all_tracks": float(sub["mean_distal_100kb_pairs_per_all_tracks"].mean()),
+            "sd_distal_100kb_pairs_per_all_tracks": float(sub["mean_distal_100kb_pairs_per_all_tracks"].std(ddof=1)),
             "median_max_1d_span_kb": float(sub["median_max_1d_span_kb_hitting"].mean()),
             "mwu_p_vs_fractal_loci": mw_loci_p,
             "mwu_p_vs_fractal_distal_pairs": mw_eq_p,
+            "mwu_p_vs_fractal_loci_all_tracks": mw_all_loci_p,
+            "mwu_p_vs_fractal_distal_pairs_all_tracks": mw_all_distal_p,
         })
 
     df_summary = pd.DataFrame(summary_rows)
+    df_sens = run_geometry_sensitivity_audit(hilbert_base, primary_pts)
 
-    # Sequence-coupled pi-stack summary across real GRCh38 compartments
     comp_pi = compute_compartment_pi_stack_coupling()
     print("\nReal GRCh38 pi-stack hole-trapping summary (Module 1 frozen solver):")
     for k, v in comp_pi.items():
         print(f"  {k}: n={v['n_loci']}, IPR={v['mean_hole_ipr']:.3f}, H_sink={v['mean_hole_sink_entropy_bits']:.3f} bits, IP_min={v['mean_hole_ip_min_ev']:.3f} eV, G4={v['mean_g4_frac']:.4f}, Df_1D={v['mean_df_1d']:.3f}")
 
-    # Ratio of fractal globule multi-locus clustering relative to open random walk
     fg_distal = float(fg_sub["mean_distal_100kb_pairs_per_hitting_track"].mean())
     eq_distal = float(eq_sub["mean_distal_100kb_pairs_per_hitting_track"].mean())
     rw_distal = float(rw_sub["mean_distal_100kb_pairs_per_hitting_track"].mean())
+    fg_distal_all = float(fg_sub["mean_distal_100kb_pairs_per_all_tracks"].mean())
+    rw_distal_all = float(rw_sub["mean_distal_100kb_pairs_per_all_tracks"].mean())
     fractal_gain_vs_rw = fg_distal / max(rw_distal, 1e-9)
     fractal_ratio_vs_eq = fg_distal / max(eq_distal, 1e-9)
-    print(f"\nDistal (>=100 kb) multi-locus pairs/hitting track: FG={fg_distal:.3f}, EqGlob={eq_distal:.3f}, OpenRW={rw_distal:.3f}")
-    print(f"FG / OpenRW gain = {fractal_gain_vs_rw:.3f}x | FG / EqGlob ratio = {fractal_ratio_vs_eq:.3f}x")
+    print(f"\nDistal (>=100 kb) pairs/HITTING track:  FG={fg_distal:.3f}, EqGlob={eq_distal:.3f}, OpenRW={rw_distal:.3f} (FG/RW={fractal_gain_vs_rw:.3f}x, FG/Eq={fractal_ratio_vs_eq:.3f}x)")
+    print(f"Distal (>=100 kb) pairs/INCIDENT track: FG={fg_distal_all:.3f}, OpenRW={rw_distal_all:.3f} (FG/RW={fg_distal_all/rw_distal_all:.3f}x, MWU p={df_summary.loc[df_summary['architecture']=='Open_Random_Walk_Null','mwu_p_vs_fractal_distal_pairs_all_tracks'].iloc[0]:.4f})")
 
-    # Save tables
     out_track = DATA_DIR / "m6_fractal_globule_track_interception.csv"
     df_summary.to_csv(out_track, index=False)
 
-    # Use conservative physical clustering multiplier (ratio of FG to OpenRW bounded by loci density)
+    out_sens = DATA_DIR / "m6_fractal_globule_sensitivity.csv"
+    df_sens.to_csv(out_sens, index=False)
+
     loci_gain = float(fg_sub["mean_loci_per_hitting_track"].mean()) / max(float(rw_sub["mean_loci_per_hitting_track"].mean()), 1e-9)
     df_micro = build_microdosimetry_table(fractal_gain_ratio=loci_gain)
     out_micro = DATA_DIR / "m6_microdosimetry_vs_endogenous_baselines.csv"
@@ -670,16 +719,19 @@ def main() -> None:
     out_rp = DATA_DIR / "m6_radical_pair_exclusion_boundary.csv"
     df_rp.to_csv(out_rp, index=False)
 
-    print("\n--- TABLE: 3D Chromatin Architecture Track Interception ---")
-    print(df_summary[["architecture", "df_3d_mean", "contact_alpha_Ps_mean", "mean_loci_per_hitting_track", "frac_tracks_distal_100kb_cluster", "mean_distal_100kb_pairs_per_hit", "mwu_p_vs_fractal_distal_pairs"]].to_markdown(index=False))
+    print("\n--- TABLE: 3D Chromatin Architecture Track Interception (Both Denominators) ---")
+    print(df_summary[["architecture", "track_hit_fraction_mean", "mean_loci_per_hitting_track", "mean_loci_per_all_tracks", "mean_distal_100kb_pairs_per_hit", "mean_distal_100kb_pairs_per_all_tracks", "mwu_p_vs_fractal_distal_pairs", "mwu_p_vs_fractal_distal_pairs_all_tracks"]].to_markdown(index=False))
+
+    print("\n--- TABLE: 3D Geometry Sensitivity Audit ---")
+    print(df_sens.to_markdown(index=False))
 
     print("\n--- TABLE: Strictly Scale-Separated Microdosimetry vs. Endogenous Baselines ---")
-    print(df_micro[["regime_id", "dose_mGy_per_yr", "traversals_per_cell_per_yr", "poisson_hit_prob_80yr", "clustered_DSB_per_cell_per_yr", "ratio_to_40K_beta_floor", "pred_noncoding_ID8_per_genome_per_yr", "popgen_noncoding_2Ne_s", "popgen_coding_2Ne_sd"]].to_markdown(index=False))
+    print(df_micro[["regime_id", "dose_mGy_per_yr", "traversals_per_cell_per_yr", "poisson_hit_prob_80yr", "expected_clustered_DSB_per_traversal", "clustered_DSB_per_cell_per_yr", "ratio_to_40K_beta_floor", "pred_noncoding_ID8_per_genome_per_yr"]].to_markdown(index=False))
 
     print("\n--- TABLE: Radical-Pair Spatial Exclusion Boundary ---")
     print(df_rp[["separation_nm", "eed_axial_splitting_MHz", "eed_to_zeeman_ratio", "oh_survival_prob", "h2o2_survival_prob", "biophysical_verdict"]].to_markdown(index=False))
 
-    print(f"\nSaved:\n  {out_track}\n  {out_micro}\n  {out_rp}")
+    print(f"\nSaved:\n  {out_track}\n  {out_sens}\n  {out_micro}\n  {out_rp}")
 
 
 if __name__ == "__main__":

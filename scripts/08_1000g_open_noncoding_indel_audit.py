@@ -58,7 +58,7 @@ PROJ_ROOT = Path(__file__).resolve().parent.parent
 WORKSPACE = PROJ_ROOT.parent
 PROJ_DIR = PROJ_ROOT
 DATA_DIR = PROJ_DIR / "data"
-SCRATCH = (PROJ_ROOT / "raw_cache")
+SCRATCH = (WORKSPACE / "scratch" / "phase1_raw") if (WORKSPACE / "scratch" / "phase1_raw").exists() else (PROJ_ROOT / "raw_cache")
 M8_CACHE = SCRATCH / "g1k_chr22"
 M8_CACHE.mkdir(parents=True, exist_ok=True)
 DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -68,9 +68,32 @@ VCF_URL = (
     "1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/"
     "1kGP_high_coverage_Illumina.chr22.filtered.SNV_INDEL_SV_phased_panel.vcf.gz"
 )
+PED_URL = (
+    "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/"
+    "1000G_2504_high_coverage/20130606_g1k_3202_samples_ped_population.txt"
+)
 TBI_PATH = SCRATCH / "chr22.vcf.gz.tbi"
 PED_PATH = SCRATCH / "g1k_3202_ped.txt"
 RMSK_PATH = SCRATCH / "ucsc_hg38_rmsk_chr22.json"
+
+
+def ensure_cached_chr22_resources() -> None:
+    """Auto-download public EBI IGSR index/pedigree and UCSC RepeatMasker if absent."""
+    if not TBI_PATH.exists() or TBI_PATH.stat().st_size == 0:
+        req = urllib.request.Request(VCF_URL + ".tbi", headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            TBI_PATH.write_bytes(r.read())
+    if not PED_PATH.exists() or PED_PATH.stat().st_size == 0:
+        req = urllib.request.Request(PED_URL, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            PED_PATH.write_bytes(r.read())
+    if not RMSK_PATH.exists() or RMSK_PATH.stat().st_size == 0:
+        recs = []
+        for ws, we in WINDOWS:
+            js = fetch_json(f"https://api.genome.ucsc.edu/getData/track?genome=hg38;track=rmsk;chrom=chr22;start={ws};end={we}")
+            recs.extend(js.get("rmsk", []))
+            time.sleep(0.15)
+        RMSK_PATH.write_text(json.dumps(recs))
 
 # Five well-spaced 2.0 Mb windows across GRCh38 chr22 (10.00 Mb total) spanning
 # pericentromeric heterochromatin/repeat-rich q11.1-q11.2, gene-dense q12.3-q13.1, and distal q13.31
@@ -138,6 +161,12 @@ def http_range_get(url: str, start: int, end: int, retries: int = 3) -> bytes:
                 headers={"User-Agent": "Mozilla/5.0", "Range": f"bytes={start}-{end}"},
             )
             with urllib.request.urlopen(req, timeout=45) as r:
+                status = getattr(r, "status", 200)
+                content_range = r.headers.get("Content-Range", "") if hasattr(r, "headers") else ""
+                if status != 206 and not content_range:
+                    raise RuntimeError(
+                        f"Expected HTTP 206 Partial Content for Range bytes={start}-{end}, got status={status}"
+                    )
                 return r.read()
         except Exception as e:
             last_err = e
@@ -146,10 +175,33 @@ def http_range_get(url: str, start: int, end: int, retries: int = 3) -> bytes:
 
 
 # ---------------------------------------------------------------------------
-# 1. Pure-Python Tabix (.tbi) Linear Index & BGZF Block Decompressor
+# 1. Exact HTSlib-Compliant Tabix (.tbi) R-Tree Binning & BGZF Window Reader
 # ---------------------------------------------------------------------------
 def parse_tbi_linear_index(tbi_path: Path) -> Tuple[List[str], Dict[str, List[int]]]:
     """Parse standard tabix (.tbi) gzipped file to extract per-sequence 16 kb linear BGZF virtual offsets."""
+    names, _bins, linear = parse_tbi_full(tbi_path)
+    return names, linear
+
+
+def reg2bins(beg: int, end: int) -> List[int]:
+    """Exact HTSlib/Tabix reg2bins for 0-based half-open [beg, end)."""
+    end -= 1
+    bins = [0]
+    for k in range(1 + (beg >> 26), 1 + (end >> 26) + 1):
+        bins.append(k)
+    for k in range(9 + (beg >> 23), 9 + (end >> 23) + 1):
+        bins.append(k)
+    for k in range(73 + (beg >> 20), 73 + (end >> 20) + 1):
+        bins.append(k)
+    for k in range(585 + (beg >> 17), 585 + (end >> 17) + 1):
+        bins.append(k)
+    for k in range(4681 + (beg >> 14), 4681 + (end >> 14) + 1):
+        bins.append(k)
+    return bins
+
+
+def parse_tbi_full(tbi_path: Path) -> Tuple[List[str], Dict[str, Dict[int, List[Tuple[int, int]]]], Dict[str, List[int]]]:
+    """Parse full Tabix (.tbi) hierarchical R-tree binning index and 16 kb linear index."""
     data = gzip.decompress(tbi_path.read_bytes())
     pos = 0
     magic = data[pos : pos + 4]
@@ -162,20 +214,170 @@ def parse_tbi_linear_index(tbi_path: Path) -> Tuple[List[str], Dict[str, List[in
     names = [x.decode("utf-8") for x in names_raw.split(b"\x00") if x]
     assert len(names) == n_ref
 
-    linear = {}
+    bins_map: Dict[str, Dict[int, List[Tuple[int, int]]]] = {}
+    linear: Dict[str, List[int]] = {}
     for seq_name in names:
         n_bin = struct.unpack_from("<i", data, pos)[0]
         pos += 4
+        bdict: Dict[int, List[Tuple[int, int]]] = {}
         for _ in range(n_bin):
-            _bin_id, n_chunk = struct.unpack_from("<Ii", data, pos)
+            bin_id, n_chunk = struct.unpack_from("<Ii", data, pos)
             pos += 8
-            pos += n_chunk * 16
+            chunks: List[Tuple[int, int]] = []
+            for _ in range(n_chunk):
+                cbeg, cend = struct.unpack_from("<QQ", data, pos)
+                pos += 16
+                chunks.append((cbeg, cend))
+            bdict[bin_id] = chunks
         n_intv = struct.unpack_from("<i", data, pos)[0]
         pos += 4
         ioff = list(struct.unpack_from(f"<{n_intv}Q", data, pos))
         pos += n_intv * 8
+        bins_map[seq_name] = bdict
         linear[seq_name] = ioff
-    return names, linear
+    return names, bins_map, linear
+
+
+def tbi_query_chunks(
+    bins_map: Dict[str, Dict[int, List[Tuple[int, int]]]],
+    linear_map: Dict[str, List[int]],
+    chrom: str,
+    beg0: int,
+    end0: int,
+) -> List[Tuple[int, int]]:
+    """Resolve exact coalesced BGZF virtual-offset chunks overlapping 0-based [beg0, end0)."""
+    bdict = bins_map[chrom]
+    ioff = linear_map[chrom]
+    tile = beg0 >> 14
+    min_off = ioff[tile] if tile < len(ioff) else 0
+    chunks: List[Tuple[int, int]] = []
+    for b in reg2bins(beg0, end0):
+        for cbeg, cend in bdict.get(b, ()):
+            if cend > min_off:
+                chunks.append((cbeg, cend))
+    if not chunks:
+        return []
+    chunks.sort()
+    merged = [list(chunks[0])]
+    for cbeg, cend in chunks[1:]:
+        prev_end_coff = merged[-1][1] >> 16
+        cur_beg_coff = cbeg >> 16
+        if cur_beg_coff <= prev_end_coff + 65536:
+            if cend > merged[-1][1]:
+                merged[-1][1] = cend
+        else:
+            merged.append([cbeg, cend])
+    return [(a, b) for a, b in merged]
+
+
+def _fetch_bgzf_virtual_chunk(vcf_source: str, cbeg: int, cend: int) -> bytes:
+    """Fetch and decompress exact BGZF blocks spanning virtual offsets [cbeg, cend]."""
+    coff_beg = cbeg >> 16
+    uoff_beg = cbeg & 0xFFFF
+    coff_end = cend >> 16
+    uoff_end = cend & 0xFFFF
+    end_byte = coff_end + 65536
+
+    if vcf_source.startswith(("http://", "https://")):
+        buf = bytearray()
+        cur = coff_beg
+        http_step = 12 * 1024 * 1024  # stays well below 34 MB proxy cap
+        while cur <= end_byte:
+            hi = min(end_byte, cur + http_step - 1)
+            buf.extend(http_range_get(vcf_source, cur, hi))
+            cur = hi + 1
+        data = bytes(buf)
+    else:
+        with open(vcf_source, "rb") as fh:
+            fh.seek(coff_beg)
+            data = fh.read(end_byte - coff_beg + 1)
+
+    pos = 0
+    n = len(data)
+    out_parts: List[bytes] = []
+    while pos + 18 <= n:
+        if data[pos] != 0x1F or data[pos + 1] != 0x8B or data[pos + 2] != 0x08:
+            break
+        block_coff = coff_beg + pos
+        if block_coff > coff_end:
+            break
+        xlen = struct.unpack_from("<H", data, pos + 10)[0]
+        bsize = None
+        epos = pos + 12
+        eend = pos + 12 + xlen
+        if eend > n:
+            break
+        while epos + 4 <= eend:
+            si1, si2, slen = struct.unpack_from("<BBH", data, epos)
+            if si1 == 66 and si2 == 67 and slen == 2 and epos + 6 <= eend:
+                bsize = struct.unpack_from("<H", data, epos + 4)[0] + 1
+                break
+            epos += 4 + slen
+        if bsize is None or pos + bsize > n:
+            break
+        raw_blk = zlib.decompress(data[pos : pos + bsize], 16 + zlib.MAX_WBITS)
+        s0 = uoff_beg if block_coff == coff_beg else 0
+        s1 = uoff_end if (block_coff == coff_end and uoff_end > 0) else len(raw_blk)
+        out_parts.append(raw_blk[s0:s1])
+        pos += bsize
+        if block_coff == coff_end:
+            break
+    return b"".join(out_parts)
+
+
+_TBI_CACHE: Dict[str, Tuple[List[str], Dict[str, Dict[int, List[Tuple[int, int]]]], Dict[str, List[int]]]] = {}
+
+
+def iter_indexed_window(vcf_url: str, index_path: Path, chrom: str, ws: int, we: int):
+    """
+    Query a Tabix-indexed VCF for all records overlapping 1-based half-open [ws, we).
+    Uses native HTSlib (pysam.TabixFile) for local files and exact HTSlib-compliant
+    Tabix R-tree binning + bounded HTTP 206 BGZF streaming for remote HTTP/HTTPS URLs
+    (preventing libcurl proxy seek hangs while guaranteeing exact HTSlib parity).
+    """
+    beg0 = max(0, ws - 1)
+    end0 = we - 1
+    if not vcf_url.startswith(("http://", "https://")):
+        try:
+            import pysam  # type: ignore
+
+            with pysam.TabixFile(vcf_url, index=str(index_path)) as vcf:
+                yield from vcf.fetch(chrom, beg0, end0)
+                return
+        except Exception:
+            pass
+
+    cache_key = str(index_path.resolve())
+    if cache_key not in _TBI_CACHE:
+        _TBI_CACHE[cache_key] = parse_tbi_full(index_path)
+    names, bmap, lmap = _TBI_CACHE[cache_key]
+    chrom_key = chrom if chrom in bmap else names[0]
+    chrom_prefix_b = (chrom_key + "\t").encode("ascii")
+    chunks = tbi_query_chunks(bmap, lmap, chrom_key, beg0, end0)
+    for cbeg, cend in chunks:
+        raw_txt = _fetch_bgzf_virtual_chunk(vcf_url, cbeg, cend)
+        for raw_line in raw_txt.splitlines():
+            if not raw_line.startswith(chrom_prefix_b):
+                continue
+            parts = raw_line.split(b"\t", 8)
+            if len(parts) < 8:
+                continue
+            try:
+                pos1 = int(parts[1])
+            except ValueError:
+                continue
+            if pos1 > end0:
+                break
+            end1 = pos1 + len(parts[3]) - 1
+            if b"END=" in parts[7]:
+                for kv in parts[7].split(b";"):
+                    if kv.startswith(b"END="):
+                        try:
+                            end1 = max(end1, int(kv[4:]))
+                        except ValueError:
+                            pass
+            if end1 >= ws:
+                yield raw_line.decode("ascii")
 
 
 def decompress_bgzf_buffer(buf: bytes) -> bytes:
@@ -184,11 +386,9 @@ def decompress_bgzf_buffer(buf: bytes) -> bytes:
     pos = 0
     n = len(buf)
     while pos + 18 <= n:
-        # BGZF magic bytes: 0x1f 0x8b 0x08 0x04
         if buf[pos] != 0x1F or buf[pos + 1] != 0x8B or buf[pos + 2] != 0x08:
             break
         xlen = struct.unpack_from("<H", buf, pos + 10)[0]
-        # Scan extra subfields for BC (66, 67)
         bsize = None
         epos = pos + 12
         eend = pos + 12 + xlen
@@ -202,7 +402,6 @@ def decompress_bgzf_buffer(buf: bytes) -> bytes:
             epos += 4 + slen
         if bsize is None or pos + bsize > n:
             break
-        # Raw deflate payload sits between eend and pos+bsize-8
         cdata = buf[eend : pos + bsize - 8]
         isize = struct.unpack_from("<I", buf, pos + bsize - 4)[0]
         if isize > 0:
@@ -398,10 +597,7 @@ def classify_deletion_cosmic_id83(pos_1based: int, ref: str, alt: str, dna: str,
 # 3. Stream Bounded BGZF Windows & Accumulate Exact Population & Compartment Stats
 # ---------------------------------------------------------------------------
 def stream_and_audit_chr22() -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    names, linear = parse_tbi_linear_index(TBI_PATH)
-    chrom_key = "chr22" if "chr22" in linear else names[0]
-    ioff = linear[chrom_key]
-
+    ensure_cached_chr22_resources()
     samples = fetch_vcf_header_samples()
     n_all_samples = len(samples)
     ped = pd.read_csv(PED_PATH, sep=r"\s+", dtype=str)
@@ -482,176 +678,157 @@ def stream_and_audit_chr22() -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     for w_idx, (ws, we) in enumerate(WINDOWS):
         dna_origin = ws - 500
         dna = chr22_seq[dna_origin : we + 500]
-
-        # Subdivide window into 500 kb HTTP Range chunks so every BGZF fetch stays ~3-8 MB (far below 34 MB cap)
         seen_keys = set()
-        for sub_s in range(ws, we, 500_000):
-            sub_e = min(we, sub_s + 500_000)
-            tile_s = max(0, sub_s // 16384)
-            tile_e = min(len(ioff) - 1, (sub_e // 16384) + 1)
-            while tile_s > 0 and ioff[tile_s] == 0:
-                tile_s -= 1
-            off_start = ioff[tile_s] >> 16
-            uoff_start = ioff[tile_s] & 0xFFFF
-            off_end = (ioff[tile_e] >> 16) + 131_072
-            if off_end <= off_start:
-                off_end = off_start + 524_288
+        win_variants_parsed = 0
 
-            raw_gz = http_range_get(VCF_URL, off_start, off_end)
-            raw_txt = decompress_bgzf_buffer(raw_gz)
-            if uoff_start < len(raw_txt):
-                raw_txt = raw_txt[uoff_start:]
+        for line in iter_indexed_window(VCF_URL, TBI_PATH, "chr22", ws, we):
+            raw_line = line.encode("ascii")
+            parts = raw_line.split(b"\t", 9)
+            if len(parts) < 10:
+                continue
+            try:
+                pos = int(parts[1])
+            except ValueError:
+                continue
+            if pos < ws or pos >= we:
+                continue
+            if parts[6] not in (b"PASS", b"."):
+                continue
+            ref = parts[3].decode("ascii")
+            alt = parts[4].decode("ascii")
+            if "," in alt or "<" in alt:
+                continue
+            vkey = (pos, ref, alt)
+            if vkey in seen_keys:
+                continue
+            seen_keys.add(vkey)
+            total_variants_parsed += 1
+            win_variants_parsed += 1
 
-            lines_b = raw_txt.split(b"\n")
-            if raw_txt and not raw_txt.endswith(b"\n"):
-                lines_b = lines_b[:-1]
+            gt_bytes = parts[9]
+            is_fast_4b = (len(gt_bytes) == n_all_samples * 4 - 1)
 
-            for raw_line in lines_b:
-                if not raw_line.startswith(b"chr22\t"):
-                    continue
-                parts = raw_line.split(b"\t", 9)
-                if len(parts) < 10:
-                    continue
-                try:
-                    pos = int(parts[1])
-                except ValueError:
-                    continue
-                if pos < sub_s or pos >= sub_e:
-                    continue
-                if parts[6] not in (b"PASS", b"."):
-                    continue
-                ref = parts[3].decode("ascii")
-                alt = parts[4].decode("ascii")
-                if "," in alt or "<" in alt:
-                    continue
-                vkey = (pos, ref, alt)
-                if vkey in seen_keys:
-                    continue
-                seen_keys.add(vkey)
-                total_variants_parsed += 1
+            v_start0 = pos - 1
+            v_end0 = v_start0 + len(ref)
+            if overlaps_any(cds_s, cds_e, v_start0, v_end0):
+                comp = "Coding_Exonic"
+            elif overlaps_any(rep_s, rep_e, v_start0, v_end0):
+                comp = "NonCoding_Repeat_Retrotransposon"
+            else:
+                comp = "NonCoding_Unique_Intronic_Intergenic"
+            is_nc = (comp != "Coding_Exonic")
 
-                gt_bytes = parts[9]
-                is_fast_4b = (len(gt_bytes) == n_all_samples * 4 - 1)
-
-                v_start0 = pos - 1
-                v_end0 = v_start0 + len(ref)
-                if overlaps_any(cds_s, cds_e, v_start0, v_end0):
-                    comp = "Coding_Exonic"
-                elif overlaps_any(rep_s, rep_e, v_start0, v_end0):
-                    comp = "NonCoding_Repeat_Retrotransposon"
-                else:
-                    comp = "NonCoding_Unique_Intronic_Intergenic"
-                is_nc = (comp != "Coding_Exonic")
-
-                # Case A: Biallelic SNV
-                if len(ref) == 1 and len(alt) == 1:
-                    snv_counter += 1
-                    c1 = gt_bytes.count(49)  # ASCII '1'
-                    if c1 < 2:
-                        continue
-                    # Rare SNV bin (2 <= AC_unrel <= 10; c1 <= 16 bounds AC_unrel <= 10 safely)
-                    if c1 <= 16 and is_fast_4b:
-                        arr = np.frombuffer(gt_bytes, dtype=np.uint8)
-                        alt_cnt = (arr[hap1_pos] == 49).astype(np.int32) + (arr[hap2_pos] == 49).astype(np.int32)
-                        ac_u = int(alt_cnt.sum())
-                        if 2 <= ac_u <= 10:
-                            comp_stats[comp]["n_snv_rare"] += 1
-                            if is_nc:
-                                pop_snv_rare_nc += np.bincount(unrel_pop_vec, weights=alt_cnt, minlength=n_pops)
-                    # Every 20th non-coding biallelic SNV -> exact per-population heterozygosity pi_neutral
-                    if is_nc and (snv_counter % 20 == 0) and is_fast_4b:
-                        arr = np.frombuffer(gt_bytes, dtype=np.uint8)
-                        alt_cnt = (arr[hap1_pos] == 49).astype(np.int32) + (arr[hap2_pos] == 49).astype(np.int32)
-                        pop_ac = np.bincount(unrel_pop_vec, weights=alt_cnt, minlength=n_pops)
-                        p_freq = pop_ac / (2.0 * pop_n_unrel)
-                        pop_snv_het_sum += 2.0 * p_freq * (1.0 - p_freq)
-                        pop_snv_het_sites += 1
+            # Case A: Biallelic SNV
+            if len(ref) == 1 and len(alt) == 1:
+                snv_counter += 1
+                c1 = gt_bytes.count(49)  # ASCII '1'
+                if c1 < 2:
                     continue
-
-                # Case B: >=5 bp Deletion (len(ref) - len(alt) >= 5)
-                dlen = len(ref) - len(alt)
-                if dlen < 5:
-                    continue
-
-                if is_fast_4b:
+                # Rare SNV bin (2 <= AC_unrel <= 10; c1 <= 16 bounds AC_unrel <= 10 safely)
+                if c1 <= 16 and is_fast_4b:
                     arr = np.frombuffer(gt_bytes, dtype=np.uint8)
                     alt_cnt = (arr[hap1_pos] == 49).astype(np.int32) + (arr[hap2_pos] == 49).astype(np.int32)
-                else:
-                    gts = gt_bytes.decode("ascii").split("\t")
-                    alt_cnt = np.zeros(n_unrel, dtype=np.int32)
-                    for k_u, orig_idx in enumerate(unrel_indices):
-                        g = gts[orig_idx]
-                        alt_cnt[k_u] = (1 if g[0] == "1" else 0) + (1 if len(g) >= 3 and g[2] == "1" else 0)
-
-                ac_u = int(alt_cnt.sum())
-                # Enforce AC_unrel >= 2 across ALL populations so trio-containing cohorts have zero ascertainment edge
-                if ac_u < 2:
-                    continue
-                af_u = ac_u / (2.0 * n_unrel)
-                total_del5_parsed += 1
-
-                ch_cls, mh_len, rep_u = classify_deletion_cosmic_id83(pos, ref, alt, dna, dna_origin)
-                if ch_cls not in ("ID8_Blunt_M0_or_M1", "MMEJ_MH2plus", "Tandem_Repeat_R1p"):
-                    continue
-                is_inframe = (dlen % 3 == 0)
-
-                cs = comp_stats[comp]
-                cs["n_del_ge5_all"] += 1
-                if ch_cls == "ID8_Blunt_M0_or_M1":
-                    cs["n_id8_all"] += 1
-                    if is_inframe:
-                        cs["n_inframe_id8_all"] += 1
-                elif ch_cls == "MMEJ_MH2plus":
-                    cs["n_mmej_all"] += 1
-                else:
-                    cs["n_rep_all"] += 1
-
-                if 2 <= ac_u <= 10:
-                    cs["n_del_ge5_rare"] += 1
-                    if ch_cls == "ID8_Blunt_M0_or_M1":
-                        cs["n_id8_rare"] += 1
-                        if is_inframe:
-                            cs["n_inframe_id8_rare"] += 1
-                    elif ch_cls == "MMEJ_MH2plus":
-                        cs["n_mmej_rare"] += 1
-                    else:
-                        cs["n_rep_rare"] += 1
-
-                if af_u >= 0.05:
-                    cs["n_del_ge5_comm"] += 1
-                    if ch_cls == "ID8_Blunt_M0_or_M1":
-                        cs["n_id8_comm"] += 1
-                        if is_inframe:
-                            cs["n_inframe_id8_comm"] += 1
-                    elif ch_cls == "MMEJ_MH2plus":
-                        cs["n_mmej_comm"] += 1
-                    else:
-                        cs["n_rep_comm"] += 1
-
-                if is_nc:
-                    pop_ac = np.bincount(unrel_pop_vec, weights=alt_cnt, minlength=n_pops)
+                    ac_u = int(alt_cnt.sum())
                     if 2 <= ac_u <= 10:
-                        pop_del5_rare_nc += pop_ac
-                        if ch_cls == "ID8_Blunt_M0_or_M1":
-                            pop_id8_rare_nc += pop_ac
-                            if comp == "NonCoding_Repeat_Retrotransposon":
-                                pop_id8_rare_repeat += pop_ac
-                            else:
-                                pop_id8_rare_unique += pop_ac
-                        elif ch_cls == "MMEJ_MH2plus":
-                            pop_mmej_rare_nc += pop_ac
-                        else:
-                            pop_rep_rare_nc += pop_ac
-                    if af_u < 0.01:
-                        pop_del5_lf_nc += pop_ac
-                        if ch_cls == "ID8_Blunt_M0_or_M1":
-                            pop_id8_lf_nc += pop_ac
-                    if af_u >= 0.05:
-                        pop_del5_comm_nc += pop_ac
-                        if ch_cls == "ID8_Blunt_M0_or_M1":
-                            pop_id8_comm_nc += pop_ac
+                        comp_stats[comp]["n_snv_rare"] += 1
+                        if is_nc:
+                            pop_snv_rare_nc += np.bincount(unrel_pop_vec, weights=alt_cnt, minlength=n_pops)
+                # Every 20th non-coding biallelic SNV -> exact per-population heterozygosity pi_neutral
+                if is_nc and (snv_counter % 20 == 0) and is_fast_4b:
+                    arr = np.frombuffer(gt_bytes, dtype=np.uint8)
+                    alt_cnt = (arr[hap1_pos] == 49).astype(np.int32) + (arr[hap2_pos] == 49).astype(np.int32)
+                    pop_ac = np.bincount(unrel_pop_vec, weights=alt_cnt, minlength=n_pops)
+                    p_freq = pop_ac / (2.0 * pop_n_unrel)
+                    pop_snv_het_sum += 2.0 * p_freq * (1.0 - p_freq)
+                    pop_snv_het_sites += 1
+                continue
 
-        print(f"  Window {w_idx+1}/5 (chr22:{ws:,}-{we:,}) complete | Cumulative variants={total_variants_parsed:,}, AC_unrel>=2 >=5bp dels={total_del5_parsed:,}")
+            # Case B: >=5 bp Deletion (len(ref) - len(alt) >= 5)
+            dlen = len(ref) - len(alt)
+            if dlen < 5:
+                continue
+
+            if is_fast_4b:
+                arr = np.frombuffer(gt_bytes, dtype=np.uint8)
+                alt_cnt = (arr[hap1_pos] == 49).astype(np.int32) + (arr[hap2_pos] == 49).astype(np.int32)
+            else:
+                gts = gt_bytes.decode("ascii").split("\t")
+                alt_cnt = np.zeros(n_unrel, dtype=np.int32)
+                for k_u, orig_idx in enumerate(unrel_indices):
+                    g = gts[orig_idx]
+                    alt_cnt[k_u] = (1 if g[0] == "1" else 0) + (1 if len(g) >= 3 and g[2] == "1" else 0)
+
+            ac_u = int(alt_cnt.sum())
+            # Enforce AC_unrel >= 2 across ALL populations so trio-containing cohorts have zero ascertainment edge
+            if ac_u < 2:
+                continue
+            af_u = ac_u / (2.0 * n_unrel)
+            total_del5_parsed += 1
+
+            ch_cls, mh_len, rep_u = classify_deletion_cosmic_id83(pos, ref, alt, dna, dna_origin)
+            if ch_cls not in ("ID8_Blunt_M0_or_M1", "MMEJ_MH2plus", "Tandem_Repeat_R1p"):
+                continue
+            is_inframe = (dlen % 3 == 0)
+
+            cs = comp_stats[comp]
+            cs["n_del_ge5_all"] += 1
+            if ch_cls == "ID8_Blunt_M0_or_M1":
+                cs["n_id8_all"] += 1
+                if is_inframe:
+                    cs["n_inframe_id8_all"] += 1
+            elif ch_cls == "MMEJ_MH2plus":
+                cs["n_mmej_all"] += 1
+            else:
+                cs["n_rep_all"] += 1
+
+            if 2 <= ac_u <= 10:
+                cs["n_del_ge5_rare"] += 1
+                if ch_cls == "ID8_Blunt_M0_or_M1":
+                    cs["n_id8_rare"] += 1
+                    if is_inframe:
+                        cs["n_inframe_id8_rare"] += 1
+                elif ch_cls == "MMEJ_MH2plus":
+                    cs["n_mmej_rare"] += 1
+                else:
+                    cs["n_rep_rare"] += 1
+
+            if af_u >= 0.05:
+                cs["n_del_ge5_comm"] += 1
+                if ch_cls == "ID8_Blunt_M0_or_M1":
+                    cs["n_id8_comm"] += 1
+                    if is_inframe:
+                        cs["n_inframe_id8_comm"] += 1
+                elif ch_cls == "MMEJ_MH2plus":
+                    cs["n_mmej_comm"] += 1
+                else:
+                    cs["n_rep_comm"] += 1
+
+            if is_nc:
+                pop_ac = np.bincount(unrel_pop_vec, weights=alt_cnt, minlength=n_pops)
+                if 2 <= ac_u <= 10:
+                    pop_del5_rare_nc += pop_ac
+                    if ch_cls == "ID8_Blunt_M0_or_M1":
+                        pop_id8_rare_nc += pop_ac
+                        if comp == "NonCoding_Repeat_Retrotransposon":
+                            pop_id8_rare_repeat += pop_ac
+                        else:
+                            pop_id8_rare_unique += pop_ac
+                    elif ch_cls == "MMEJ_MH2plus":
+                        pop_mmej_rare_nc += pop_ac
+                    else:
+                        pop_rep_rare_nc += pop_ac
+                if af_u < 0.01:
+                    pop_del5_lf_nc += pop_ac
+                    if ch_cls == "ID8_Blunt_M0_or_M1":
+                        pop_id8_lf_nc += pop_ac
+                if af_u >= 0.05:
+                    pop_del5_comm_nc += pop_ac
+                    if ch_cls == "ID8_Blunt_M0_or_M1":
+                        pop_id8_comm_nc += pop_ac
+
+        if win_variants_parsed == 0:
+            raise RuntimeError(f"Tabix integrity failure: 0 PASS variants retrieved in chr22:{ws:,}-{we:,}")
+        print(f"  Window {w_idx+1}/5 (chr22:{ws:,}-{we:,}) complete | win_vars={win_variants_parsed:,}, Cumulative variants={total_variants_parsed:,}, AC_unrel>=2 >=5bp dels={total_del5_parsed:,}")
 
     # -----------------------------------------------------------------------
     # Build Table 8.1: Per-Population Rigidity, Altitude, N_e, & Non-Coding ID8 Audit

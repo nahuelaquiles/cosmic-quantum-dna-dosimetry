@@ -80,14 +80,18 @@ def make_fig5() -> None:
     # Panel A: 3D Polymer Track Interception
     ax = axes[0]
     order = ["Open_Random_Walk_Null", "Fractal_Globule_HiC", "Equilibrium_Globule_Null"]
-    labels = ["Open Random\nWalk Null", "Fractal Globule\n(Hi-C P(s)~s⁻¹·¹⁹)", "Equilibrium\nGlobule Null"]
     sub = df_fg.set_index("architecture").loc[order]
+    labels = [
+        f"Open Random\nWalk Null\n(hit {sub.loc['Open_Random_Walk_Null','track_hit_fraction_mean']*100:.0f}%)",
+        f"Fractal Globule\n(P(s)~s⁻¹·¹⁹)\n(hit {sub.loc['Fractal_Globule_HiC','track_hit_fraction_mean']*100:.0f}%)",
+        f"Equilibrium\nGlobule Null\n(hit {sub.loc['Equilibrium_Globule_Null','track_hit_fraction_mean']*100:.0f}%)",
+    ]
     x = np.arange(len(order))
     w = 0.36
     b1 = ax.bar(
         x - w / 2, sub["mean_loci_per_hitting_track"], w,
         yerr=sub["sd_loci_per_hitting_track"], capsize=3,
-        color=C_BLUE, edgecolor="black", linewidth=0.5, label="Loci hit / track",
+        color=C_BLUE, edgecolor="black", linewidth=0.5, label="Loci / hitting track",
     )
     b2 = ax.bar(
         x + w / 2, sub["mean_distal_100kb_pairs_per_hit"], w,
@@ -98,20 +102,28 @@ def make_fig5() -> None:
         h = bar.get_height() + err
         ax.text(bar.get_x() + bar.get_width() / 2, h + 1.2, f"{bar.get_height():.1f}", ha="center", va="bottom", fontsize=7.2)
     ax.set_xticks(x)
-    ax.set_xticklabels(labels)
+    ax.set_xticklabels(labels, fontsize=7.4)
     ax.set_ylabel("Mean count per hitting track (± SD, n=10)")
-    ax.set_ylim(0, max(sub["mean_distal_100kb_pairs_per_hit"] + sub["sd_distal_100kb_pairs_per_hit"]) * 1.22)
+    ax.set_ylim(0, max(sub["mean_distal_100kb_pairs_per_hit"] + sub["sd_distal_100kb_pairs_per_hit"]) * 1.24)
     ax.set_title("A  3D Fractal-Globule Track Interception", loc="left", pad=8)
     fg_dist = float(sub.loc["Fractal_Globule_HiC", "mean_distal_100kb_pairs_per_hit"])
     rw_dist = float(sub.loc["Open_Random_Walk_Null", "mean_distal_100kb_pairs_per_hit"])
     eq_dist = float(sub.loc["Equilibrium_Globule_Null", "mean_distal_100kb_pairs_per_hit"])
     mwu_p = float(sub.loc["Open_Random_Walk_Null", "mwu_p_vs_fractal_distal_pairs"])
-    ax.annotate(f"{fg_dist / rw_dist:.2f}× vs Open RW\n{fg_dist / eq_dist:.2f}× vs Equil. Globule\n(MWU p = {mwu_p:.2e})",
-                xy=(1 + w / 2, fg_dist + 4),
-                xytext=(0.02, 54), fontsize=7.2,
-                bbox=dict(boxstyle="round,pad=0.3", fc="#F7F9FC", ec=C_BLUE, lw=0.7),
-                arrowprops=dict(arrowstyle="->", color=C_BLUE, lw=0.8))
-    ax.legend(loc="upper left", frameon=False)
+    fg_all = float(sub.loc["Fractal_Globule_HiC", "mean_distal_100kb_pairs_per_all_tracks"])
+    rw_all = float(sub.loc["Open_Random_Walk_Null", "mean_distal_100kb_pairs_per_all_tracks"])
+    mwu_all_p = float(sub.loc["Open_Random_Walk_Null", "mwu_p_vs_fractal_distal_pairs_all_tracks"])
+    ax.annotate(
+        f"Per hit: {fg_dist / rw_dist:.2f}× vs RW (p={mwu_p:.1e})\n"
+        f"  {fg_dist / eq_dist:.2f}× vs Equil. Globule\n"
+        f"Per incident track: {fg_all / rw_all:.2f}× vs RW\n"
+        f"  (p={mwu_all_p:.3f}, NS; hits trade off)",
+        xy=(1 + w / 2, fg_dist + 4),
+        xytext=(-0.38, 43.0), fontsize=6.6,
+        bbox=dict(boxstyle="round,pad=0.3", fc="#F7F9FC", ec=C_BLUE, lw=0.7),
+        arrowprops=dict(arrowstyle="->", color=C_BLUE, lw=0.8),
+    )
+    ax.legend(loc="upper left", frameon=False, fontsize=7.0)
 
     # Panel B: Clustered DSBs/cell/yr vs Endogenous 40K Floor (log scale)
     ax = axes[1]
@@ -140,7 +152,7 @@ def make_fig5() -> None:
         ax.text(v * 1.25, yi, tag, va="center", ha="left", fontsize=7.2, fontweight="bold" if r >= 1 else "normal")
     ax.set_yticks(y)
     ax.set_yticklabels(ylabs)
-    ax.set_xlabel("Clustered DSBs / cell / yr (log scale)")
+    ax.set_xlabel("Modeled clustered DSBs / cell / yr (log)")
     ax.set_title("B  Microdosimetry vs. Endogenous ⁴⁰K Floor", loc="left", pad=8)
     ax.legend(loc="lower right", frameon=False)
 
@@ -150,19 +162,21 @@ def make_fig5() -> None:
     eed_z = df_rp["eed_to_zeeman_ratio"].values
     oh_surv = df_rp["oh_survival_prob"].values
 
-    ax.axvspan(0.3, 1.0, color="#FADBD8", alpha=0.55, label="Dipolar-locked (<1 nm)")
-    ax.axvspan(1.0, 4.39, color="#D5F5E3", alpha=0.65, label="Tethered window (1–4.39 nm)")
-    ax.axvspan(4.39, 1200, color="#EAECEE", alpha=0.55, label="ROS-quenched (>4.39 nm)")
+    ax.axvspan(0.3, 0.80, color="#FADBD8", alpha=0.55, label="Dipolar-locked (<0.8 nm)")
+    ax.axvspan(0.80, 4.204, color="#FEF9E7", alpha=0.70, label="Dipolar > Zeeman (0.8–4.20 nm)")
+    ax.axvspan(4.204, 4.39, color="#D5F5E3", alpha=0.90, label="Uncomp. window (4.20–4.39 nm)")
+    ax.axvspan(4.39, 1200, color="#EAECEE", alpha=0.55, label="•OH-quenched (>4.39 nm)")
 
-    l1, = ax.plot(r_nm, eed_z, color=C_ORANGE, marker="o", ms=3.5, lw=1.6, label="EED / Zeeman (50 μT)")
+    l1, = ax.plot(r_nm, eed_z, color=C_ORANGE, marker="o", ms=3.5, lw=1.6, label="|2D|/ν_Z (50 μT)")
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlim(0.3, 1200)
     ax.set_ylim(1e-8, 1e4)
     ax.axhline(1.0, color=C_ORANGE, ls=":", lw=0.9)
+    ax.axvline(4.204, color=C_ORANGE, ls="-.", lw=0.9)
     ax.axvline(4.39, color=C_TEAL, ls="--", lw=1.1)
-    ax.set_xlabel("Radical-pair / ROS separation r (nm)")
-    ax.set_ylabel("Dipolar / Zeeman ratio (50 μT)", color=C_ORANGE)
+    ax.set_xlabel("Spin-pair r_AB or •OH distance r_DNA (nm)")
+    ax.set_ylabel("Axial dipolar / Zeeman ratio (50 μT)", color=C_ORANGE)
     ax.tick_params(axis="y", labelcolor=C_ORANGE)
 
     ax2 = ax.twinx()
@@ -171,12 +185,12 @@ def make_fig5() -> None:
     ax2.set_ylabel("•OH survival probability", color=C_BLUE)
     ax2.set_ylim(-0.04, 1.05)
     ax2.tick_params(axis="y", labelcolor=C_BLUE)
-    ax.text(4.9, 320, "r_crit = 4.39 nm\n(1% •OH survival)", fontsize=7.0, color=C_TEAL, fontweight="bold")
-    ax.set_title("C  Chromatin-Tethered Radical-Pair Window", loc="left", pad=8)
+    ax.text(5.2, 220, "|2D|=ν_Z: 4.20 nm\nr_crit(•OH): 4.39 nm", fontsize=6.8, color=C_TEAL, fontweight="bold")
+    ax.set_title("C  Radical-Pair Exclusion Boundaries", loc="left", pad=8)
 
     handles1, labels1 = ax.get_legend_handles_labels()
     handles2, labels2 = ax2.get_legend_handles_labels()
-    ax.legend(handles1 + handles2, labels1 + labels2, loc="lower left", fontsize=6.6, frameon=True, facecolor="white", framealpha=0.88)
+    ax.legend(handles1 + handles2, labels1 + labels2, loc="lower left", fontsize=6.1, frameon=True, facecolor="white", framealpha=0.90)
 
     fig.suptitle("Figure 5: 3D Fractal-Globule Track Interception, Microdosimetry vs. Endogenous Floors, and Radical-Pair Exclusion",
                  fontsize=10.5, fontweight="bold", y=0.97)
@@ -323,7 +337,8 @@ def make_fig7() -> None:
     ax.set_ylabel("ID8-like (blunt/M1 ≥5 bp) deletions / Mb")
     ax.set_ylim(0, sub["all_id8_per_Mb"].max() * 1.33)
     ax.set_title("A  Non-Coding Neutral Dosimeter (chr22)", loc="left", pad=10)
-    ax.text(0.05, 134, "Non-coding vs. Coding:\n25.1× enrichment\n(p = 6.86×10⁻¹⁰)\nNeutral mod3 ≈ 33.3%",
+    c_reg = df_reg[df_reg["test_id"] == "Compartment_NonCoding_vs_Coding_ID8_Depletion"].iloc[0]
+    ax.text(0.05, 134, f"Non-coding vs. Coding:\n{c_reg['spearman_rho']:.1f}× enrichment\n(p = {c_reg['controlled_p']:.2e})\nNeutral mod3 ≈ 33.3%",
             fontsize=7.0, bbox=dict(boxstyle="round,pad=0.35", fc="#EBF5FB", ec=C_BLUE, lw=0.8))
 
     # Panel B: Cutoff Rigidity Rc vs Rare Non-Coding ID8/1000-SNV across 26 Populations

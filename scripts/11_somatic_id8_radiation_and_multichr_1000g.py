@@ -1034,17 +1034,15 @@ def stream_chrom_1000g(
 ) -> dict:
     """
     Stream 5 x 2.0 Mb windows on `chrom` from open EBI 1000G high-coverage GRCh38 phased VCF
-    using Tabix linear index + HTTP Range requests. Returns compartment counts & per-pop vectors.
+    using exact HTSlib / Tabix R-tree binning index queries. Returns compartment counts & per-pop vectors.
     """
     vcf_url = f"{EBI_1KG_BASE}1kGP_high_coverage_Illumina.{chrom}.filtered.SNV_INDEL_SV_phased_panel.vcf.gz"
     tbi_path = M11_CACHE / f"{chrom}.vcf.gz.tbi"
     if not tbi_path.exists() or tbi_path.stat().st_size < 1000:
         tbi_path.write_bytes(http_get_bytes(vcf_url + ".tbi", retries=5, timeout=45))
 
-    names, linear = m8.parse_tbi_linear_index(tbi_path)
-    chrom_key = chrom if chrom in linear else names[0]
-    chrom_prefix_b = (chrom_key + "\t").encode("ascii")
-    ioff = linear[chrom_key]
+    names, _linear = m8.parse_tbi_linear_index(tbi_path)
+    chrom_key = chrom if chrom in names else names[0]
 
     (cds_s, cds_e), (rep_s, rep_e), bp_map = load_chrom_annotations_hg38(chrom, windows)
 
@@ -1095,37 +1093,13 @@ def stream_chrom_1000g(
         return pop_ac, tot
 
     for ws, we in windows:
-        win_cache = M11_CACHE / f"bgzf_{chrom}_{ws}_{we}.bin"
-        if not win_cache.exists():
-            i_start = max(0, (ws >> 14) - 1)
-            i_end = min(len(ioff) - 1, (we >> 14) + 2)
-            while i_start > 0 and ioff[i_start] == 0:
-                i_start -= 1
-            b_start = ioff[i_start] >> 16
-            b_end = 0
-            for k in range(i_end, len(ioff)):
-                if ioff[k] > 0:
-                    b_end = (ioff[k] >> 16) + 131_072
-                    break
-            if b_end <= b_start:
-                b_end = b_start + 8_000_000
-            raw = m8.http_range_get(vcf_url, b_start, b_end)
-            win_cache.write_bytes(raw)
-        else:
-            raw = win_cache.read_bytes()
-
-        raw_txt = m8.decompress_bgzf_buffer(raw)
         dna = win_dna[(ws, we)]
         dna_origin = max(0, ws - 1000)
         seen_keys = set()
+        win_records_in_bounds = 0
 
-        lines_b = raw_txt.split(b"\n")
-        if raw_txt and not raw_txt.endswith(b"\n"):
-            lines_b = lines_b[:-1]
-
-        for raw_line in lines_b:
-            if not raw_line.startswith(chrom_prefix_b):
-                continue
+        for line in m8.iter_indexed_window(vcf_url, tbi_path, chrom_key, ws, we):
+            raw_line = line.encode("ascii")
             parts = raw_line.split(b"\t", 9)
             if len(parts) < 10:
                 continue
@@ -1135,6 +1109,7 @@ def stream_chrom_1000g(
                 continue
             if pos < ws or pos >= we:
                 continue
+            win_records_in_bounds += 1
             if parts[6] not in (b"PASS", b"."):
                 continue
             ref_b = parts[3]
@@ -1221,6 +1196,8 @@ def stream_chrom_1000g(
                 elif ch_cls == "Tandem_Repeat_R1p":
                     if 2 <= tot_ac <= 10:
                         pop_rare_rep_nc += pop_ac
+
+        assert win_records_in_bounds > 0, f"Empty 1000G window {chrom}:{ws}-{we} (reader failure)"
 
     return {
         "chrom": chrom,

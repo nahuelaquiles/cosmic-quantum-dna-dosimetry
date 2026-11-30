@@ -257,46 +257,54 @@ def main() -> None:
 
     # ------------------------------------------------------------------
     # 7. UCSC hg38 HARs (hars312, har2649), HAQERs (haqers), and
-    #    phastConsElements100way conserved controls via mounted UCSC wrapper
+    #    phastConsElements100way conserved controls (wrapper or direct REST fallback)
     # ------------------------------------------------------------------
-    ucsc_script = os.environ.get("UCSC_TFBS_SCRIPT", "")
+    def _fetch_ucsc_tracks_rest(coords: list[str], tracks: list[str], out_path: Path) -> None:
+        import time
+        payload = {}
+        for c in coords:
+            chrom, span = c.split(":")
+            s_str, e_str = span.split("-")
+            start0 = max(0, int(s_str) - 1)
+            end0 = int(e_str)
+            tr_map = {}
+            for tr in tracks:
+                url = f"https://api.genome.ucsc.edu/getData/track?genome=hg38;track={tr};chrom={chrom};start={start0};end={end0}"
+                req = urllib.request.Request(url, headers=HEADERS)
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    obj = json.loads(r.read().decode("utf-8"))
+                tr_map[tr] = obj.get(tr, [])
+                time.sleep(0.2)
+            payload[c] = {"tracks": tr_map}
+        out_path.write_text(json.dumps(payload), encoding="utf-8")
+
+    ucsc_script = os.environ.get("UCSC_TFBS_SCRIPT", "").strip()
+    use_wrapper = bool(ucsc_script) and Path(ucsc_script).exists()
     ucsc_out_har = RAW_DIR / "ucsc_hars_haqers_chr1_2_3_7.json"
     if not ucsc_out_har.exists() or ucsc_out_har.stat().st_size == 0:
-        # 4 large chromosomes (~849 Mb, ~28% of genome) x 3 tracks = 12 polite requests (~3.5 min)
-        cmd = [
-            "uv", "run", ucsc_script,
-            "--coordinates",
-            "chr1:1-248956422",
-            "chr2:1-242193529",
-            "chr3:1-198295559",
-            "chr7:1-159345973",
-            "--tracks", "hars312", "har2649", "haqers",
-            "--output", str(ucsc_out_har),
-        ]
-        print("[UCSC] Fetching hars312, har2649, haqers across chr1, chr2, chr3, chr7...")
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
-        print(f"  UCSC HARs rc={res.returncode}")
-        if res.stderr:
-            print("  UCSC HARs stderr:", res.stderr[:300])
+        har_coords = ["chr1:1-248956422", "chr2:1-242193529", "chr3:1-198295559", "chr7:1-159345973"]
+        har_tracks = ["hars312", "har2649", "haqers"]
+        if use_wrapper:
+            cmd = ["uv", "run", ucsc_script, "--coordinates", *har_coords, "--tracks", *har_tracks, "--output", str(ucsc_out_har)]
+            print("[UCSC] Fetching hars312, har2649, haqers via wrapper...")
+            res = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+            print(f"  UCSC HARs rc={res.returncode}")
+        else:
+            print("[UCSC] Fetching hars312, har2649, haqers directly from UCSC REST API...")
+            _fetch_ucsc_tracks_rest(har_coords, har_tracks, ucsc_out_har)
 
     ucsc_out_ctrl = RAW_DIR / "ucsc_phastcons_ctrl_windows.json"
     if not ucsc_out_ctrl.exists() or ucsc_out_ctrl.stat().st_size == 0:
-        # Matched genomic control windows for conserved elements (phastConsElements100way, 2 Mb per chr = 8 Mb total)
-        cmd2 = [
-            "uv", "run", ucsc_script,
-            "--coordinates",
-            "chr1:50000000-52000000",
-            "chr2:50000000-52000000",
-            "chr3:50000000-52000000",
-            "chr7:50000000-52000000",
-            "--tracks", "phastConsElements100way",
-            "--output", str(ucsc_out_ctrl),
-        ]
-        print("[UCSC] Fetching phastConsElements100way across 8 Mb matched control windows...")
-        res2 = subprocess.run(cmd2, capture_output=True, text=True, timeout=300)
-        print(f"  UCSC phastCons rc={res2.returncode}")
-        if res2.stderr:
-            print("  UCSC phastCons stderr:", res2.stderr[:300])
+        ctrl_coords = ["chr1:50000000-52000000", "chr2:50000000-52000000", "chr3:50000000-52000000", "chr7:50000000-52000000"]
+        ctrl_tracks = ["phastConsElements100way"]
+        if use_wrapper:
+            cmd2 = ["uv", "run", ucsc_script, "--coordinates", *ctrl_coords, "--tracks", *ctrl_tracks, "--output", str(ucsc_out_ctrl)]
+            print("[UCSC] Fetching phastConsElements100way via wrapper...")
+            res2 = subprocess.run(cmd2, capture_output=True, text=True, timeout=300)
+            print(f"  UCSC phastCons rc={res2.returncode}")
+        else:
+            print("[UCSC] Fetching phastConsElements100way directly from UCSC REST API...")
+            _fetch_ucsc_tracks_rest(ctrl_coords, ctrl_tracks, ucsc_out_ctrl)
 
     n_zoo, n_har2649, n_haqer, n_phast = 0, 0, 0, 0
     if ucsc_out_har.exists() and ucsc_out_har.stat().st_size > 0:

@@ -96,22 +96,31 @@ def main() -> None:
     ax.bar(xs, means, width=0.52, color=colors, alpha=0.22, edgecolor=colors, linewidth=1.1, zorder=2)
     ax.errorbar(xs, means, yerr=sds, fmt="none", ecolor="#222222", elinewidth=1.0, capsize=3, zorder=3)
 
-    # Significance brackets from CSV
+    # Donor-level means and exact two-sided Mann-Whitney U p-values from CSV (primary inference unit = donor)
+    d_rt_c = df_clones[df_clones["exposure_arm"] == "Radiotherapy_Colon_DirectField"].groupby("donor")["id8_noncoding"].mean().values
+    d_un_c = df_clones[df_clones["exposure_arm"] == "Unexposed_Healthy_Colon"].groupby("donor")["id8_noncoding"].mean().values
+    d_ch_c = df_clones[df_clones["exposure_arm"] == "ChemoOnly_5FU_Plat_Colon"].groupby("donor")["id8_noncoding"].mean().values
+    f_don_un = float(d_rt_c.mean() / d_un_c.mean())
+    f_don_ch = float(d_rt_c.mean() / d_ch_c.mean())
+
+    # Significance brackets from CSV (exact donor Mann-Whitney U + clone ratio)
     r_rt_un = df_sum[df_sum["test_id"] == "RT_Colon_vs_Unexposed_Colon_ID8_NC"].iloc[0]
     r_rt_ch = df_sum[df_sum["test_id"] == "RT_Colon_vs_ChemoOnly_Colon_ID8_NC"].iloc[0]
+    p_don_un = float(r_rt_un["p_value_donor"])
+    p_don_ch = float(r_rt_ch["p_value_donor"])
     y_max_a = float(df_clones["id8_noncoding"].max())
-    b1 = y_max_a + 6.0
-    b2 = y_max_a + 16.0
+    b1 = y_max_a + 6.5
+    b2 = y_max_a + 18.5
     ax.plot([0, 0, 1, 1], [b1 - 2.0, b1, b1, b1 - 2.0], color="#222222", lw=0.95)
-    ax.text(0.5, b1 + 0.9, f"{r_rt_un['fold_ratio_clone']:.2f}x (p = {r_rt_un['p_value_clone']:.2e})", ha="center", va="bottom", fontsize=7.3, fontweight="bold", color="#C0392B")
+    ax.text(-0.22, b1 + 0.9, f"Donor: {f_don_un:.2f}x (p={p_don_un:.3f}) | Clone: {r_rt_un['fold_ratio_clone']:.2f}x", ha="left", va="bottom", fontsize=6.5, fontweight="bold", color="#C0392B")
     ax.plot([0, 0, 2, 2], [b2 - 2.0, b2, b2, b2 - 2.0], color="#222222", lw=0.95)
-    ax.text(1.0, b2 + 0.9, f"{r_rt_ch['fold_ratio_clone']:.2f}x vs. Chemo (p = {r_rt_ch['p_value_clone']:.2e})", ha="center", va="bottom", fontsize=7.3, fontweight="bold", color="#C0392B")
+    ax.text(-0.22, b2 + 0.9, f"vs Chemo: {f_don_ch:.2f}x (p={p_don_ch:.3f}) | Clone: {r_rt_ch['fold_ratio_clone']:.2f}x", ha="left", va="bottom", fontsize=6.5, fontweight="bold", color="#C0392B")
 
     ax.set_xticks(xs)
     ax.set_xticklabels([x[1] for x in arm_order], fontsize=7.1)
-    ax.set_ylabel("Non-coding COSMIC ID8 deletions / clone")
-    ax.set_ylim(0, b2 + 11.0)
-    ax.set_title("A. Radiotherapy surges non-coding somatic ID8\n(Kuijk et al. 2022; n = 75 deduplicated stem-cell clones)")
+    ax.set_ylabel("Non-coding ID8-associated deletions / clone")
+    ax.set_ylim(0, b2 + 12.0)
+    ax.set_title("A. Radiotherapy vs. controls for ID8-associated deletions\n(Kuijk et al. 2022; n = 75 clones, 27 donors; 2/3 RT donors high)")
     ax.grid(axis="y", linestyle=":", alpha=0.4)
     leg_a = [
         Line2D([0], [0], marker="o", color="w", markerfacecolor="#555555", markersize=5.5, label="Single clone"),
@@ -126,7 +135,6 @@ def main() -> None:
     un_all = df_clones[df_clones["exposure_arm"].str.startswith("Unexposed_Healthy_")].copy()
     rt_col = df_clones[df_clones["exposure_arm"] == "Radiotherapy_Colon_DirectField"].copy()
 
-    # Donor-aggregated points for unexposed
     d_un = un_all.groupby(["donor", "tissue"], as_index=False).agg(
         age_yr=("age_yr", "first"),
         id8_nc=("id8_noncoding", "mean"),
@@ -140,23 +148,23 @@ def main() -> None:
     ax2 = ax.twinx()
     ax2.spines["top"].set_visible(False)
 
-    # Plot SNV donor means on right axis in thousands (x10^3) to prevent margin clipping
     snv_k = d_un["n_snv"] / 1000.0
     ax2.scatter(d_un["age_yr"], snv_k, s=36, marker="s", color="#1F4E79", alpha=0.72, label="Unexposed SNVs (right axis)", zorder=3)
     lr_snv = stats.linregress(d_un["age_yr"].values, snv_k.values)
     age_grid = np.linspace(5, 72, 100)
     ax2.plot(age_grid, lr_snv.intercept + lr_snv.slope * age_grid, "--", color="#1F4E79", lw=1.4, zorder=2)
 
-    # Plot Non-Coding ID8 donor means on left axis (teal/blue + RT red triangles)
     for tissue, mk, col in [("Colon", "o", "#2E86AB"), ("Liver", "^", "#16A085")]:
         sub_t = d_un[d_un["tissue"] == tissue]
-        ax.scatter(sub_t["age_yr"], sub_t["id8_nc"], s=46, marker=mk, color=col, edgecolors="white", linewidths=0.5, label=f"Unexposed {tissue} ID8", zorder=5)
+        ax.scatter(sub_t["age_yr"], sub_t["id8_nc"], s=46, marker=mk, color=col, edgecolors="white", linewidths=0.5, label=f"Unexposed {tissue} ID8-assoc.", zorder=5)
     lr_id8 = stats.linregress(d_un["age_yr"].values, d_un["id8_nc"].values)
+    t_crit = float(stats.t.ppf(0.975, df=len(d_un) - 2))
+    ci_lo = lr_id8.slope - t_crit * lr_id8.stderr
+    ci_hi = lr_id8.slope + t_crit * lr_id8.stderr
     ax.plot(age_grid, lr_id8.intercept + lr_id8.slope * age_grid, "-", color="#2E86AB", lw=1.6, zorder=4)
 
-    # Overlay RT direct-field colon clones and donor means
     ax.scatter(rt_col["age_yr"], rt_col["id8_noncoding"], s=30, marker="v", color="#C0392B", alpha=0.45, zorder=4)
-    ax.scatter(d_rt["age_yr"], d_rt["id8_nc"], s=65, marker="v", color="#C0392B", edgecolors="#111111", linewidths=0.7, label="Direct-field RT Colon ID8", zorder=6)
+    ax.scatter(d_rt["age_yr"], d_rt["id8_nc"], s=65, marker="v", color="#C0392B", edgecolors="#111111", linewidths=0.7, label="Direct-field RT Colon", zorder=6)
 
     r_snv_row = df_sum[df_sum["test_id"] == "Aging_Unexposed_Combined_SNV"].iloc[0]
     r_id8_row = df_sum[df_sum["test_id"] == "Aging_Unexposed_Combined_ID8_NC"].iloc[0]
@@ -166,29 +174,29 @@ def main() -> None:
         0.96,
         f"SNVs (unexposed, 13 donors): +{r_snv_row['slope_per_yr_donor']:.1f}/yr\n"
         f"  R² = {r_snv_row['r2_donor']:.3f}, p = {r_snv_row['p_value_donor']:.1e}\n"
-        f"ID8_NC (unexposed, 13 donors): +{r_id8_row['slope_per_yr_donor']:.2f}/yr\n"
-        f"  R² = {r_id8_row['r2_donor']:.3f}, p = {r_id8_row['p_value_donor']:.2f} (NS)",
+        f"ID8-assoc. NC (13 donors): +{lr_id8.slope:.2f}/yr\n"
+        f"  95% CI [{ci_lo:+.2f}, {ci_hi:+.2f}], R² = {r_id8_row['r2_donor']:.3f}, p = {r_id8_row['p_value_donor']:.2f}",
         transform=ax.transAxes,
         va="top",
         ha="left",
-        fontsize=7.1,
+        fontsize=6.9,
         bbox=dict(boxstyle="round,pad=0.3", facecolor="white", edgecolor="#CCCCCC", alpha=0.92),
     )
 
     ax.set_xlabel("Donor age (years)")
-    ax.set_ylabel("Non-coding ID8 deletions / clone", color="#2E86AB")
+    ax.set_ylabel("Non-coding ID8-associated deletions / clone", color="#2E86AB")
     ax2.set_ylabel(r"Somatic SNVs / clone ($\times 10^3$, unexposed)", color="#1F4E79")
     ax.tick_params(axis="y", colors="#2E86AB")
     ax2.tick_params(axis="y", colors="#1F4E79")
     ax.set_xlim(4, 74)
     ax.set_ylim(0, float(rt_col["id8_noncoding"].max()) * 1.25)
     ax2.set_ylim(0, float(snv_k.max()) * 1.30)
-    ax.set_title("B. Terrestrial aging drives SNVs, not non-coding ID8\n(1 RT course > 120 yr background aging)")
+    ax.set_title("B. Terrestrial aging drives SNVs, not ID8-associated deletions\n(Unexposed slope 95% CI crosses zero; p = 0.18)")
     ax.grid(axis="both", linestyle=":", alpha=0.35)
 
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, loc="lower right", frameon=True, facecolor="white", framealpha=0.92, fontsize=6.7)
+    ax.legend(h1 + h2, l1 + l2, loc="lower right", frameon=True, facecolor="white", framealpha=0.92, fontsize=6.6)
 
     # ------------------------------------------------------------------
     # PANEL C: Somatic Generation (~1.1-1.4x) vs. 60 Mb Germline Survival
@@ -227,25 +235,29 @@ def main() -> None:
         ax.text(i, spec[1] + 0.65, spec[4], ha="center", va="bottom", fontsize=6.2, fontweight="bold" if i in (0, 1, len(bars_spec) - 1) else "normal")
 
     pooled_row = df_comp[df_comp["chromosome"] == "POOLED_6_AUTOSOMES_60MB"].iloc[0]
+    chr22_row = df_comp[df_comp["chromosome"] == "chr22"].iloc[0]
     ax.text(
         0.02,
         0.97,
-        f"Pooled 60.00 Mb germline survival (NC/CD counts):\n"
+        f"Pooled 60.00 Mb germline survival ({int(pooled_row['noncoding_id8_n']):,} NC / {int(pooled_row['coding_id8_n'])} CD):\n"
         f"{pooled_row['noncoding_id8_per_Mb']:.1f} NC vs {pooled_row['coding_id8_per_Mb']:.2f} CD / Mb\n"
         f"= {pooled_row['nc_vs_coding_id8_fold']:.2f}x (p = {pooled_row['exact_binom_p_coding_depletion']:.1e})\n"
         f"NC mod-3 = {pooled_row['noncoding_id8_mod3_pct']:.2f}% (neutral 33.3%)",
         transform=ax.transAxes,
         va="top",
         ha="left",
-        fontsize=6.7,
+        fontsize=6.6,
         bbox=dict(boxstyle="round,pad=0.28", facecolor="white", edgecolor="#BBBBBB", alpha=0.94),
     )
 
     ax.set_xticks(x_c)
     ax.set_xticklabels([b[0] for b in bars_spec], fontsize=6.7)
-    ax.set_ylabel("Non-coding / Coding ID8 rate ratio (per Mb)")
+    ax.set_ylabel("Non-coding / Coding ID8-assoc. ratio (/Mb)")
     ax.set_ylim(0, 38.0)
-    ax.set_title("C. Somatic uniform generation vs. 60 Mb germline survival\n(Purifying selection creates 16.1x pooled / 25.7x chr22 excess)")
+    ax.set_title(
+        f"C. Somatic uniform generation vs. 60 Mb germline survival\n"
+        f"(Purifying selection yields {pooled_row['nc_vs_coding_id8_fold']:.1f}x pooled / {chr22_row['nc_vs_coding_id8_fold']:.1f}x chr22)"
+    )
     ax.grid(axis="y", linestyle=":", alpha=0.35)
 
     # ------------------------------------------------------------------

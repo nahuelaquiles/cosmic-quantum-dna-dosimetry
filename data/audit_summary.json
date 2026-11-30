@@ -1,6 +1,6 @@
 {
-  "total_checks": 79,
-  "passed_checks": 79,
+  "total_checks": 81,
+  "passed_checks": 81,
   "all_passed": true,
   "checks": [
     {
@@ -16,7 +16,7 @@
     {
       "check": "csv_exists_m1_noncoding_window_predictions.csv",
       "passed": true,
-      "detail": "bytes=14544"
+      "detail": "bytes=56483"
     },
     {
       "check": "csv_exists_m2_somatic_aging_prediction_lift.csv",
@@ -121,7 +121,7 @@
     {
       "check": "m1_df_in_bounds",
       "passed": true,
-      "detail": "Df range=[1.245, 1.543]"
+      "detail": "Df range=[1.069, 1.796]"
     },
     {
       "check": "m1_entropy_in_bounds",
@@ -166,22 +166,22 @@
     {
       "check": "frozen_baseline_intact",
       "passed": true,
-      "detail": "baseline_files=15"
+      "detail": "baseline_files=48"
     },
     {
       "check": "p1_csv_exists_m6_fractal_globule_track_interception.csv",
       "passed": true,
-      "detail": "bytes=1357"
+      "detail": "bytes=1968"
     },
     {
       "check": "p1_csv_exists_m6_microdosimetry_vs_endogenous_baselines.csv",
       "passed": true,
-      "detail": "bytes=3164"
+      "detail": "bytes=3306"
     },
     {
       "check": "p1_csv_exists_m6_radical_pair_exclusion_boundary.csv",
       "passed": true,
-      "detail": "bytes=2424"
+      "detail": "bytes=2717"
     },
     {
       "check": "p1_csv_exists_m7_osdr_live_metadata_audit.csv",
@@ -206,17 +206,17 @@
     {
       "check": "p1_csv_exists_m8_1000g_population_rigidity_metadata.csv",
       "passed": true,
-      "detail": "bytes=4566"
+      "detail": "bytes=4570"
     },
     {
       "check": "p1_csv_exists_m8_1000g_noncoding_vs_coding_id8_audit.csv",
       "passed": true,
-      "detail": "bytes=790"
+      "detail": "bytes=788"
     },
     {
       "check": "p1_csv_exists_m8_1000g_rigidity_altitude_regression.csv",
       "passed": true,
-      "detail": "bytes=3150"
+      "detail": "bytes=3207"
     },
     {
       "check": "p1_csv_exists_m9_drift_core_sedimentation_bioturbation.csv",
@@ -236,12 +236,12 @@
     {
       "check": "p1_fig_exists_fig5_fractal_globule_microdosimetry_and_rp_exclusion.png",
       "passed": true,
-      "detail": "bytes=442548"
+      "detail": "bytes=470515"
     },
     {
       "check": "p1_fig_exists_fig5_fractal_globule_microdosimetry_and_rp_exclusion.svg",
       "passed": true,
-      "detail": "bytes=72197"
+      "detail": "bytes=74143"
     },
     {
       "check": "p1_fig_exists_fig6_osdr_spaceflight_noncoding_and_id8_audit.png",
@@ -256,12 +256,12 @@
     {
       "check": "p1_fig_exists_fig7_1000g_noncoding_id8_rigidity_audit.png",
       "passed": true,
-      "detail": "bytes=448259"
+      "detail": "bytes=450407"
     },
     {
       "check": "p1_fig_exists_fig7_1000g_noncoding_id8_rigidity_audit.svg",
       "passed": true,
-      "detail": "bytes=44333"
+      "detail": "bytes=44343"
     },
     {
       "check": "p1_fig_exists_fig8_pelagic_drift_cores_10k_surrogates.png",
@@ -311,7 +311,7 @@
     {
       "check": "m8_noncoding_dosimeter_and_rc_null",
       "passed": true,
-      "detail": "NC/Coding_ID8=25.15x (p=6.86e-10), GCR-aligned sea-level Rc sig=0/4"
+      "detail": "NC/Coding_ID8=26.70x (p=1.58e-10), GCR-aligned sea-level Rc sig=0/4"
     },
     {
       "check": "m9_drift_core_resolution_sub2000yr",
@@ -341,27 +341,27 @@
     {
       "check": "m11_csv_exists_m11_1000g_multichr_compartment_audit.csv",
       "passed": true,
-      "detail": "bytes=1888"
+      "detail": "bytes=1906"
     },
     {
       "check": "m11_csv_exists_m11_1000g_multichr_population_table.csv",
       "passed": true,
-      "detail": "bytes=3829"
+      "detail": "bytes=3884"
     },
     {
       "check": "m11_csv_exists_m11_1000g_multichr_rigidity_regression.csv",
       "passed": true,
-      "detail": "bytes=1742"
+      "detail": "bytes=1751"
     },
     {
       "check": "m11_fig9_exists.png",
       "passed": true,
-      "detail": "bytes=324312"
+      "detail": "bytes=917729"
     },
     {
       "check": "m11_fig9_exists.svg",
       "passed": true,
-      "detail": "bytes=122713"
+      "detail": "bytes=123439"
     },
     {
       "check": "m11_kuijk_dedup_clones",
@@ -384,9 +384,14 @@
       "detail": "SNV_R2=0.793, ID8_NC_R2=0.155"
     },
     {
+      "check": "m11_multichr_no_dropped_windows",
+      "passed": true,
+      "detail": "min_per_chr_NC_ID8=791, pooled_NC_ID8=6060"
+    },
+    {
       "check": "m11_multichr_60mb_germline_survival",
       "passed": true,
-      "detail": "60Mb NC/CD=16.06x (p=6.46e-28), mod3=33.03%"
+      "detail": "60Mb NC/CD=17.51x (p=7.70e-31), mod3=32.92%"
     },
     {
       "check": "m11_multichr_60mb_rc_null",
@@ -394,9 +399,14 @@
       "detail": "GCR-aligned FDR<0.05 tests=0/6"
     },
     {
+      "check": "m6_dual_denominator_and_sensitivity",
+      "passed": true,
+      "detail": "sensitivity_bytes=805"
+    },
+    {
       "check": "cosci_run2_readonly_intact",
       "passed": true,
-      "detail": "cosci/run-2/summary.md bytes=standalone_repo"
+      "detail": "cosci/run-2/summary.md bytes=206697"
     }
   ]
 }

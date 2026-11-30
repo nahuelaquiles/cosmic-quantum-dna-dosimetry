@@ -233,16 +233,25 @@ def main() -> None:
 
     m11_comp = pd.read_csv(DATA_DIR / "m11_1000g_multichr_compartment_audit.csv").set_index("chromosome")
     p60 = m11_comp.loc["POOLED_6_AUTOSOMES_60MB"]
+    per_chr_min_nc = int(m11_comp.loc[["chr1", "chr2", "chr7", "chr11", "chr17", "chr22"], "noncoding_id8_n"].min())
+    check("m11_multichr_no_dropped_windows", bool(per_chr_min_nc >= 700 and int(p60["noncoding_id8_n"]) >= 6000),
+          f"min_per_chr_NC_ID8={per_chr_min_nc}, pooled_NC_ID8={int(p60['noncoding_id8_n'])}")
     check("m11_multichr_60mb_germline_survival", bool(
         abs(float(p60["scanned_Mb"]) - 60.0) < 0.01
-        and float(p60["nc_vs_coding_id8_fold"]) > 12.0
-        and float(p60["exact_binom_p_coding_depletion"]) < 1e-20
+        and float(p60["nc_vs_coding_id8_fold"]) > 15.0
+        and float(p60["exact_binom_p_coding_depletion"]) < 1e-25
         and 30.0 <= float(p60["noncoding_id8_mod3_pct"]) <= 36.0
     ), f"60Mb NC/CD={p60['nc_vs_coding_id8_fold']:.2f}x (p={p60['exact_binom_p_coding_depletion']:.2e}), mod3={p60['noncoding_id8_mod3_pct']:.2f}%")
     m11_reg = pd.read_csv(DATA_DIR / "m11_1000g_multichr_rigidity_regression.csv")
     n_m11_gcr_sig = int(((m11_reg["q_fdr"] < 0.05) & (m11_reg["matches_gcr_direction"])).sum())
     check("m11_multichr_60mb_rc_null", bool(len(m11_reg) == 6 and n_m11_gcr_sig == 0),
           f"GCR-aligned FDR<0.05 tests={n_m11_gcr_sig}/{len(m11_reg)}")
+
+    m6_sens = DATA_DIR / "m6_fractal_globule_sensitivity.csv"
+    check("m6_dual_denominator_and_sensitivity", bool(
+        m6_sens.exists() and m6_sens.stat().st_size > 100
+        and "mean_distal_100kb_pairs_per_all_tracks" in fg.columns
+    ), f"sensitivity_bytes={m6_sens.stat().st_size if m6_sens.exists() else 0}")
 
     # Verify cosci/run-2 read-only directory preserved
     cosci_sum = WORKSPACE / "cosci" / "run-2" / "summary.md"
